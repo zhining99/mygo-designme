@@ -1,16 +1,64 @@
 {
-  "name": "designme-web",
-  "private": true,
+  "name": "@mygo-designme/solid",
+  "version": "0.1.0",
+  "description": "Unofficial Solid 2 port of the DesignMe component library: 57 themeable AI-app components in Blueprint, Soft and Studio styles.",
+  "keywords": [
+    "solid",
+    "solidjs",
+    "components",
+    "ui",
+    "designme",
+    "ai-ui"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/czn574775237/mygo-designme.git",
+    "directory": "web"
+  },
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./styles.css": "./lib/styles.css",
+    "./fonts/*": "./lib/fonts/*",
+    "./components/*": {
+      "types": "./lib/components/*/index.d.ts",
+      "import": "./lib/components/*/index.js",
+      "default": "./lib/components/*/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "rspack build",
     "serve": "rspack serve",
+    "shots": "node tools/shot-solid.mjs",
     "check": "node tools/check-solid.mjs $(find src/components src/lib -name \"*.tsx\" -o -name \"*.ts\") && node tools/check-catalog.mjs",
-    "shots": "node tools/shot-solid.mjs"
+    "gen:barrel": "node tools/gen-barrel.mjs",
+    "build:lib": "node tools/gen-barrel.mjs && node tools/build-lib.mjs",
+    "prepublishOnly": "npm run check && npm run build:lib"
   },
-  "dependencies": {
-    "@solidjs/web": "2.0.5",
-    "solid-js": "2.0.5"
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
@@ -18,7 +66,10 @@
     "@rspack/cli": "^2.3.7",
     "@rspack/core": "^2.3.7",
     "@solidjs/babel-plugin": "2.0.4",
+    "@solidjs/web": "2.0.5",
     "@tsrx/core": "0.1.63",
-    "babel-loader": "^9.2.1"
+    "babel-loader": "^9.2.1",
+    "solid-js": "2.0.5",
+    "typescript": "5.9.3"
   }
 }
