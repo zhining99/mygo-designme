@@ -1,0 +1,98 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Recurring jobs ---------- */
+/* recurring agent tasks: the schedule in words, when it runs next and how its last run went, with Run now and an on/off
+   switch. The card sits on two columns (owner, 18 Nov), its content 16px from every edge: the head's neutral mark in a 28px
+   column with each run's mark under it, and the title and each run's words 12px after it; each run's mark, its three lines
+   and its controls share one centre line, and the switches end on the content's right edge. A row is not a button, so it has
+   no hover fill. The last line is the result, led by its mark (beside it, never over the run's own): a green tick when it
+   passed, a red sign and the reason when it failed, with the fix under it, and a turning ring with words that shimmer while it
+   runs. A paused one dims and says so. A run's mark is its tool's logo on a white tile, or its icon on a vivid tile of its
+   colour (white or the colour's own ink on it). The card grows and shrinks with its rows (grow()) */
+.dm-shx{padding:var(--dm-s-4);display:flex;flex-direction:column}
+.dm-shx.dm-growing:has(.dm-pop.dm-open){overflow:visible}
+.dm-shx-h{display:flex;align-items:center;gap:var(--dm-s-3);padding-bottom:var(--dm-s-2)}
+.dm-shx-hi{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:calc(8px * var(--dm-rk-m,var(--dm-rk)));color:var(--dm-fg2);background:var(--dm-chip)}
+.dm-shx-h>div{flex:1;display:flex;flex-direction:column;min-width:0}
+.dm-shx-h b{font-weight:500;font-size:14px;line-height:20px}
+.dm-shx-st{font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-shx-list{display:flex;flex-direction:column}
+.dm-shx-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;column-gap:var(--dm-s-3);padding:var(--dm-s-2) 0;font-size:13px}
+.dm-shx-r .dm-ic{width:28px;height:28px;border-radius:calc(8px * var(--dm-rk-m,var(--dm-rk)));display:grid;place-items:center;grid-row:1/4;align-self:center;transition:opacity var(--dm-t-fast) var(--dm-ease)}
+.dm-shx-r .dm-ic.dm-brandic{background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-line) 50%,transparent);color:var(--dm-fg)}
+.dm-shx-r .dm-ic .dm-brand{width:15px;height:15px}
+/* the name, the schedule and the result take the words' column; Run now and the switch sit beside all three */
+.dm-shx-r .dm-t{display:contents}
+.dm-shx-r :is(.dm-nm,.dm-d,.dm-res){grid-column:2;transition:color var(--dm-t-fast) var(--dm-ease)}
+.dm-shx-r .dm-nm{line-height:20px}
+/* a paused one dims: its tile fades, and its name and result step down to muted, so the text stays readable */
+.dm-shx-r.dm-off .dm-ic{opacity:.5}.dm-shx-r.dm-off :is(.dm-nm,.dm-res .dm-i){color:var(--dm-muted)}
+.dm-shx-r .dm-nm,.dm-shx-r .dm-d{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-shx-r .dm-d{font-size:12px;line-height:18px;color:var(--dm-muted)}
+.dm-shx-r .dm-res{display:flex;align-items:center;gap:5px;min-width:0;height:18px;font-size:12px;color:var(--dm-muted)}
+.dm-shx-r .dm-res>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-shx-r .dm-res .dm-shim{font-size:inherit}
+.dm-shx-r .dm-res .dm-i{flex:none;color:var(--dm-ok-mark)}
+.dm-shx-r .dm-res .dm-spin{width:11px;height:11px;margin:0 .5px;color:var(--dm-accent-mark,var(--dm-accent))}
+.dm-shx-r[data-st="bad"] .dm-res{color:var(--dm-bad)}
+/* why it failed is never cut short: on a narrow card it wraps, its sign on the first line */
+.dm-shx-r[data-st="bad"] .dm-res{height:auto;min-height:18px;align-items:flex-start;line-height:18px}
+.dm-shx-r[data-st="bad"] .dm-res .dm-i{margin-top:3px}
+.dm-shx-r[data-st="bad"] .dm-res>span{white-space:normal;text-wrap:pretty}
+.dm-shx-r[data-st="bad"] .dm-res .dm-i{color:var(--dm-bad-mark)}
+.dm-shx-act{grid-column:3;grid-row:1/4;align-self:center;display:flex;align-items:center;gap:var(--dm-s-2)}
+/* Run now is a labelled ghost button (owner, 28 Nov), so the switch is the one control on the row's right edge */
+.dm-shx-run.dm-pill{padding:0 var(--dm-s-2)}
+.dm-shx-run:disabled{opacity:1;cursor:not-allowed;background:none;color:var(--dm-dis);transform:none}
+.dm-shx-r .dm-shx-fx{grid-column:2/-1;grid-row:4}
+.dm-shx-fx>div{overflow-clip-margin:0px}
+.dm-shx-fx>div>div{display:flex;flex-wrap:wrap;gap:6px;padding-top:var(--dm-s-2)}
+.dm-shx-fx .dm-pill .dm-spin{width:11px;height:11px}
+/* New schedule: its + centred in the marks' column and its words on the title's; the hover box starts on the content's edge */
+.dm-shx-add{display:flex;align-items:center;gap:var(--dm-s-3);align-self:flex-start;height:32px;margin-top:var(--dm-s-1);padding:0 var(--dm-s-3) 0 0;font-size:13px;color:var(--dm-fg2);border-radius:calc(8px * var(--dm-rk-m,var(--dm-rk)));transition:background-color var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}
+/* the foot sits under a hairline in Soft and Blueprint, 16px under the last row's words (owner, 30 Nov: "and then add some
+   spacing"); the button's words sit 16px under the hairline and 16px from the card's bottom edge. Studio's is a foot strip */
+.dm-shx-ft{margin-top:var(--dm-s-2);margin-bottom:-6px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent)}
+.dm-shx-ft .dm-shx-add{margin-top:0}
+.dm-shx-add>.dm-i{width:28px;padding:0 8px;box-sizing:border-box}
+.dm-shx-add[aria-expanded="true"]{color:var(--dm-fg);background:var(--dm-row)}
+@media (hover:hover) and (pointer:fine){.dm-shx-add:hover{color:var(--dm-fg);background:var(--dm-row)}}
+/* its motion (the core's motion pieces, owner, 26 Nov): New schedule and Run now press at once (.mx-press; Studio keeps its
+   button's own press); the New schedule dialog grows out of its button and goes back into it quicker (.mx-pop); the card grows
+   on the spring (.mx-grow) */
+.dm-shx-pop{width:272px;padding:var(--dm-s-3)}
+.dm-shx-f{display:flex;flex-direction:column;gap:var(--dm-s-2)}
+.dm-shx-f h4{margin:0 0 2px;font-size:13px;font-weight:500}
+.dm-shx-in{width:100%;height:32px;border:0;outline:0;border-radius:var(--dm-r-field);background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-field-line) 50%,transparent);padding:0 10px;font:inherit;font-size:13px;color:var(--dm-fg);transition:box-shadow var(--dm-t-fast)}
+@supports (corner-shape:squircle){.dm-shx-in{corner-shape:squircle;border-radius:var(--dm-r-field-sq)}}
+.dm-shx-in::placeholder{color:var(--dm-muted)}
+.dm-shx-in:focus{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-field-line-strong) 50%,transparent)}
+.dm-shx-rep{display:flex}
+.dm-shx-rep button{flex:1 1 auto;padding:0 var(--dm-s-2);white-space:nowrap}
+.dm-shx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--dm-s-1)}
+.dm-shx-days button{height:28px;border-radius:var(--dm-r-sm);background:var(--dm-chip);font-size:12px;color:var(--dm-fg2);transition:background-color var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){.dm-shx-days button:hover{background:var(--dm-hover);color:var(--dm-fg)}}
+.dm-shx-days button[aria-pressed="true"]{background:var(--dm-accent-bg);color:var(--dm-accent-fg,var(--dm-accent))}
+.dm-shx-ff{display:flex;align-items:center;gap:var(--dm-s-2);padding-top:2px}
+.dm-shx-sum{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* nothing in it grows or shrinks when it is pressed (owner, 18 Nov); Studio's ink primary alone presses */
+.dm-shx :is(.dm-ib,.dm-pill,.dm-shx-days button):active,:root[data-style="studio"] .dm-shx .dm-ib:active,:root [data-style="studio"] .dm-shx .dm-ib:active,:root [data-style="studio"].dm-shx .dm-ib:active{transform:none}
+/* Studio (owner, 17 and 18 Nov): the head an off-white strip with a hairline under it; the runs' marks one neutral grey with
+   a hairline (their logos keep their own colours); New schedule a flat secondary button on an off-white foot strip, 8px from
+   the card's edges; the content 16px in from each edge and 16px from each strip; the form's days are round chips, its fields
+   10px corners, and it scales and fades from its button with the card's corners */
+:root[data-style="studio"] .dm-shx.dm-panel,:root [data-style="studio"] .dm-shx.dm-panel,:root [data-style="studio"].dm-shx.dm-panel{padding:0}
+:root[data-style="studio"] .dm-shx-h,:root [data-style="studio"] .dm-shx-h,:root [data-style="studio"].dm-shx-h{min-height:calc(28px + 2 * var(--dm-strip-y) + 1px);padding:var(--dm-strip-y) 16px;background:var(--dm-strip);border-bottom:1px solid var(--dm-line);border-radius:var(--dm-r-card) var(--dm-r-card) 0 0}
+:root[data-style="studio"] .dm-shx-hi,:root [data-style="studio"] .dm-shx-hi,:root [data-style="studio"].dm-shx-hi{background:var(--dm-surface);box-shadow:inset 0 0 0 1px var(--dm-hair);border-radius:10px}
+:root[data-style="studio"] .dm-shx-list,:root [data-style="studio"] .dm-shx-list,:root [data-style="studio"].dm-shx-list{padding:var(--dm-s-2) var(--dm-s-4)}
+:root[data-style="studio"] .dm-shx-r .dm-ic,:root [data-style="studio"] .dm-shx-r .dm-ic,:root [data-style="studio"].dm-shx-r .dm-ic,:root[data-style="studio"] .dm-shx-r .dm-ic.dm-brandic,:root [data-style="studio"] .dm-shx-r .dm-ic.dm-brandic,:root [data-style="studio"].dm-shx-r .dm-ic.dm-brandic{background:var(--dm-surface)!important;color:var(--dm-fg2)!important;box-shadow:inset 0 0 0 1px var(--dm-hair);border-radius:10px}
+:root[data-style="studio"] .dm-shx-r .dm-res .dm-i,:root [data-style="studio"] .dm-shx-r .dm-res .dm-i,:root [data-style="studio"].dm-shx-r .dm-res .dm-i{color:color-mix(in srgb,var(--dm-ok-mark) 80%,var(--dm-ok))}
+:root[data-style="studio"] .dm-shx-r[data-st="bad"] .dm-res .dm-i,:root [data-style="studio"] .dm-shx-r[data-st="bad"] .dm-res .dm-i,:root [data-style="studio"].dm-shx-r[data-st="bad"] .dm-res .dm-i{color:var(--dm-bad-mark)}
+:root[data-style="studio"] .dm-shx-r.dm-off .dm-res .dm-i,:root [data-style="studio"] .dm-shx-r.dm-off .dm-res .dm-i,:root [data-style="studio"].dm-shx-r.dm-off .dm-res .dm-i{color:var(--dm-muted)}
+:root[data-style="studio"] .dm-shx-run,:root [data-style="studio"] .dm-shx-run,:root [data-style="studio"].dm-shx-run{transition:background-color var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-shx-ft,:root [data-style="studio"] .dm-shx-ft,:root [data-style="studio"].dm-shx-ft{margin-top:0;margin-bottom:0;padding:var(--dm-strip-y) var(--dm-s-4);background:var(--dm-strip);border-top:1px solid var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+:root[data-style="studio"] .dm-shx-add,:root [data-style="studio"] .dm-shx-add,:root [data-style="studio"].dm-shx-add{gap:6px;height:28px;margin:0;padding:0 12px 0 10px;border-radius:var(--dm-r-pill);font-weight:500;color:var(--dm-fg);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth);transition:box-shadow var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-shx-add>.dm-i,:root [data-style="studio"] .dm-shx-add>.dm-i,:root [data-style="studio"].dm-shx-add>.dm-i{width:12px;padding:0}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] :is(.dm-shx-add:hover,.dm-shx-add[aria-expanded="true"]),:root [data-style="studio"] :is(.dm-shx-add:hover,.dm-shx-add[aria-expanded="true"]),:root [data-style="studio"]:is(.dm-shx-add:hover,.dm-shx-add[aria-expanded="true"]){background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-hover)}}
+:root[data-style="studio"] .dm-shx-add:active,:root [data-style="studio"] .dm-shx-add:active,:root [data-style="studio"].dm-shx-add:active{box-shadow:var(--dm-btn2-press)}
+:root[data-style="studio"] .dm-shx-pop,:root [data-style="studio"] .dm-shx-pop,:root [data-style="studio"].dm-shx-pop{width:288px;padding:var(--dm-s-4);border-radius:var(--dm-r-card)}
+:root[data-style="studio"] .dm-shx-days button,:root [data-style="studio"] .dm-shx-days button,:root [data-style="studio"].dm-shx-days button{border-radius:var(--dm-r-pill);transition:background-color var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}

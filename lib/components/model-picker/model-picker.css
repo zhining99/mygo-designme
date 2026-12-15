@@ -1,0 +1,164 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Model picker ---------- */
+/* a trigger that names the model and how hard it thinks, over the open list: speed, quality and cost as five-step meters
+   with the real numbers on hover, and the thinking effort under them as a small dropdown */
+.dm-mpk{position:relative;display:flex;flex-direction:column;gap:var(--dm-s-2);width:100%;max-width:420px;margin:0 auto}
+.dm-mpk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dm-mpk-lb{font-size:12.5px}
+/* Soft's model trigger is a flat button with a faint hairline (owner, 18 Nov: minimal), a step stronger under the pointer */
+.dm-mpk-tr{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px 0 6px;border-radius:var(--dm-r-pill);background:var(--dm-surface);box-shadow:var(--dm-on-tint-btn);font-size:13px;font-weight:500;white-space:nowrap;transition:box-shadow .16s}
+@media (hover:hover) and (pointer:fine){.dm-mpk-tr:hover{box-shadow:var(--dm-on-tint-btn-h)}}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-mpk-tr:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){box-shadow:var(--dm-shadow)}
+@media (hover:hover) and (pointer:fine){:root:not([data-style="soft"],[data-style="studio"]) .dm-mpk-tr:hover:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){box-shadow:var(--dm-shadow-pop)}}
+.dm-mpk-tr>svg{color:var(--dm-muted);transition:transform .32s var(--dm-ease)}
+.dm-mpk-tr[aria-expanded="true"]>svg{transform:rotate(180deg)}
+.dm-mpk-tr:focus-visible{outline:2px solid var(--dm-focus);outline-offset:2px}
+.dm-mpk-ef{font-weight:400;font-size:12.5px}
+/* each model's mark carries the letter colour that reads on it (--dm-mt): on the accent fill that is --dm-on-accent */
+.dm-mpk-mk{width:20px;height:20px;border-radius:calc(6px * var(--dm-rk-s,var(--dm-rk)));display:grid;place-items:center;font-size:11px;font-weight:500;color:var(--dm-mt,var(--dm-on-ink));background:var(--dm-mc,var(--dm-fg2));flex:none;transition:background .32s}
+.dm-mpk-p{padding:6px;display:flex;flex-direction:column}
+.dm-mpk-hd,.dm-mpk-o{display:grid;grid-template-columns:20px minmax(0,1fr) repeat(3,34px);align-items:center;gap:10px}
+.dm-mpk-hd{padding:var(--dm-s-1) 10px 2px;font-size:11px;color:var(--dm-muted)}
+.dm-mpk-hd span{text-align:center}
+.dm-mpk-o{width:100%;padding:var(--dm-s-2) 10px;border-radius:var(--dm-r-in);text-align:left;font-size:13px;transition:background .16s}
+@media (hover:hover) and (pointer:fine){.dm-mpk-o:hover{background:var(--dm-row)}}
+/* (the picked model: the accent's tint, a step stronger than the selection wash so it shows on the card) */
+.dm-mpk-o[aria-checked="true"]{background:var(--dm-accent-bg)}
+.dm-mpk-o[aria-checked="true"] .dm-d{color:var(--dm-fg2)}
+.dm-mpk-o:focus-visible{outline:2px solid var(--dm-focus);outline-offset:-2px}
+.dm-mpk-o .dm-t{display:flex;flex-direction:column;min-width:0}
+.dm-mpk-o .dm-t b{font-weight:500;display:flex;align-items:center;gap:6px}
+.dm-mpk-o .dm-ck{display:grid;color:var(--dm-accent-fg,var(--dm-accent));opacity:0;transform:scale(.6);transition:opacity .16s,transform .32s var(--dm-ease)}
+.dm-mpk-o[aria-checked="true"] .dm-ck,.dm-mpk-o .dm-ck:has(.dm-spin){opacity:1;transform:none}
+.dm-mpk-o .dm-ck .dm-spin{width:10px;height:10px;color:var(--dm-muted)}
+.dm-mpk-o .dm-d{font-size:12px;color:var(--dm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-mpk-o.dm-busy .dm-d{color:var(--dm-warn)}
+.dm-mpk-o.dm-busy .dm-mpk-mk{background:var(--dm-warn-mark);color:var(--dm-on-ink)}
+.dm-mpk-m{display:flex;gap:2px;height:8px}
+.dm-mpk-m i{flex:1;border-radius:var(--dm-r-tiny,2px);background:var(--dm-rail);transition:background .32s}
+.dm-mpk-m i.dm-on{background:var(--dm-fg2)}
+.dm-mpk-o[aria-checked="true"]:not(.dm-busy) .dm-mpk-m i.dm-on{background:var(--dm-accent-mark,var(--dm-accent))}
+/* the way out when a model can't take the request: wait for it, or a close match that starts now. A warning notice (owner,
+   18 Nov): a faint warning tint as wide as the rows' fills, the filled warning sign in the rows' tile column, the words in
+   the text colour on the names' column, and the action in its status tint (.pill.warn), ending where the meters end */
+.dm-mpk-sg{margin:var(--dm-s-1) 0 2px;padding:10px;border-radius:var(--dm-r-in);background:color-mix(in srgb,var(--dm-warn-bg) 45%,transparent);display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px}
+.dm-mpk-sgi{grid-area:1/1;justify-self:center;width:16px;height:16px;margin-top:1px;overflow:visible}
+.dm-mpk-sgi .dm-a{fill:var(--dm-warn-mark);stroke:var(--dm-warn-mark);stroke-width:2;stroke-linejoin:round}
+.dm-mpk-sgi .dm-b{fill:none;stroke:var(--dm-surface);stroke-width:2.2;stroke-linecap:round}
+.dm-mpk-sgt{grid-area:1/2;margin:0;font-size:12.5px;line-height:18px;color:var(--dm-fg)}
+.dm-mpk-sga{grid-area:2/1/3/3;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+/* on the tinted notice the secondary button is white, not grey */
+.dm-mpk-sg .dm-pill.dm-line{background:var(--dm-surface);color:var(--dm-fg);box-shadow:var(--dm-on-tint-btn)}
+@media (hover:hover) and (pointer:fine){.dm-mpk-sg .dm-pill.dm-line:hover{box-shadow:var(--dm-on-tint-btn-h)}}
+/* (Blueprint draws the white button's hairline inside it, so it is as tall as the warning button beside it) */
+:root:not([data-style="soft"],[data-style="studio"]) .dm-mpk-sg .dm-pill.dm-line:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-line) 50%,transparent)}
+@media (hover:hover) and (pointer:fine){:root:not([data-style="soft"],[data-style="studio"]) .dm-mpk-sg .dm-pill.dm-line:hover:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){box-shadow:inset 0 0 0 1px var(--dm-line)}}
+.dm-mpk-th{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--dm-s-2) var(--dm-s-3);padding:var(--dm-s-4) 10px 10px;margin:6px 0 0;border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent)}
+/* Thinking sits on the rows' columns: its icon centred in the tiles' column, its words on the names' column */
+.dm-mpk-thh{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;column-gap:10px;min-width:0;font-size:13px}
+.dm-mpk-thh b{font-weight:500}
+.dm-mpk-thh>svg{justify-self:center;color:var(--dm-muted)}
+/* (the label and its detail: one under the other here; side by side on one baseline in Studio) */
+.dm-mpk-tw{display:contents}
+.dm-mpk-thd{grid-column:2;font-size:12px}
+.dm-mpk-eb{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--dm-s-2) 0 10px;border-radius:var(--dm-r-pill);background:var(--dm-chip-fill);font-size:13px;transition:background .16s}
+.dm-mpk-eb[aria-expanded="true"]{background:var(--dm-chip-fill-h)}
+@media (hover:hover) and (pointer:fine){.dm-mpk-eb:hover{background:var(--dm-chip-fill-h)}}
+.dm-mpk-eb>svg{color:var(--dm-muted);transition:transform .32s var(--dm-ease)}
+.dm-mpk-eb[aria-expanded="true"]>svg{transform:rotate(180deg)}
+.dm-mpk-pop{min-width:220px}
+.dm-mpk-note{margin:0;padding:0 2px;font-size:12.5px;min-height:20px;display:flex;align-items:center;gap:6px}
+.dm-mpk-note svg{color:var(--dm-ok);flex:none}
+/* its motion (owner's trial, 26 Nov; the core's motion pieces): the list grows out of the trigger's corner from a short blur as
+   the fold opens, its rows settling one after another, and folds back into it quicker than it came. A picked model's tick
+   springs in out of a blur; the trigger's mark and words crossfade and its box eases to the new words' width; the effort menu
+   grows from its button, and one highlight glides from row to row in every style. A press shows at once */
+.dm-mpk-p{transform-origin:top right;transition:opacity var(--dm-t-out) var(--dm-ease-io),transform var(--dm-t-out) var(--dm-ease-io),filter var(--dm-t-out) var(--dm-ease-io)}
+.dm-mpk-fold:not(.dm-shut) .dm-mpk-p{transition:opacity calc(var(--dm-t-in) * .6) var(--dm-ease),transform var(--dm-t-in) var(--dm-ease-pop),filter calc(var(--dm-t-in) * .7) var(--dm-ease)}
+.dm-mpk-fold.dm-shut .dm-mpk-p{opacity:0;transform:scale(.96);filter:blur(var(--dm-blur-in))}
+.dm-mpk-o .dm-ck{filter:blur(var(--dm-blur-ic));transition:opacity .16s,transform var(--dm-t-in) var(--dm-ease-pop),filter var(--dm-t-fast)}
+.dm-mpk-o:is([aria-checked="true"],:has(.dm-spin)) .dm-ck{filter:none}
+/* phones: the line under each name wraps, and the meters keep room for their labels */
+/* on a phone the meters close up so a model's line keeps two or three words to a row */
+@media (max-width:480px){.dm-mpk-hd,.dm-mpk-o{grid-template-columns:20px minmax(0,1fr) repeat(3,34px);gap:6px}.dm-mpk-hd{font-size:10.5px;padding-inline:6px}.dm-mpk-o,.dm-mpk-th,.dm-mpk-sg{padding-inline:6px}:is(.dm-mpk-sg,.dm-mpk-thh){column-gap:6px}.dm-mpk-o .dm-d{white-space:normal}}
+/* Studio (owner, 18 Nov): one measure inside the popover. Its content sits 16px in from each edge: the column heads, each
+   row's mark and meters (the rows sit 8px in, with 8px of their own) and the foot's text. The picked row's fill is
+   concentric with the popover's corners (22px = its 14px + the 8px inset), and the foot strip's select sits 16px from the
+   right edge and from the strip's top and bottom (owner, 23 Nov), a 28px pill. Selection is neutral: a grey row fill, an ink check, meters one step
+   darker; the models' marks keep their own colours. The trigger is a secondary pill, and the popover scales and fades in
+   from it */
+:root[data-style="studio"] .dm-mpk-tr,:root [data-style="studio"] .dm-mpk-tr,:root [data-style="studio"].dm-mpk-tr{gap:8px;padding:0 10px 0 6px;color:var(--dm-fg);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth);transition:box-shadow var(--dm-t-fast) var(--dm-ease),transform var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-mpk-tr:hover,:root [data-style="studio"] .dm-mpk-tr:hover,:root [data-style="studio"].dm-mpk-tr:hover{box-shadow:var(--dm-btn2-hover)}}
+:root[data-style="studio"] .dm-mpk-tr:active,:root [data-style="studio"] .dm-mpk-tr:active,:root [data-style="studio"].dm-mpk-tr:active{box-shadow:var(--dm-btn2-press)}
+:root[data-style="studio"] .dm-mpk-tr>svg,:root [data-style="studio"] .dm-mpk-tr>svg,:root [data-style="studio"].dm-mpk-tr>svg{transition:transform var(--dm-t) var(--dm-ease)}
+:root[data-style="studio"] .dm-mpk-p.dm-panel,:root [data-style="studio"] .dm-mpk-p.dm-panel,:root [data-style="studio"].dm-mpk-p.dm-panel{padding:0;transform-origin:top right;transition:opacity var(--dm-t) var(--dm-ease),transform .32s var(--dm-ease)}
+:root[data-style="studio"] .dm-mpk-fold.dm-shut .dm-mpk-p,:root [data-style="studio"] .dm-mpk-fold.dm-shut .dm-mpk-p,:root [data-style="studio"].dm-mpk-fold.dm-shut .dm-mpk-p{opacity:0;transform:translateY(-4px) scale(.96);transition:opacity var(--dm-t-fast) var(--dm-ease),transform var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] :is(.dm-mpk-hd,.dm-mpk-o),:root [data-style="studio"] :is(.dm-mpk-hd,.dm-mpk-o),:root [data-style="studio"]:is(.dm-mpk-hd,.dm-mpk-o){grid-template-columns:20px minmax(0,1fr) repeat(3,40px);gap:10px}
+/* the column heads take only their own line: 16px from the top edge, the first row straight under them (no band above or
+   below them) */
+:root[data-style="studio"] .dm-mpk-hd,:root [data-style="studio"] .dm-mpk-hd,:root [data-style="studio"].dm-mpk-hd{padding:16px 16px 0;line-height:13px}
+:root[data-style="studio"] .dm-mpk-list,:root [data-style="studio"] .dm-mpk-list,:root [data-style="studio"].dm-mpk-list{padding:0 8px 8px}
+:root[data-style="studio"] .dm-mpk-o,:root [data-style="studio"] .dm-mpk-o,:root [data-style="studio"].dm-mpk-o{padding:8px;border-radius:calc(var(--dm-r-card) - 8px);transition:background-color var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-mpk-o[aria-checked="true"],:root [data-style="studio"] .dm-mpk-o[aria-checked="true"],:root [data-style="studio"].dm-mpk-o[aria-checked="true"]{background:var(--dm-row-on)}
+:root[data-style="studio"] .dm-mpk-o[aria-checked="true"] .dm-t b,:root [data-style="studio"] .dm-mpk-o[aria-checked="true"] .dm-t b,:root [data-style="studio"].dm-mpk-o[aria-checked="true"] .dm-t b{color:var(--dm-fg)}
+:root[data-style="studio"] .dm-mpk-mk,:root [data-style="studio"] .dm-mpk-mk,:root [data-style="studio"].dm-mpk-mk{border-radius:50%}
+/* the check is ink and draws itself in when its row is picked */
+:root[data-style="studio"] .dm-mpk-o .dm-ck,:root [data-style="studio"] .dm-mpk-o .dm-ck,:root [data-style="studio"].dm-mpk-o .dm-ck{color:var(--dm-fg);opacity:1;transform:none}
+:root[data-style="studio"] .dm-mpk-o .dm-ck svg,:root [data-style="studio"] .dm-mpk-o .dm-ck svg,:root [data-style="studio"].dm-mpk-o .dm-ck svg{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .1s var(--dm-ease)}
+:root[data-style="studio"] .dm-mpk-o[aria-checked="true"] .dm-ck svg,:root [data-style="studio"] .dm-mpk-o[aria-checked="true"] .dm-ck svg,:root [data-style="studio"].dm-mpk-o[aria-checked="true"] .dm-ck svg{stroke-dashoffset:0;transition:stroke-dashoffset .42s var(--dm-ease) .06s}
+/* meters: ink pips on a faint grey track, one step darker on the picked row. As the popover opens they fill left to right,
+   row by row */
+@keyframes dm-mpkpip{from{background-color:var(--dm-rail)}}
+:root[data-style="studio"] .dm-mpk-m,:root [data-style="studio"] .dm-mpk-m,:root [data-style="studio"].dm-mpk-m{gap:2px}
+:root[data-style="studio"] .dm-mpk-m i,:root [data-style="studio"] .dm-mpk-m i,:root [data-style="studio"].dm-mpk-m i{background:var(--dm-rail);transition:background-color .32s var(--dm-ease)}
+:root[data-style="studio"] .dm-mpk-m i.dm-on,:root [data-style="studio"] .dm-mpk-m i.dm-on,:root [data-style="studio"].dm-mpk-m i.dm-on{background:var(--dm-fg2)}
+:root[data-style="studio"] .dm-mpk-o[aria-checked="true"] .dm-mpk-m i:not(.dm-on),:root [data-style="studio"] .dm-mpk-o[aria-checked="true"] .dm-mpk-m i:not(.dm-on),:root [data-style="studio"].dm-mpk-o[aria-checked="true"] .dm-mpk-m i:not(.dm-on){background:var(--dm-faint)}
+:root[data-style="studio"] .dm-mpk-o[aria-checked="true"]:not(.dm-busy) .dm-mpk-m i.dm-on,:root [data-style="studio"] .dm-mpk-o[aria-checked="true"]:not(.dm-busy) .dm-mpk-m i.dm-on,:root [data-style="studio"].dm-mpk-o[aria-checked="true"]:not(.dm-busy) .dm-mpk-m i.dm-on{background:var(--dm-fg)}
+:root[data-style="studio"] .dm-mpk-fold:not(.dm-shut) .dm-mpk-m i.dm-on,:root [data-style="studio"] .dm-mpk-fold:not(.dm-shut) .dm-mpk-m i.dm-on,:root [data-style="studio"].dm-mpk-fold:not(.dm-shut) .dm-mpk-m i.dm-on{animation:dm-mpkpip .36s var(--dm-ease) backwards;animation-delay:calc(140ms + var(--dm-mpr,0) * 70ms + var(--dm-mpm,0) * 110ms + var(--dm-mpi,0) * 35ms)}
+:root[data-style="studio"] .dm-mpk-o:nth-child(2),:root [data-style="studio"] .dm-mpk-o:nth-child(2),:root [data-style="studio"].dm-mpk-o:nth-child(2){--dm-mpr:1}
+:root[data-style="studio"] .dm-mpk-o:nth-child(3),:root [data-style="studio"] .dm-mpk-o:nth-child(3),:root [data-style="studio"].dm-mpk-o:nth-child(3){--dm-mpr:2}
+:root[data-style="studio"] .dm-mpk-o:nth-child(n+4),:root [data-style="studio"] .dm-mpk-o:nth-child(n+4),:root [data-style="studio"].dm-mpk-o:nth-child(n+4){--dm-mpr:3}
+:root[data-style="studio"] .dm-mpk-m:nth-child(4),:root [data-style="studio"] .dm-mpk-m:nth-child(4),:root [data-style="studio"].dm-mpk-m:nth-child(4){--dm-mpm:1}
+:root[data-style="studio"] .dm-mpk-m:nth-child(5),:root [data-style="studio"] .dm-mpk-m:nth-child(5),:root [data-style="studio"].dm-mpk-m:nth-child(5){--dm-mpm:2}
+:root[data-style="studio"] .dm-mpk-m i:nth-child(2),:root [data-style="studio"] .dm-mpk-m i:nth-child(2),:root [data-style="studio"].dm-mpk-m i:nth-child(2){--dm-mpi:1}
+:root[data-style="studio"] .dm-mpk-m i:nth-child(3),:root [data-style="studio"] .dm-mpk-m i:nth-child(3),:root [data-style="studio"].dm-mpk-m i:nth-child(3){--dm-mpi:2}
+:root[data-style="studio"] .dm-mpk-m i:nth-child(4),:root [data-style="studio"] .dm-mpk-m i:nth-child(4),:root [data-style="studio"].dm-mpk-m i:nth-child(4){--dm-mpi:3}
+:root[data-style="studio"] .dm-mpk-m i:nth-child(5),:root [data-style="studio"] .dm-mpk-m i:nth-child(5),:root [data-style="studio"].dm-mpk-m i:nth-child(5){--dm-mpi:4}
+/* the way out when a model is busy: the warning notice under the rows, as wide as their fills and with their corners, its sign
+   in their tile column, its words on the names' column and its buttons ending where the meters end */
+:root[data-style="studio"] .dm-mpk-sg,:root [data-style="studio"] .dm-mpk-sg,:root [data-style="studio"].dm-mpk-sg{margin:4px 8px 8px;padding:12px 8px;border-radius:calc(var(--dm-r-card) - 8px);gap:12px 10px}
+:root[data-style="studio"] .dm-mpk-sga,:root [data-style="studio"] .dm-mpk-sga,:root [data-style="studio"].dm-mpk-sga{gap:8px}
+:root[data-style="studio"] .dm-mpk-sg .dm-pill.dm-line,:root [data-style="studio"] .dm-mpk-sg .dm-pill.dm-line,:root [data-style="studio"].dm-mpk-sg .dm-pill.dm-line{color:var(--dm-fg);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-mpk-sg .dm-pill.dm-line:hover,:root [data-style="studio"] .dm-mpk-sg .dm-pill.dm-line:hover,:root [data-style="studio"].dm-mpk-sg .dm-pill.dm-line:hover{background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-hover)}}
+:root[data-style="studio"] .dm-mpk-sg .dm-pill.dm-line:active,:root [data-style="studio"] .dm-mpk-sg .dm-pill.dm-line:active,:root [data-style="studio"].dm-mpk-sg .dm-pill.dm-line:active{box-shadow:var(--dm-btn2-press)}
+/* the foot strip: thinking on one line, 16px in, and its select a secondary pill 16px from the strip's sides, top and bottom
+   (owner, 23 Nov: 8px above and below looked jammed into the corner) */
+:root[data-style="studio"] .dm-mpk-th,:root [data-style="studio"] .dm-mpk-th,:root [data-style="studio"].dm-mpk-th{flex-wrap:nowrap;gap:12px;margin:0;padding:var(--dm-strip-y) 16px;background:var(--dm-strip);border-top:1px solid var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+/* the brain mark sits centred on the line; "Thinking" and what it may spend share one baseline (owner, 23 Nov) */
+:root[data-style="studio"] .dm-mpk-thh,:root [data-style="studio"] .dm-mpk-thh,:root [data-style="studio"].dm-mpk-thh{display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0;white-space:nowrap;line-height:20px}
+:root[data-style="studio"] .dm-mpk-tw,:root [data-style="studio"] .dm-mpk-tw,:root [data-style="studio"].dm-mpk-tw{display:flex;align-items:baseline;gap:8px;min-width:0}
+:root[data-style="studio"] .dm-mpk-thh b,:root [data-style="studio"] .dm-mpk-thh b,:root [data-style="studio"].dm-mpk-thh b{flex:none}
+:root[data-style="studio"] .dm-mpk-thd,:root [data-style="studio"] .dm-mpk-thd,:root [data-style="studio"].dm-mpk-thd{grid-column:auto}
+:root[data-style="studio"] .dm-mpk-thd,:root [data-style="studio"] .dm-mpk-thd,:root [data-style="studio"].dm-mpk-thd{min-width:0;overflow:hidden;text-overflow:ellipsis}
+:root[data-style="studio"] .dm-mpk-eb,:root [data-style="studio"] .dm-mpk-eb,:root [data-style="studio"].dm-mpk-eb{flex:none;gap:6px;height:28px;padding:0 10px 0 12px;font-weight:500;color:var(--dm-fg);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth);transition:box-shadow var(--dm-t-fast) var(--dm-ease),transform var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] :is(.dm-mpk-eb:hover,.dm-mpk-eb[aria-expanded="true"]),:root [data-style="studio"] :is(.dm-mpk-eb:hover,.dm-mpk-eb[aria-expanded="true"]),:root [data-style="studio"]:is(.dm-mpk-eb:hover,.dm-mpk-eb[aria-expanded="true"]){background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-hover)}}
+:root[data-style="studio"] .dm-mpk-eb:active,:root [data-style="studio"] .dm-mpk-eb:active,:root [data-style="studio"].dm-mpk-eb:active{box-shadow:var(--dm-btn2-press)}
+:root[data-style="studio"] .dm-mpk-pop,:root [data-style="studio"] .dm-mpk-pop,:root [data-style="studio"].dm-mpk-pop{padding:6px;border-radius:var(--dm-r-card)}
+:root[data-style="studio"] .dm-mpk-pop .dm-mi,:root [data-style="studio"] .dm-mpk-pop .dm-mi,:root [data-style="studio"].dm-mpk-pop .dm-mi{border-radius:calc(var(--dm-r-card) - 6px)}
+/* the confirmation under the popover takes no room until it has something to say, and opens smoothly when it does */
+:root[data-style="studio"] .dm-mpk-note,:root [data-style="studio"] .dm-mpk-note,:root [data-style="studio"].dm-mpk-note{min-height:0;max-height:0;margin-top:-8px;opacity:0;overflow:hidden;transition:max-height var(--dm-t) var(--dm-ease),margin-top var(--dm-t) var(--dm-ease),opacity var(--dm-t) var(--dm-ease)}
+:root[data-style="studio"] .dm-mpk-note:not(:empty),:root [data-style="studio"] .dm-mpk-note:not(:empty),:root [data-style="studio"].dm-mpk-note:not(:empty){max-height:40px;margin-top:0;opacity:1}
+/* the confirmation is the card's last strip, under Thinking: it opens once there is something to say, its words 16px in,
+   and the strip above it gives the card's round foot to it while it shows. Nothing sits under the card */
+:root[data-style="studio"] .dm-mpk-p>.dm-mpk-note,:root [data-style="studio"] .dm-mpk-p>.dm-mpk-note,:root [data-style="studio"].dm-mpk-p>.dm-mpk-note{margin:0;padding:0 16px;gap:8px;background:var(--dm-strip);border-top:0 solid var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card);line-height:28px;white-space:nowrap;transition:max-height var(--dm-t) var(--dm-ease),padding var(--dm-t) var(--dm-ease),opacity var(--dm-t) var(--dm-ease)}
+:root[data-style="studio"] .dm-mpk-p>.dm-mpk-note:not(:empty),:root [data-style="studio"] .dm-mpk-p>.dm-mpk-note:not(:empty),:root [data-style="studio"].dm-mpk-p>.dm-mpk-note:not(:empty){max-height:calc(28px + 2 * var(--dm-strip-y) + 1px);padding:var(--dm-strip-y) 16px;border-top-width:1px}
+:root[data-style="studio"] .dm-mpk-p>.dm-mpk-note span,:root [data-style="studio"] .dm-mpk-p>.dm-mpk-note span,:root [data-style="studio"].dm-mpk-p>.dm-mpk-note span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+:root[data-style="studio"] .dm-mpk-p:has(>.dm-mpk-note:not(:empty)) .dm-mpk-th,:root [data-style="studio"] .dm-mpk-p:has(>.dm-mpk-note:not(:empty)) .dm-mpk-th,:root [data-style="studio"].dm-mpk-p:has(>.dm-mpk-note:not(:empty)) .dm-mpk-th{border-radius:0}
+:root[data-style="studio"] .dm-mpk-note svg,:root [data-style="studio"] .dm-mpk-note svg,:root [data-style="studio"].dm-mpk-note svg{color:var(--dm-ok-mark)}
+/* phones: the thinking line goes under its label rather than being cut, and the select turns into a text control aligned by
+   its text, its chevron 16px from the edge like the meters above it */
+@media (max-width:480px){:root[data-style="studio"] :is(.dm-mpk-hd,.dm-mpk-o),:root [data-style="studio"] :is(.dm-mpk-hd,.dm-mpk-o),:root [data-style="studio"]:is(.dm-mpk-hd,.dm-mpk-o){grid-template-columns:20px minmax(0,1fr) repeat(3,36px);gap:8px}:root[data-style="studio"] .dm-mpk-sg,:root [data-style="studio"] .dm-mpk-sg,:root [data-style="studio"].dm-mpk-sg{column-gap:8px}:root[data-style="studio"] .dm-mpk-hd,:root [data-style="studio"] .dm-mpk-hd,:root [data-style="studio"].dm-mpk-hd{padding-inline:16px}:root[data-style="studio"] .dm-mpk-o,:root [data-style="studio"] .dm-mpk-o,:root [data-style="studio"].dm-mpk-o{padding-inline:8px}
+  :root[data-style="studio"] .dm-mpk-th,:root [data-style="studio"] .dm-mpk-th,:root [data-style="studio"].dm-mpk-th{padding:var(--dm-strip-y) 16px}:root[data-style="studio"] .dm-mpk-thh,:root [data-style="studio"] .dm-mpk-thh,:root [data-style="studio"].dm-mpk-thh{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 6px;white-space:normal}:root[data-style="studio"] .dm-mpk-tw,:root [data-style="studio"] .dm-mpk-tw,:root [data-style="studio"].dm-mpk-tw{display:contents}:root[data-style="studio"] .dm-mpk-thd,:root [data-style="studio"] .dm-mpk-thd,:root [data-style="studio"].dm-mpk-thd{grid-column:1 / -1}
+  :root[data-style="studio"] .dm-mpk-eb,:root [data-style="studio"] .dm-mpk-eb,:root [data-style="studio"].dm-mpk-eb{margin-right:-10px;background:none;box-shadow:none}
+  @media (hover:hover) and (pointer:fine){:root[data-style="studio"] :is(.dm-mpk-eb:hover,.dm-mpk-eb[aria-expanded="true"]),:root [data-style="studio"] :is(.dm-mpk-eb:hover,.dm-mpk-eb[aria-expanded="true"]),:root [data-style="studio"]:is(.dm-mpk-eb:hover,.dm-mpk-eb[aria-expanded="true"]){margin-right:-10px;background:none;box-shadow:none}}@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-mpk-eb:hover,:root [data-style="studio"] .dm-mpk-eb:hover,:root [data-style="studio"].dm-mpk-eb:hover{background:var(--dm-row)}}:root[data-style="studio"] .dm-mpk-eb[aria-expanded="true"],:root [data-style="studio"] .dm-mpk-eb[aria-expanded="true"],:root [data-style="studio"].dm-mpk-eb[aria-expanded="true"]{background:var(--dm-row-on)}}
+@media (prefers-reduced-motion:reduce){:root[data-style="studio"] .dm-mpk-m i.dm-on,:root [data-style="studio"] .dm-mpk-m i.dm-on,:root [data-style="studio"].dm-mpk-m i.dm-on{animation:none!important}:root[data-style="studio"] :is(.dm-mpk-p,.dm-mpk-o .dm-ck svg,.dm-mpk-note,.dm-mpk-m i),:root [data-style="studio"] :is(.dm-mpk-p,.dm-mpk-o .dm-ck svg,.dm-mpk-note,.dm-mpk-m i),:root [data-style="studio"]:is(.dm-mpk-p,.dm-mpk-o .dm-ck svg,.dm-mpk-note,.dm-mpk-m i){transition:none!important}}

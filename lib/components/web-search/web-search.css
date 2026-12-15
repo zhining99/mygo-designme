@@ -1,0 +1,121 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Web search ---------- */
+/* the agent's searches as a trail: each query with what came back, each page with whether it was read, skimmed or skipped and
+   why; once done it folds to one line, and the answer under it points back at its pages */
+/* hover fills are a quiet 5%, so they show wherever the trail sits (on the stage, --dm-row is the stage's own colour) */
+.dm-wsx{padding:6px;display:flex;flex-direction:column;font-size:13px;--dm-row:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+/* its motion (the core's motion pieces, owner, 26 Nov): a press on the head or a search shows at once, a step deeper than its
+   hover (.mx-press); the spinner crossfades to the globe when it is done (.mx-ic); the card grows on the spring (.mx-grow) */
+.dm-wsx{--dm-row-press:color-mix(in srgb,var(--dm-fg) 9%,transparent)}
+:root[data-style="studio"] .dm-wsx,:root [data-style="studio"] .dm-wsx,:root [data-style="studio"].dm-wsx{--dm-row-press:var(--dm-row-on)}
+/* the head's mark sits as far from the top as from the side: 16px in from the panel's edges (owner, 21 Nov: "more padding at
+   the top of the card?") */
+.dm-wsx-h{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:var(--dm-r-in);text-align:left;font-size:13.5px;transition:background var(--dm-t-fast)}
+@media (hover:hover) and (pointer:fine){.dm-wsx-h:hover{background:var(--dm-row)}}
+/* every part on shared columns, in every style (owner, 18 Nov): the head's mark and every row's mark (the search glass, the
+   asked-again arrow, a page's site initial) are centred in one 20px column, and every row's words start where the head's do */
+.dm-wsx-ic{width:20px;height:20px;flex:none;display:grid;place-items:center;color:var(--dm-fg2)}
+.dm-wsx-ic .dm-spin{width:11px;height:11px}
+.dm-wsx-st{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-wsx-h>.dm-i{color:var(--dm-muted);transition:transform .32s var(--dm-ease)}
+.dm-wsx-h[aria-expanded="false"]>.dm-i{transform:rotate(-90deg)}
+/* the sites it went to, as a small stack of initials, the rest counted */
+/* side by side, never stacked over each other (owner, 18 Nov) */
+.dm-wsx-marks{display:flex;align-items:center;gap:2px}
+.dm-wsx-marks span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--dm-chip);color:var(--dm-fg2);font-size:10.5px;font-weight:500;transition:background .2s,color .2s}
+.dm-wsx-marks span.dm-n{background:var(--dm-surface);color:var(--dm-muted);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-line) 50%,transparent);font-size:10px}
+.dm-wsx-marks span.dm-hl{background:var(--dm-fg2);color:var(--dm-surface)}
+.dm-wsx-list{display:flex;flex-direction:column;gap:2px;padding:2px 0 var(--dm-s-1)}
+.dm-wsx-q{display:flex;flex-direction:column}
+.dm-wsx-qh{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto 12px;align-items:center;column-gap:10px;width:100%;padding:6px 10px;border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)));text-align:left;transition:background var(--dm-t-fast)}
+.dm-wsx-q.dm-hl>.dm-wsx-qh{background:var(--dm-row)}
+@media (hover:hover) and (pointer:fine){.dm-wsx-qh:hover{background:var(--dm-row)}}
+.dm-wsx-qh>.dm-i:first-child{justify-self:center;color:var(--dm-muted)}
+.dm-wsx-qh .dm-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-wsx-qh .dm-n,.dm-wsx-qh .dm-tm{font-size:12px;color:var(--dm-muted);white-space:nowrap}
+/* a query and its Searching have the loader's sweep (.shim) while it runs: their own colours step aside for it */
+.dm-wsx-qh .dm-t:not(.dm-shim){color:var(--dm-fg)}
+.dm-wsx-qh .dm-n.dm-shim{color:transparent}
+@media (prefers-reduced-motion:reduce){.dm-wsx-qh .dm-n.dm-shim{color:var(--dm-fg)}}
+.dm-wsx-qh .dm-n{margin-right:-2px}
+.dm-wsx-qh .dm-n.dm-none{color:var(--dm-warn)}
+.dm-wsx-qh>.dm-i:last-child{color:var(--dm-muted);transition:transform .32s var(--dm-ease)}
+.dm-wsx-qh[aria-expanded="true"]>.dm-i:last-child{transform:rotate(90deg)}
+/* a search that found nothing has no chevron and keeps no room for one: its count and time end where the chevrons and the
+   pages' tags end (owner, 21 Nov) */
+.dm-wsx-qh.dm-empty{grid-template-columns:20px minmax(0,1fr) auto auto}
+.dm-wsx-qh.dm-empty>.dm-i:last-child{display:none}
+/* the asked-again note is a row of the trail like the queries: as tall as a query row, so the lines keep one rhythm (owner, 23 Nov) */
+.dm-wsx-rw{display:flex;align-items:center;gap:10px;min-height:32px;margin-top:2px;padding:0 10px;font-size:12px;color:var(--dm-muted)}
+.dm-wsx-rw .dm-i{margin-inline:4px}
+.dm-wsx-rs{list-style:none;margin:0;padding:2px 0 var(--dm-s-1);display:flex;flex-direction:column;gap:2px}
+.dm-wsx-r{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:5px 10px;border-radius:calc(9px * var(--dm-rk-m,var(--dm-rk)));transition:background var(--dm-t-fast);cursor:default}
+.dm-wsx-r.dm-hl{background:var(--dm-row)}
+@media (hover:hover) and (pointer:fine){.dm-wsx-r:hover{background:var(--dm-row)}}
+.dm-wsx-r:focus-visible{outline-offset:-2px}
+.dm-wsx-fav{width:20px;height:20px;border-radius:calc(6px * var(--dm-rk-s,var(--dm-rk)));display:grid;place-items:center;background:var(--dm-chip);color:var(--dm-fg2);font-size:10.5px;font-weight:500}
+.dm-wsx-r .dm-tx{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.dm-wsx-r .dm-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--dm-fg)}
+.dm-wsx-r .dm-d{font-size:11.5px;color:var(--dm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-wsx-r.dm-skip .dm-t{color:var(--dm-muted)}
+.dm-wsx-r .dm-tag .dm-spin{width:9px;height:9px}
+/* on a hovered or lit row the grey Read and Skimmed chips lift to white (one step lighter in dark mode), so they stand out
+   against the row's hover fill rather than melting into it (owner, 22 Nov), in every style */
+.dm-wsx{--dm-wsx-lift:var(--dm-surface)}
+:root[data-theme="dark"] .dm-wsx{--dm-wsx-lift:var(--dm-hover)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dm-wsx{--dm-wsx-lift:var(--dm-hover)}}
+.dm-wsx-r .dm-tag{transition:background-color var(--dm-t-fast)}
+@media (hover:hover) and (pointer:fine){.dm-wsx-r:is(:hover,.dm-hl) .dm-tag:not(.dm-warn){background:var(--dm-wsx-lift)}}
+.dm-wsx-ans{padding:var(--dm-s-2) 10px 6px;font-size:13.5px;line-height:1.6;color:var(--dm-fg)}
+.dm-wsx-ans:empty{display:none}
+/* the number sits in the middle of its circle: its line is as tall as its figures, so a taller line round it (Studio's 22px
+   answer lines set it 2.5px low) never moves it (owner, 21 Nov: "padding is off in this number") */
+/* a citation number is a true circle, 18 by 18 (owner, 23 Nov: it looked like neither a circle nor a square) */
+.dm-wsx-cite{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;margin:0 1px;border-radius:50%;background:var(--dm-chip);color:var(--dm-fg2);font-size:11px;line-height:1;font-weight:500;vertical-align:1px;transition:background var(--dm-t-fast),color var(--dm-t-fast)}
+.dm-wsx-cite.dm-on{background:var(--dm-fg2);color:var(--dm-surface)}
+@media (hover:hover) and (pointer:fine){.dm-wsx-cite:hover{background:var(--dm-fg2);color:var(--dm-surface)}}
+.dm-wsx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Studio (lead and owner, 18 Nov): a card of its own, bare or not, as Reasoning trail is: a hairline-outlined round card
+   with the search head on top and a hairline under it, everything on shared columns. Content sits 16px in from the card's
+   edges. The head's spinner (a globe once done) sits in a 28px neutral tile, and every row's leading mark (a query's search
+   glass, the asked-again arrow, a page's site initial) is centred in that same 28px column, so every row's words start where
+   the head's do. A row's hover fill spans the content, from the tile's left edge to the content's right edge, never wider;
+   the chevrons are centred in a 28px column at the end, the one the head's chevron circle (its quiet hover) fills. A row
+   with no chevron (a page, a search that found nothing) keeps no room for one: its tag or time ends on the content's right
+   edge (owner, 22 Nov). The answer is the card's own paragraph under a hairline. The card grows and
+   shrinks with what it holds (grow()), so as the trail folds once the searching is done it eases down to the head and the
+   answer, staying centred. Colour only for meaning: "No results" and a skipped page in the warning colour; sites, counts
+   and pages read are grey */
+:root[data-style="studio"] .dm-wsx.dm-wsx.dm-wsx,:root [data-style="studio"] .dm-wsx.dm-wsx.dm-wsx,:root [data-style="studio"].dm-wsx.dm-wsx.dm-wsx{padding:0;background:var(--dm-surface);box-shadow:var(--dm-shadow);border-radius:var(--dm-r-card);overflow:clip;container-type:inline-size}
+/* on a phone the head drops its stack of site initials, so its words fit: "3 searches, 6 pages read" whole */
+@container (max-width:400px){:root[data-style="studio"] .dm-wsx-marks,:root [data-style="studio"] .dm-wsx-marks,:root [data-style="studio"].dm-wsx-marks{display:none}}
+:root[data-style="studio"] .dm-wsx.dm-growing,:root [data-style="studio"] .dm-wsx.dm-growing,:root [data-style="studio"].dm-wsx.dm-growing{overflow-clip-margin:0px}
+/* the head's tile sits 16px from the top as from the side, and its chevron's circle 16px from the top and the right */
+:root[data-style="studio"] .dm-wsx-h,:root [data-style="studio"] .dm-wsx-h,:root [data-style="studio"].dm-wsx-h{min-height:calc(28px + 2 * var(--dm-strip-y));padding:0 23px 0 16px;gap:12px;border-radius:0;font-size:13.5px}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-wsx-h:hover,:root [data-style="studio"] .dm-wsx-h:hover,:root [data-style="studio"].dm-wsx-h:hover{background:none}}
+:root[data-style="studio"] .dm-wsx-h:focus-visible,:root [data-style="studio"] .dm-wsx-h:focus-visible,:root [data-style="studio"].dm-wsx-h:focus-visible{outline-offset:-2px;border-radius:var(--dm-r-card)}
+:root[data-style="studio"] .dm-wsx-ic,:root [data-style="studio"] .dm-wsx-ic,:root [data-style="studio"].dm-wsx-ic{width:28px;height:28px;border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));background:var(--dm-chip);box-shadow:inset 0 0 0 1px var(--dm-hair)}
+:root[data-style="studio"] .dm-wsx-st,:root [data-style="studio"] .dm-wsx-st,:root [data-style="studio"].dm-wsx-st{font-weight:500}
+:root[data-style="studio"] .dm-wsx-st:not(.dm-shim),:root [data-style="studio"] .dm-wsx-st:not(.dm-shim),:root [data-style="studio"].dm-wsx-st:not(.dm-shim){color:var(--dm-fg)}
+:root[data-style="studio"] .dm-wsx-marks,:root [data-style="studio"] .dm-wsx-marks,:root [data-style="studio"].dm-wsx-marks{margin-right:2px}
+:root[data-style="studio"] .dm-wsx-h>.dm-i,:root [data-style="studio"] .dm-wsx-h>.dm-i,:root [data-style="studio"].dm-wsx-h>.dm-i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 7px transparent;transition:transform var(--dm-t) var(--dm-ease),background-color var(--dm-t-fast) var(--dm-ease),box-shadow var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-wsx-h:hover>.dm-i,:root [data-style="studio"] .dm-wsx-h:hover>.dm-i,:root [data-style="studio"].dm-wsx-h:hover>.dm-i{background:var(--dm-row);box-shadow:0 0 0 7px var(--dm-row);color:var(--dm-fg)}}
+/* the first row's words sit 16px under the divider, its hover box reaching out 6px round them (owner, 19 Nov: a body's
+   first row sits 16px under a divider, no more), and the list ends as far under its last row */
+:root[data-style="studio"] .dm-wsx-list,:root [data-style="studio"] .dm-wsx-list,:root [data-style="studio"].dm-wsx-list{gap:0;padding:10px 16px;border-top:1px solid var(--dm-line)}
+:root[data-style="studio"] .dm-wsx-qh,:root [data-style="studio"] .dm-wsx-qh,:root [data-style="studio"].dm-wsx-qh{grid-template-columns:28px minmax(0,1fr) auto auto 28px;column-gap:12px;width:100%;margin-inline:0;padding:6px 0;border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));transition:background-color var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-wsx-qh>.dm-i,:root [data-style="studio"] .dm-wsx-qh>.dm-i,:root [data-style="studio"].dm-wsx-qh>.dm-i{justify-self:center}
+:root[data-style="studio"] .dm-wsx-qh .dm-n,:root [data-style="studio"] .dm-wsx-qh .dm-n,:root [data-style="studio"].dm-wsx-qh .dm-n{margin-right:-4px}
+:root[data-style="studio"] .dm-wsx-qh.dm-empty,:root [data-style="studio"] .dm-wsx-qh.dm-empty,:root [data-style="studio"].dm-wsx-qh.dm-empty{grid-template-columns:28px minmax(0,1fr) auto auto;padding-right:6px}
+:root[data-style="studio"] .dm-wsx-qh .dm-n,:root [data-style="studio"] .dm-wsx-qh .dm-n,:root [data-style="studio"].dm-wsx-qh .dm-n,:root[data-style="studio"] .dm-wsx-qh .dm-tm,:root [data-style="studio"] .dm-wsx-qh .dm-tm,:root [data-style="studio"].dm-wsx-qh .dm-tm{font-variant-numeric:tabular-nums}
+:root[data-style="studio"] .dm-wsx-rw,:root [data-style="studio"] .dm-wsx-rw,:root [data-style="studio"].dm-wsx-rw{margin-top:0;padding:0;gap:12px}
+:root[data-style="studio"] .dm-wsx-rw .dm-i,:root [data-style="studio"] .dm-wsx-rw .dm-i,:root [data-style="studio"].dm-wsx-rw .dm-i{margin-inline:8px}
+:root[data-style="studio"] .dm-wsx-rs,:root [data-style="studio"] .dm-wsx-rs,:root [data-style="studio"].dm-wsx-rs{padding:0 0 4px;gap:0}
+/* a row's hover fill reaches 8px out round its content, so nothing in it (the Read chip, the mark) touches the fill's edge (owner, 23 Nov) */
+:root[data-style="studio"] .dm-wsx-r,:root [data-style="studio"] .dm-wsx-r,:root [data-style="studio"].dm-wsx-r{grid-template-columns:28px minmax(0,1fr) auto;column-gap:12px;margin-inline:-8px;padding:6px 8px;border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));transition:background-color var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-wsx-fav,:root [data-style="studio"] .dm-wsx-fav,:root [data-style="studio"].dm-wsx-fav{justify-self:center;border-radius:calc(4px * var(--dm-rk-s,var(--dm-rk)));box-shadow:inset 0 0 0 1px var(--dm-hair)}
+:root[data-style="studio"] .dm-wsx-ans,:root [data-style="studio"] .dm-wsx-ans,:root [data-style="studio"].dm-wsx-ans{padding:16px;border-top:1px solid var(--dm-line);line-height:22px}
+/* Studio dark's hover fill is lighter than its --dm-hover, so a lifted chip steps further up to stand out on it */
+:root[data-style="studio"][data-theme="dark"] .dm-wsx,:root[data-theme="dark"] [data-style="studio"] .dm-wsx,:root[data-theme="dark"] [data-style="studio"].dm-wsx{--dm-wsx-lift:color-mix(in srgb,var(--dm-fg) 16%,var(--dm-surface))}
+@media (prefers-color-scheme:dark){:root[data-style="studio"]:not([data-theme="light"]) .dm-wsx,:root:not([data-theme="light"]) [data-style="studio"] .dm-wsx,:root:not([data-theme="light"]) [data-style="studio"].dm-wsx{--dm-wsx-lift:color-mix(in srgb,var(--dm-fg) 16%,var(--dm-surface))}}
+:root[data-style="studio"] .dm-wsx-cite,:root [data-style="studio"] .dm-wsx-cite,:root [data-style="studio"].dm-wsx-cite{transition:background-color var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}

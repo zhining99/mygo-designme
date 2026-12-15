@@ -1,0 +1,90 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Plan review ---------- */
+/* the plan the agent posts in the chat: no container; with .panel it becomes a card */
+.dm-plx{padding:14px 0;display:flex;flex-direction:column;gap:10px;--dm-row:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+.dm-plx.dm-panel{padding:var(--dm-s-4)}
+/* its motion (the core's motion pieces, owner, 26 Nov): one highlight glides from step to step in every style (.mx-glide); a
+   press shows at once (.mx-press, no scale); a step's number, spinner, clock and tick crossfade, as Skip's cross and undo do
+   (.mx-ic); and the plan grows on the spring as its lines arrive (.mx-grow) */
+.dm-plx-h{display:flex;align-items:center;gap:10px}
+/* the header's mark sits in the steps' 32px number column, centred */
+.dm-plx-mk{color:var(--dm-accent-fg,var(--dm-accent));margin-inline:9px}
+.dm-plx-ht{display:flex;flex-direction:column;min-width:0}
+.dm-plx-ht b{font-weight:500;font-size:13.5px}
+.dm-plx-st{font-size:12.5px}
+/* every part on shared columns, in every style (owner, 18 Nov): the header's mark and each step's number are centred in one
+   32px column, so the steps' words start where the title's do, and a step's buttons and time end on the content's right edge;
+   a step's hover fill reaches 8px out round it, into the padding, as Add a step's does (owner, 26 Nov) */
+.dm-plx-list{list-style:none;margin:0 calc(-1 * var(--dm-s-2));padding:0;display:flex;flex-direction:column;counter-reset:s}
+.dm-plx-s{display:flex;align-items:flex-start;gap:10px;padding:7px var(--dm-s-2);border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)));font-size:13px;transition:background .25s,opacity .35s;position:relative}
+@media (hover:hover) and (pointer:fine){.dm-plx-s:hover{background:var(--dm-row)}}
+.dm-plx-s .dm-n{width:20px;height:20px;margin:1px 6px 0;border-radius:50%;background:var(--dm-chip);display:grid;place-items:center;font-size:11px;font-variant-numeric:tabular-nums;color:var(--dm-muted);flex:none;transition:background .35s,color .35s}
+@media (hover:hover) and (pointer:fine){.dm-plx-s:hover .dm-n{background:var(--dm-surface)}}
+.dm-plx-s .dm-b{flex:1;min-width:0;display:flex;flex-direction:column}
+/* (a 20px line, with the number on it: the number and the words share one centre, with even room above and below) */
+.dm-plx-s .dm-t{min-width:0;outline:0;border-radius:var(--dm-r-tiny,5px);padding:1px 3px;margin:0 -3px;line-height:20px}
+/* the line a step reports: it opens under the step, in the step's colour while it waits on something */
+.dm-plx-s .dm-d{font-size:12px;color:var(--dm-muted);display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--dm-ease)}
+.dm-plx-s .dm-d.dm-on{grid-template-rows:1fr}
+.dm-plx-s .dm-d>span{overflow:hidden;min-height:0}
+/* a running step's note ("Retrying") has the loader's sweep; the note it replaces fades out in its own colour, unswept */
+.dm-plx-s .dm-d>.dm-shim.dm-out{color:inherit;background:none;animation:none}
+.dm-plx-s .dm-d.dm-warn{color:var(--dm-warn)}
+.dm-plx-tm{margin-left:auto;font-size:12px;color:var(--dm-muted)}
+.dm-plx-tm:empty{display:none}
+.dm-plx-s .dm-n .dm-spin{width:10px;height:10px}
+.dm-plx-s .dm-t:focus{background:var(--dm-surface);box-shadow:0 0 0 1px color-mix(in srgb,var(--dm-field-line-strong) 50%,transparent)}
+/* (the skip button takes no more height than a step's line, so a step has the same room above and below its words) */
+.dm-plx-s .dm-ib{width:24px;height:24px;margin-block:-1.25px;opacity:0;transition:opacity .2s}
+.dm-plx-s .dm-ib:focus-visible{opacity:1}
+@media (hover:hover) and (pointer:fine){.dm-plx-s:hover .dm-ib{opacity:1}}
+.dm-plx-s.dm-off{opacity:.45}
+.dm-plx-s.dm-off .dm-t{text-decoration:line-through}
+.dm-plx-s.dm-run .dm-n{background:var(--dm-accent-bg);color:var(--dm-accent-fg,var(--dm-accent))}
+/* a finished step is neutral with the green tick, no green fill (owner, 18 Nov) */
+.dm-plx-s.dm-done .dm-n{background:var(--dm-chip);color:var(--dm-ok)}
+.dm-plx-s.dm-retry .dm-n{background:var(--dm-warn-bg);color:var(--dm-warn)}
+.dm-plx-s.dm-edited .dm-t::after{content:"edited";margin-left:6px;font-size:11px;color:var(--dm-accent-fg,var(--dm-accent))}
+.dm-plx-add{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--dm-fg2);margin-inline:calc(-1 * var(--dm-s-2));padding:6px var(--dm-s-2);align-self:stretch;border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)))}
+.dm-plx-add .dm-i{margin-inline:10px}
+@media (hover:hover) and (pointer:fine){.dm-plx-add:hover{color:var(--dm-fg);background:var(--dm-row)}}
+/* the footer's buttons end on the content's right edge, also on a phone, where the note beside them is left out */
+.dm-plx-f{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+/* the footer sits under a hairline in Soft and Blueprint, in every state (owner, 21 Nov: "shouldn't there be a divider line
+   there?"), 16px under the last step and 16px over its buttons, as the card's own edges are; Studio's is a foot strip (below) */
+.dm-plx-f{margin-top:6px;padding-top:var(--dm-s-4);border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent)}
+.dm-plx-n{flex:1;font-size:12px;min-width:0}
+@media (max-width:480px){.dm-plx-n{display:none}}
+/* Studio (lead and owner, 18 Nov): a card with the plan and an off-white foot strip, everything on shared columns. Its
+   content sits 16px in from every edge: the header's mark sits in a 32px neutral tile, and each step's number circle is
+   centred in that same 32px column, as Add a step's plus is, so every step's words start where the title's do. A step's
+   hover fill spans the content, from the tile's left edge to the content's right edge, never wider; the skip button is
+   centred in a 32px column at its end. The foot strip's hint starts at the content's left edge, and its buttons sit 8px from
+   the card's edges, the 28px buttons' 14px ends and 8px making the card's 22px corner. A queued step is a hairline circle with its number, the step in hand a spinner ring in the accent (white in dark mode), one
+   waiting out a problem an orange ring with its clock, a finished one a neutral circle with a green ring and tick (no green
+   fill, as a finished row has none): two hues, and only on
+   steps that run or have run. Each step's line comes in only once the agent has done it (or is waiting on something), and
+   the header sums the run up only once it is over. "edited" is quiet grey text */
+:root[data-style="studio"] .dm-plx.dm-panel,:root [data-style="studio"] .dm-plx.dm-panel,:root [data-style="studio"].dm-plx.dm-panel{padding:16px 16px 0}
+:root[data-style="studio"] .dm-plx.dm-panel.dm-growing,:root [data-style="studio"] .dm-plx.dm-panel.dm-growing,:root [data-style="studio"].dm-plx.dm-panel.dm-growing{overflow-clip-margin:0px}
+:root[data-style="studio"] .dm-plx-h,:root [data-style="studio"] .dm-plx-h,:root [data-style="studio"].dm-plx-h{position:relative;gap:12px}
+:root[data-style="studio"] .dm-plx-h::before,:root [data-style="studio"] .dm-plx-h::before,:root [data-style="studio"].dm-plx-h::before{content:"";position:absolute;left:0;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:calc(9px * var(--dm-rk-m,var(--dm-rk)));background:var(--dm-chip);box-shadow:inset 0 0 0 1px var(--dm-hair)}
+:root[data-style="studio"] .dm-plx-mk,:root [data-style="studio"] .dm-plx-mk,:root [data-style="studio"].dm-plx-mk{margin-inline:9px;color:var(--dm-accent-mark)}
+:root[data-style="studio"] .dm-plx-ht b,:root [data-style="studio"] .dm-plx-ht b,:root [data-style="studio"].dm-plx-ht b{line-height:20px}
+:root[data-style="studio"] .dm-plx-st,:root [data-style="studio"] .dm-plx-st,:root [data-style="studio"].dm-plx-st{line-height:18px}
+:root[data-style="studio"] .dm-plx-tm,:root [data-style="studio"] .dm-plx-tm,:root [data-style="studio"].dm-plx-tm{font-variant-numeric:tabular-nums}
+:root[data-style="studio"] .dm-plx-list,:root [data-style="studio"] .dm-plx-list,:root [data-style="studio"].dm-plx-list{margin:0 calc(-1 * var(--dm-s-2))}
+:root[data-style="studio"] .dm-plx-s,:root [data-style="studio"] .dm-plx-s,:root [data-style="studio"].dm-plx-s{gap:12px;padding:7px var(--dm-s-2);border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));transition:background-color var(--dm-t-fast) var(--dm-ease),opacity var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-plx-s .dm-n,:root [data-style="studio"] .dm-plx-s .dm-n,:root [data-style="studio"].dm-plx-s .dm-n{margin:1px 6px 0;background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-line-strong) 50%,transparent);transition:background-color var(--dm-t-fast) var(--dm-ease),box-shadow var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-plx-s:hover .dm-n,:root [data-style="studio"] .dm-plx-s:hover .dm-n,:root [data-style="studio"].dm-plx-s:hover .dm-n{background:var(--dm-surface)}}
+:root[data-style="studio"] .dm-plx-s.dm-run .dm-n,:root [data-style="studio"] .dm-plx-s.dm-run .dm-n,:root [data-style="studio"].dm-plx-s.dm-run .dm-n{box-shadow:none;color:var(--dm-fg)}
+:root[data-style="studio"] .dm-plx-s.dm-run .dm-n .dm-spin,:root [data-style="studio"] .dm-plx-s.dm-run .dm-n .dm-spin,:root [data-style="studio"].dm-plx-s.dm-run .dm-n .dm-spin{width:20px;height:20px;border:1.5px solid var(--dm-line);border-top-color:var(--dm-accent-mark);animation-duration:.9s}
+:root[data-style="studio"] .dm-plx-s.dm-retry .dm-n,:root [data-style="studio"] .dm-plx-s.dm-retry .dm-n,:root [data-style="studio"].dm-plx-s.dm-retry .dm-n{background:none;box-shadow:inset 0 0 0 1.5px var(--dm-warn-mark);color:var(--dm-warn-mark)}
+:root[data-style="studio"] .dm-plx-s.dm-done .dm-n,:root [data-style="studio"] .dm-plx-s.dm-done .dm-n,:root [data-style="studio"].dm-plx-s.dm-done .dm-n{background:var(--dm-surface);box-shadow:inset 0 0 0 1.5px var(--dm-ok-mark);color:var(--dm-ok-mark)}
+:root[data-style="studio"] .dm-plx-s.dm-done .dm-n .dm-i,:root [data-style="studio"] .dm-plx-s.dm-done .dm-n .dm-i,:root [data-style="studio"].dm-plx-s.dm-done .dm-n .dm-i{width:11px;height:11px;stroke-width:2.4}
+:root[data-style="studio"] .dm-plx-s.dm-edited .dm-t::after,:root [data-style="studio"] .dm-plx-s.dm-edited .dm-t::after,:root [data-style="studio"].dm-plx-s.dm-edited .dm-t::after{color:var(--dm-muted)}
+:root[data-style="studio"] .dm-plx-add,:root [data-style="studio"] .dm-plx-add,:root [data-style="studio"].dm-plx-add{align-self:stretch;gap:12px;margin:-4px calc(-1 * var(--dm-s-2)) 0;padding:6px var(--dm-s-2);border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));transition:background-color var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-plx-add .dm-i,:root [data-style="studio"] .dm-plx-add .dm-i,:root [data-style="studio"].dm-plx-add .dm-i{margin-inline:10px}
+:root[data-style="studio"] .dm-plx.dm-panel .dm-plx-f .dm-plx-stop,:root [data-style="studio"] .dm-plx.dm-panel .dm-plx-f .dm-plx-stop,:root [data-style="studio"].dm-plx.dm-panel .dm-plx-f .dm-plx-stop{margin-right:0}
+:root[data-style="studio"] .dm-plx.dm-panel .dm-plx-f,:root [data-style="studio"] .dm-plx.dm-panel .dm-plx-f,:root [data-style="studio"].dm-plx.dm-panel .dm-plx-f{justify-content:flex-end;gap:4px;margin:6px -16px 0;padding:var(--dm-strip-y) 16px;border-top:1px solid var(--dm-line);background:var(--dm-strip);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+:root[data-style="studio"] .dm-plx.dm-panel .dm-plx-n,:root [data-style="studio"] .dm-plx.dm-panel .dm-plx-n,:root [data-style="studio"].dm-plx.dm-panel .dm-plx-n{padding-left:0}

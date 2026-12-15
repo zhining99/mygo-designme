@@ -1,0 +1,53 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Source stack ---------- */
+/* everything the agent read, folded into one pill under the answer: the first sources' marks side by side (never stacked
+   over each other, owner, 18 Nov) and the count. Open, a filter and the list: each source's mark, its title and where it
+   came from, how much it counted, and a button to open it. A mark is a vivid fill of its own with white letters (or an
+   avatar colour with its own ink); Studio keeps its marks one neutral grey. It sits on the stage, not on a card, so a row's
+   hover fill is a quiet step darker than the stage (owner, 18 Nov), reaching out round the row's mark and words */
+.dm-ssx{display:flex;flex-direction:column;gap:10px;align-items:flex-start;--dm-row:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+/* its motion (the core's motion pieces, owner, 26 Nov): one highlight glides from source to source in every style (.mx-glide);
+   a filter moves the rows (reflow()) as the list eases to its new height, its hover fills kept while it does; a press on Open
+   shows at once, a step deeper than its hover (.mx-press) */
+.dm-ssx{--dm-row-press:color-mix(in srgb,var(--dm-fg) 9%,transparent)}
+:root[data-style="studio"] .dm-ssx,:root [data-style="studio"] .dm-ssx,:root [data-style="studio"].dm-ssx{--dm-row-press:var(--dm-row-on)}
+.dm-ssx-list{overflow-clip-margin:8px}
+.dm-ssx-pill{display:inline-flex;align-items:center;gap:var(--dm-s-2);height:30px;padding:0 10px 0 6px;border-radius:var(--dm-r-pill);background:var(--dm-chip-fill);font-size:12.5px;color:var(--dm-fg2);transition:background .25s,color .25s}
+@media (hover:hover) and (pointer:fine){.dm-ssx-pill:hover{background:var(--dm-chip-fill-h);color:var(--dm-fg)}}
+.dm-ssx-pill>svg{transition:transform .4s var(--dm-ease)}
+.dm-ssx-pill[aria-expanded="true"]>svg{transform:rotate(180deg)}
+.dm-ssx-ics{display:flex;gap:2px}
+.dm-ssx-ics span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:500;color:#fff}
+.dm-ssx-box{width:100%}
+.dm-ssx-in{padding:2px 0 var(--dm-s-1);display:flex;flex-direction:column;gap:var(--dm-s-2)}
+.dm-ssx-fl{display:flex;gap:var(--dm-s-2);flex-wrap:wrap}
+/* the filters are white chips with a dimmed grey edge; the picked one's edge is a step stronger */
+.dm-ssx-fl .dm-chip{background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-pick-line) 50%,transparent)}
+@media (hover:hover) and (pointer:fine){.dm-ssx-fl .dm-chip:hover{background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-faint) 50%,transparent)}}
+.dm-ssx-list{display:flex;flex-direction:column;gap:2px;margin-inline:-6px}
+.dm-ssx-s{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)));font-size:13px;transition:background .25s}
+@media (hover:hover) and (pointer:fine){.dm-ssx-s:hover{background:var(--dm-row)}}
+.dm-ssx-s .dm-ssx-fv{width:22px;height:22px;border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));display:grid;place-items:center;font-size:9.5px;font-weight:500;color:#fff;flex:none}
+.dm-ssx-s .dm-ssx-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm-ssx-s .dm-ssx-h{font-size:12px;color:var(--dm-muted)}
+.dm-ssx-s .dm-ssx-rel{width:36px;height:4px;border-radius:var(--dm-r-tiny,2px);background:var(--dm-line);overflow:hidden;flex:none}
+.dm-ssx-s .dm-ssx-rel i{display:block;height:100%;background:var(--dm-accent-mark,var(--dm-accent));border-radius:var(--dm-r-tiny,2px);transform-origin:left;animation:dm-ssrel .8s var(--dm-ease) both}
+@keyframes dm-ssrel{from{transform:scaleX(0)}}
+.dm-ssx-s .dm-ib{width:24px;height:24px;opacity:0;transition:opacity .2s}
+@media (hover:hover) and (pointer:fine){.dm-ssx-s:hover .dm-ib{opacity:1}}
+.dm-ssx-s .dm-ib:focus-visible{opacity:1}
+/* nothing in it grows or shrinks when it is pressed (owner, 18 Nov) */
+.dm-ssx :is(.dm-ib,.dm-pill):active,:root[data-style="studio"] .dm-ssx .dm-ib:active,:root [data-style="studio"] .dm-ssx .dm-ib:active,:root [data-style="studio"].dm-ssx .dm-ib:active{transform:none}
+/* Studio (owner, 18 Nov): the sources' marks are one neutral grey with a hairline, not a colour each */
+:root[data-style="studio"] :is(.dm-ssx-ics span,.dm-ssx-s .dm-ssx-fv),:root [data-style="studio"] :is(.dm-ssx-ics span,.dm-ssx-s .dm-ssx-fv),:root [data-style="studio"]:is(.dm-ssx-ics span,.dm-ssx-s .dm-ssx-fv){background:var(--dm-chip)!important;color:var(--dm-fg2)!important;box-shadow:inset 0 0 0 1px var(--dm-hair)}
+:root[data-style="studio"] .dm-ssx-s,:root [data-style="studio"] .dm-ssx-s,:root [data-style="studio"].dm-ssx-s{border-radius:var(--dm-r-in)}
+/* the filter chips keep their quiet edge: the one hover fills them, and the picked one has the stronger fill (owner, 21 Nov:
+   never a stronger edge); the sources pill deepens by the same fill, and holds the stronger one while its list is open
+   (Agent harness keeps its own) */
+:root[data-style="studio"] .dm-ssx-fl .dm-chip,:root [data-style="studio"] .dm-ssx-fl .dm-chip,:root [data-style="studio"].dm-ssx-fl .dm-chip{transition:background-color var(--dm-t-fast) var(--dm-ease),box-shadow var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-ssx-fl .dm-chip:not(.dm-on):hover,:root [data-style="studio"] .dm-ssx-fl .dm-chip:not(.dm-on):hover,:root [data-style="studio"].dm-ssx-fl .dm-chip:not(.dm-on):hover{background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-pick-line) 50%,transparent),inset 0 0 0 99px var(--dm-row)}}
+:root[data-style="studio"] .dm-ssx-fl .dm-chip.dm-on,:root [data-style="studio"] .dm-ssx-fl .dm-chip.dm-on,:root [data-style="studio"].dm-ssx-fl .dm-chip.dm-on{background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-pick-line) 50%,transparent),inset 0 0 0 99px var(--dm-row-on)}
+:root[data-style="studio"] .dm-ssx-pill:not(.dm-ahx *),:root [data-style="studio"] .dm-ssx-pill:not(.dm-ahx *),:root [data-style="studio"].dm-ssx-pill:not(.dm-ahx *){box-shadow:inset 0 0 0 99px transparent}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-ssx-pill:not(.dm-ahx *):hover,:root [data-style="studio"] .dm-ssx-pill:not(.dm-ahx *):hover,:root [data-style="studio"].dm-ssx-pill:not(.dm-ahx *):hover{background:var(--dm-chip);box-shadow:inset 0 0 0 99px var(--dm-row)}}
+:root[data-style="studio"] .dm-ssx-pill:not(.dm-ahx *)[aria-expanded="true"],:root [data-style="studio"] .dm-ssx-pill:not(.dm-ahx *)[aria-expanded="true"],:root [data-style="studio"].dm-ssx-pill:not(.dm-ahx *)[aria-expanded="true"]{box-shadow:inset 0 0 0 99px var(--dm-row-on)}
+:root[data-style="studio"] :is(.dm-ssx-pill,.dm-ssx-s,.dm-ssx-s .dm-ib),:root [data-style="studio"] :is(.dm-ssx-pill,.dm-ssx-s,.dm-ssx-s .dm-ib),:root [data-style="studio"]:is(.dm-ssx-pill,.dm-ssx-s,.dm-ssx-s .dm-ib){transition:background-color var(--dm-t-fast) var(--dm-ease),color var(--dm-t-fast) var(--dm-ease),opacity var(--dm-t-fast) var(--dm-ease),box-shadow var(--dm-t-fast) var(--dm-ease)}

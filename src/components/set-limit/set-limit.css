@@ -1,0 +1,52 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Set limit ---------- */
+.dm-slx{padding:var(--dm-s-4);display:flex;flex-direction:column;gap:14px;container:slx/inline-size}
+/* the budget figure shares the title's line: the two sit on one baseline */
+.dm-slx-h{display:flex;align-items:first baseline;justify-content:space-between}
+.dm-slx-h>div{display:flex;flex-direction:column;font-size:14px}
+.dm-slx-h b{font-weight:500}
+.dm-slx-h .dm-muted{font-size:12px}
+/* the cap is labelled and reads as a field at rest (owner, 28 Nov): "Cap" in the muted text, then a small field with its $ in
+   front, white with the dimmed field edge, which steps up one grey while you type. A cap you can't change is the figure alone */
+.dm-slx-cap{display:inline-flex;align-items:baseline;gap:var(--dm-s-2)}
+.dm-slx-v{display:inline-flex;align-items:baseline;font-size:14px;font-weight:500!important;letter-spacing:-.02em;padding:3px var(--dm-s-2);border-radius:var(--dm-r-field);cursor:text;transition:box-shadow .2s var(--dm-ease)}
+.dm-slx-v:has(input){background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-field-line) 50%,transparent)}
+.dm-slx-v:has(input):focus-within{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-field-line-strong) 50%,transparent)}
+.dm-slx-v .dm-cur{color:var(--dm-muted);font-weight:400;margin-right:2px}
+@supports (corner-shape:squircle){.dm-slx-v{corner-shape:squircle;border-radius:var(--dm-r-field-sq)}}
+.dm-slx-in{width:3ch;min-width:1ch;padding:0;margin:0;border:0;background:none;font:inherit;font-variant-numeric:tabular-nums;letter-spacing:inherit;color:inherit;text-align:right;outline:none;caret-color:var(--dm-accent-fg,var(--dm-accent))}
+/* the bar, with the same room above and below its knob. The cap it sets is the figure in the head, so the knob carries no
+   amount of its own over it */
+.dm-slx-bar{position:relative;height:12px;border-radius:calc(6px * var(--dm-rk-s,var(--dm-rk)));background:var(--dm-chip);margin:var(--dm-s-2) 0;touch-action:none;cursor:pointer}
+.dm-slx-used{position:absolute;left:0;top:0;bottom:0;border-radius:calc(6px * var(--dm-rk-s,var(--dm-rk)));background:var(--dm-accent-mark,var(--dm-accent));transition:width .8s var(--dm-ease);z-index:1}
+/* the forecast: stripes of the accent, and the legend's swatch is the same stripes */
+.dm-slx{--dm-slx-hatch:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--dm-accent-mark,var(--dm-accent)) 45%,transparent) 0 3px,color-mix(in srgb,var(--dm-accent-mark,var(--dm-accent)) 18%,transparent) 3px 6px)}
+.dm-slx-fc{position:absolute;left:0;top:0;bottom:0;border-radius:calc(6px * var(--dm-rk-s,var(--dm-rk)));background:var(--dm-slx-hatch);transition:width .8s var(--dm-ease)}
+/* the knob: ink, with a quiet grey ring while it is pointed at or dragged (a highlight is never a coloured glow) */
+.dm-slx-k{position:absolute;top:50%;width:6px;height:26px;margin:-13px 0 0 -3px;border-radius:var(--dm-r-pill);background:var(--dm-fg);z-index:2;cursor:grab;transition:box-shadow var(--dm-t-fast) var(--dm-ease)}
+.dm-slx-k.dm-drag{box-shadow:0 0 0 4px color-mix(in srgb,var(--dm-fg) 12%,transparent)}
+@media (hover:hover) and (pointer:fine){.dm-slx-k:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--dm-fg) 12%,transparent)}}
+.dm-slx-k.dm-drag{cursor:grabbing}
+.dm-slx-lg{display:flex;gap:var(--dm-s-4);font-size:12px}
+.dm-slx-lg span{display:flex;align-items:center;gap:6px}
+.dm-slx-lg b{color:var(--dm-fg);font-weight:500}
+.dm-slx-lg i{width:8px;height:8px;border-radius:var(--dm-r-tiny,3px)}
+.dm-slx-lg i.dm-fc{background:var(--dm-slx-hatch)}
+/* the line under the bar. On track: a neutral line with the green tick. Over: a warning notice (owner, 18 Nov), a faint
+   warning tint as wide as the content, the filled warning sign in the warning mark, and the words in the text colour */
+.dm-slx-warn{font-size:12.5px;line-height:18px;min-height:18px}
+.dm-slx-warn .dm-o{display:flex;align-items:center;gap:var(--dm-s-2);color:var(--dm-fg2)}
+.dm-slx-warn .dm-o svg{flex:none;color:var(--dm-ok-mark)}
+.dm-slx-warn .dm-w{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;gap:var(--dm-s-2);padding:var(--dm-s-2) 10px;text-wrap:pretty;border-radius:var(--dm-r-in);background:color-mix(in srgb,var(--dm-warn-bg) 45%,transparent);color:var(--dm-fg)}
+.dm-slx-wi{width:16px;height:16px;margin-top:1px;overflow:visible}
+.dm-slx-wi .dm-a{fill:var(--dm-warn-mark);stroke:var(--dm-warn-mark);stroke-width:2;stroke-linejoin:round}
+.dm-slx-wi .dm-b{fill:none;stroke:var(--dm-surface);stroke-width:2.2;stroke-linecap:round}
+/* what happens at the cap is one switch row in the foot (owner, 28 Nov): its words on the content's left edge and the library's
+   switch ending on its right edge, on by default. The foot sits under a hairline (Soft, Blueprint); Studio gives it a foot strip */
+.dm-slx-ft{display:flex;align-items:center;justify-content:space-between;gap:var(--dm-s-3);font-size:13px;line-height:20px;color:var(--dm-fg);cursor:pointer}
+.dm-slx-ft{border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent);padding-top:var(--dm-s-4)}
+:root[data-style="studio"] .dm-slx-ft,:root [data-style="studio"] .dm-slx-ft,:root [data-style="studio"].dm-slx-ft{margin:0 calc(-1*var(--dm-s-4)) calc(-1*var(--dm-s-4));padding:var(--dm-strip-y) var(--dm-s-4);background:var(--dm-strip);border-top:1px solid var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-slx-warn .dm-w:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){border-radius:0}
+/* Studio (owner, 17 and 20 Nov): its content 16px from each edge; the bar has Studio's soft inner shadow, as Slider's rail does */
+:root[data-style="studio"] .dm-slx.dm-panel,:root [data-style="studio"] .dm-slx.dm-panel,:root [data-style="studio"].dm-slx.dm-panel{padding:16px}
+:root[data-style="studio"] .dm-slx-bar,:root [data-style="studio"] .dm-slx-bar,:root [data-style="studio"].dm-slx-bar{box-shadow:var(--dm-track-ring)}

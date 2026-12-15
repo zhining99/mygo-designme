@@ -1,0 +1,171 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Delegation tree ---------- */
+/* an orchestrator and the agents it hands work to, as a tree that grows while the run plays: a header with the run's title,
+   its status, the time and the total cost, then the tree. A parent's line runs down from its mark and each child branches
+   off it; Soft turns each corner with a curve, Blueprint cuts it at 45 degrees. A line is one tint (the accent mixed into
+   the surface) once its step has started, the grey rail while it is queued, and the bad colour only for a failed step.
+   Agents keep their colours on their avatars and apps show their own logos; lines never take them. The script draws the
+   lines every frame from where the marks are, so they end 1px under the mark they meet and never trail a row that moved,
+   and a new row opens its space, its line draws to it, then it rises in. One soft highlight band per agent eases down its
+   route to the step that agent is on. Marks are small (14px): a ring while queued, a spinner while running, a filled disc
+   with a tick or a cross once done or failed (cut out of the line by a border in the surface colour), the accent disc
+   where the run starts, and an accent ring with a dot while a step waits for a person */
+.dm-atr{--dm-atr-ind:22px;--dm-atr-r:8;--dm-atr-cut:0;--dm-atr-run:var(--dm-accent-mark,var(--dm-accent));--dm-atr-flow:color-mix(in srgb,var(--dm-atr-run) 30%,var(--dm-surface));--dm-atr-ez:cubic-bezier(.22,1,.36,1);container:atr/inline-size;box-sizing:border-box;width:100%;max-width:480px;margin:0 auto;padding:11px var(--dm-s-4) var(--dm-s-1);font-size:13px;line-height:1.4;color:var(--dm-fg)}
+/* its content sits 16px in from every edge (owner, 18 Nov): the head's words, the foot's hairline and words, and each row's
+   mark and trailing cost on the 16px column, with the row's hover fill reaching 8px out round it into the padding (owner,
+   26 Nov: rows keep the head's and foot's columns); nothing in it grows or shrinks when it is pressed */
+.dm-atr :is(.dm-pill,.dm-ib):active{transform:none}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-atr:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){--dm-atr-r:10;--dm-atr-cut:1}
+.dm-atr.dm-bare{max-width:none;padding:0}
+.dm-atr-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--dm-s-3);padding:var(--dm-s-1) 0 var(--dm-s-3)}
+.dm-atr.dm-slim .dm-atr-h{display:none}
+.dm-atr-hd{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dm-atr-t{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-atr-s{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;color:var(--dm-muted);white-space:nowrap}
+.dm-atr-dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--dm-atr-run)}
+.dm-atr[data-s="done"] .dm-atr-dot{background:var(--dm-ok-mark)}
+.dm-atr[data-s="fail"] .dm-atr-dot{background:var(--dm-bad-mark)}
+.dm-atr-tot{flex:none;font-size:14px;font-weight:500}
+/* the tree: one treeitem per agent or step (.atr-n), its row (.atr-b) and the group of its children under it. A row holds a
+   mark, an avatar or an app, the name and what it is on now, and its time and cost (a branch adds up everything under it) */
+.dm-atr-tree{position:relative;padding:var(--dm-s-1) 0}
+.dm-atr:not(.dm-bare) .dm-atr-tree{margin-inline:calc(-1 * var(--dm-s-2))}
+.dm-atr-n{position:relative;outline:0}
+/* (a row is clicked to pick its agent, so it takes the pointer) */
+.dm-atr-b{border-radius:calc(8px * var(--dm-rk-m,var(--dm-rk)));cursor:pointer;transition:background var(--dm-t-fast)}
+/* a row's hover and its selection show on the card's white in light mode too: a quiet 5% of the text colour (owner, 18 Nov) */
+@media (hover:hover) and (pointer:fine){.dm-atr-b:hover{background:color-mix(in srgb,var(--dm-fg) 5%,transparent)}}
+.dm-atr-n[aria-selected="true"]>.dm-atr-b{background:color-mix(in srgb,var(--dm-fg) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-line) 50%,transparent)}
+/* the keyboard's ring only: a row picked with the mouse or a finger shows none, even when a modifier key follows (data-nofv) */
+.dm-atr-n:focus-visible:not([data-nofv])>.dm-atr-b{box-shadow:inset 0 0 0 2px var(--dm-focus)}
+/* (a status mark is drawn 14px in its 18px box, which holds the waiting ring's halo, so the box starts 2px early and the mark
+   itself sits on the content's 16px column) */
+.dm-atr-r{display:flex;align-items:center;gap:var(--dm-s-2);min-height:32px;padding:0 var(--dm-s-2) 0 calc(var(--dm-s-2) - 2px + var(--dm-lv,0) * var(--dm-atr-ind))}
+/* the mark sits over the lines; the parts beside it rise in, so the mark never moves off the end of its line */
+.dm-atr-g{position:relative;z-index:2;width:18px;height:18px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--dm-line-strong)}
+.dm-atr-ring{width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--dm-surface);box-shadow:inset 0 0 0 1.75px currentColor}
+.dm-atr-spin{width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid color-mix(in srgb,var(--dm-atr-run) 22%,var(--dm-surface));border-top-color:var(--dm-atr-run);background:var(--dm-surface);animation:dm-atrrot .8s linear infinite}
+@keyframes dm-atrrot{to{transform:rotate(360deg)}}
+/* (the waiting mark is cut out of its tinted row by a border in the surface colour, like the finished discs) */
+.dm-atr-wt{width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--dm-atr-run);box-shadow:inset 0 0 0 1.75px var(--dm-atr-run),inset 0 0 0 4px var(--dm-surface),0 0 0 2px var(--dm-surface)}
+.dm-atr-g:is([data-m="done"],[data-m="fail"],[data-m="src"]){width:14px;height:14px;margin:2px;box-shadow:0 0 0 2px var(--dm-surface);color:var(--dm-surface)}
+.dm-atr-g[data-m="done"]{background:var(--dm-ok-mark)}
+.dm-atr-g[data-m="fail"]{background:var(--dm-bad-mark)}
+.dm-atr-g[data-m="src"]{background:var(--dm-atr-run)}
+.dm-atr-g svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+/* a tick or a cross draws itself as it lands */
+.dm-atr-g[data-drw] path{stroke-dasharray:1;stroke-dashoffset:1;animation:dm-atrdraw .32s var(--dm-atr-ez) forwards}
+@keyframes dm-atrdraw{to{stroke-dashoffset:0}}
+/* marks are true circles in both styles: Blueprint squares every corner and Soft draws squircles */
+:root .dm-atr .dm-atr-g.dm-atr-g,:root .dm-atr .dm-atr-g.dm-atr-g>span,:root .dm-atr .dm-atr-dot.dm-atr-dot{border-radius:50%!important;corner-shape:round!important}
+/* who: an agent's avatar in its colour (--dm-a, its ink --dm-ai; the orchestrator's is ink), or the app a step works in */
+.dm-atr-av{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:calc(6px * var(--dm-rk-s,var(--dm-rk)));background:var(--dm-a,var(--dm-fg));color:var(--dm-ai,var(--dm-surface))}
+.dm-atr-av .dm-i{width:12px;height:12px}
+.dm-atr-av.dm-app{background:var(--dm-surface);color:var(--dm-fg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-rail) 50%,transparent)}
+.dm-atr-av .dm-brand{width:13px;height:13px}
+/* the name, a chevron that folds a branch, and what it is on now in muted text after it (it shimmers while it runs) */
+/* the words and the cost share one baseline; the mark and the avatar stay centred on the row */
+.dm-atr-w{flex:1;min-width:0;display:flex;align-items:baseline;gap:var(--dm-s-2)}
+.dm-atr-tx{flex:1;min-width:0;display:flex;align-items:baseline;gap:var(--dm-s-2);white-space:nowrap}
+.dm-atr-nm{flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.dm-atr-tg{align-self:center;width:16px;height:16px;margin-left:-6px;flex:none;display:grid;place-items:center;border-radius:calc(4px * var(--dm-rk-s,var(--dm-rk)));color:var(--dm-muted);cursor:pointer;transition:background var(--dm-t-fast),color var(--dm-t-fast)}
+@media (hover:hover) and (pointer:fine){.dm-atr-tg:hover{background:color-mix(in srgb,var(--dm-fg) 9%,transparent);color:var(--dm-fg)}}
+/* its motion pieces (core's "motion pieces", 26 Nov): one highlight glides from row to row in Soft and Blueprint too (.mx-glide),
+   in the rows' own hover fill; a press on a branch's chevron shows at once (.mx-press) */
+.dm-atr-tree.dm-mx-glide{--dm-hg-bg:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+:root[data-style="studio"] .dm-atr-tree.dm-mx-glide,:root [data-style="studio"] .dm-atr-tree.dm-mx-glide,:root [data-style="studio"].dm-atr-tree.dm-mx-glide{--dm-hg-bg:var(--dm-row)}
+.dm-atr-tg svg{width:12px;height:12px;transition:transform .32s var(--dm-ease)}
+.dm-atr-n[aria-expanded="false"]>.dm-atr-b .dm-atr-tg svg{transform:rotate(-90deg)}
+.dm-atr-sub{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--dm-muted)}
+.dm-atr-q{flex:none;display:flex;gap:4px;font-size:12px;color:var(--dm-muted);white-space:nowrap}
+.dm-atr-c{color:var(--dm-fg2)}
+/* the orchestrator's row is the run: its time and cost are the head's clock and total, so it leaves them to the head (owner,
+   18 Nov: no row repeats the head); how its cost splits is in the foot under the tree */
+.dm-atr-n[aria-level="1"]>.dm-atr-b .dm-atr-q{display:none}
+.dm-atr-n[data-s="queued"]>.dm-atr-b .dm-atr-nm{color:var(--dm-fg2)}
+.dm-atr-n[data-s="fail"]>.dm-atr-b .dm-atr-sub{color:var(--dm-bad)}
+/* a step that waits for a person: no band behind it (owner, 18 Nov); its mark, a calm line in the accent and Approve in place
+   say it */
+.dm-atr-n[data-s="wait"]>.dm-atr-b .dm-atr-sub{color:var(--dm-accent-fg,var(--dm-accent))}
+.dm-atr-ask{display:flex;flex-wrap:wrap;gap:var(--dm-s-2);padding:0 var(--dm-s-2) var(--dm-s-2) calc(var(--dm-s-2) - 2px + var(--dm-lv,0) * var(--dm-atr-ind) + 56px)}
+/* the tree grows with its rows (grow(), owner 17 Nov): each new row already opens its own height smoothly, so the panel
+   follows its content frame by frame, with nothing cut off and no room left over; the way on under a row (a fix, Approve and
+   Hold) opens its height the same way. Where a browser can't ease a height to auto, it appears at once */
+.dm-atr.dm-growing{--dm-grow-t:0s;interpolate-size:allow-keywords}
+.dm-atr-ask{overflow:clip;overflow-clip-margin:4px;animation:dm-atrask .42s var(--dm-atr-ez) backwards}
+@keyframes dm-atrask{from{height:0;padding-bottom:0;opacity:0}}
+.dm-atr .dm-atr-n[data-ph="in"]>.dm-atr-b>.dm-atr-ask{animation:dm-atrask .42s var(--dm-atr-ez) backwards,dm-atrin .56s var(--dm-atr-ez) backwards}
+@media (prefers-reduced-motion:reduce){.dm-atr-ask,.dm-atr .dm-atr-n[data-ph="in"]>.dm-atr-b>.dm-atr-ask{animation:none}}
+/* a failed step the orchestrator has rerouted to a retry fades back (its words in the muted grey, so they keep 4.5:1) */
+.dm-atr-n[data-dim]>.dm-atr-b .dm-atr-av{opacity:.5}
+.dm-atr-n[data-dim]>.dm-atr-b :is(.dm-atr-nm,.dm-atr-sub,.dm-atr-c){color:var(--dm-muted)}
+.dm-atr-n[data-dim]>.dm-atr-b .dm-atr-g[data-m="fail"]{background:color-mix(in srgb,var(--dm-bad-mark) 50%,var(--dm-surface))}
+/* a new row: its space opens, its line draws to it (it stays hidden until then), and it rises in */
+.dm-atr-n:is([data-ph="open"],[data-ph="wait"])>.dm-atr-b{visibility:hidden}
+.dm-atr-n[data-ph="open"]{overflow:hidden}
+.dm-atr-n[data-ph="in"]>.dm-atr-b>.dm-atr-r>:is(.dm-atr-av,.dm-atr-w),.dm-atr-n[data-ph="in"]>.dm-atr-b>.dm-atr-ask{animation:dm-atrin .56s var(--dm-atr-ez) backwards}
+@keyframes dm-atrin{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
+/* a line of text that changes rises into place; a running step's line is loader text, with the highlight sweep every loader
+   has (.shim, owner, 19 Nov) */
+.dm-atr-sub[data-sw]{animation:dm-atrsw .46s var(--dm-atr-ez)}
+@keyframes dm-atrsw{from{opacity:0;transform:translateY(60%);filter:blur(3px)}}
+.dm-atr-n[data-s="run"]>.dm-atr-b .dm-atr-sub{background:linear-gradient(90deg,var(--dm-fg) 0%,var(--dm-fg) 38%,var(--dm-faint) 50%,var(--dm-fg) 62%,var(--dm-fg) 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:dm-shim 2.2s linear infinite}
+.dm-atr-n[data-s="run"]>.dm-atr-b .dm-atr-sub[data-sw]{animation:dm-atrsw .46s var(--dm-atr-ez),dm-shim 2.2s linear .46s infinite}
+/* the lines: one svg over the tree, under the marks. A grey rail and its tinted part under each parent, a branch to each
+   child, and the bands on top */
+.dm-atr-ln{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-atr-ln:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){stroke-linejoin:miter}
+.dm-atr-ln .dm-r{stroke:var(--dm-rail)}
+.dm-atr-ln .dm-on{stroke:var(--dm-atr-flow)}
+.dm-atr-ln .dm-bad{stroke:color-mix(in srgb,var(--dm-bad-mark) 70%,var(--dm-surface))}
+/* the band: 210px of the accent, clear at both ends and light either side of its core. In dark mode its light stops are the
+   accent, fading in and out */
+.dm-atr-bd path{stroke-width:1.5}
+.dm-atr-ln stop.dm-l0{stop-color:#fff;stop-opacity:0}
+.dm-atr-ln stop.dm-l1{stop-color:#fff;stop-opacity:.505}
+.dm-atr-ln stop.dm-c{stop-color:var(--dm-atr-run)}
+.dm-atr-ln stop.dm-l2{stop-color:#fff;stop-opacity:.7}
+:root[data-theme="dark"] .dm-atr-ln :is(stop.dm-l0,stop.dm-l1,stop.dm-l2){stop-color:var(--dm-atr-run)}
+:root[data-theme="dark"] .dm-atr-ln stop.dm-l1{stop-opacity:.3}
+:root[data-theme="dark"] .dm-atr-ln stop.dm-l2{stop-opacity:.45}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .dm-atr-ln :is(stop.dm-l0,stop.dm-l1,stop.dm-l2){stop-color:var(--dm-atr-run)}
+  :root:not([data-theme="light"]) .dm-atr-ln stop.dm-l1{stop-opacity:.3}
+  :root:not([data-theme="light"]) .dm-atr-ln stop.dm-l2{stop-opacity:.45}
+}
+/* under the tree, the selected row's cost split (the whole run's until a row is picked) */
+.dm-atr-f{margin:var(--dm-s-1) 0 0;padding:var(--dm-s-4) 0 var(--dm-s-3);border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent);font-size:12px;color:var(--dm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-atr-f b{font-weight:500;color:var(--dm-fg2)}
+.dm-atr-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* narrow: the line of work goes first, then the time, so names keep their room */
+@container atr (max-width:360px){.dm-atr-sub{display:none}}
+@container atr (max-width:300px){.dm-atr-sec{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .dm-atr-bd{display:none}
+  .dm-atr-spin,.dm-atr-sub[data-sw],.dm-atr-n[data-ph="in"]>.dm-atr-b>.dm-atr-r>*,.dm-atr-n[data-ph="in"]>.dm-atr-b>.dm-atr-ask{animation:none}
+  .dm-atr-g[data-drw] path{animation:none;stroke-dashoffset:0}
+  .dm-atr-n[data-s="run"]>.dm-atr-b .dm-atr-sub{animation:none;background:none;color:var(--dm-fg);-webkit-text-fill-color:currentColor}
+}
+/* Studio (owner, 17 and 18 Nov): the tree keeps its colours (the accent where it runs, green ticks, agents' own colours, red for
+   a failure); its rails are hairlines and the cost split is an off-white foot strip. Its content sits 16px in from every
+   edge: the rows sit 8px in with 8px of their own, their hover concentric with the card's corners (22px = 14px + 8px) */
+:root[data-style="studio"] .dm-atr:not(.dm-bare),:root [data-style="studio"] .dm-atr:not(.dm-bare),:root [data-style="studio"].dm-atr:not(.dm-bare){padding:8px 8px 0}
+:root[data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-ct-mix,:root [data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-ct-mix,:root [data-style="studio"].dm-atr:not(.dm-bare) .dm-atr-ct-mix{margin-inline:8px}
+:root[data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-tree,:root [data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-tree,:root [data-style="studio"].dm-atr:not(.dm-bare) .dm-atr-tree{margin-inline:0}
+:root[data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-h,:root [data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-h,:root [data-style="studio"].dm-atr:not(.dm-bare) .dm-atr-h{padding:8px 8px 12px}
+:root[data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-b,:root [data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-b,:root [data-style="studio"].dm-atr:not(.dm-bare) .dm-atr-b{border-radius:calc(var(--dm-r-card) - 8px)}
+/* the rows take Studio's one hover, gliding from row to row, and the picked agent its stronger fill with no edge (owner, 21 Nov) */
+:root[data-style="studio"] .dm-atr-b,:root [data-style="studio"] .dm-atr-b,:root [data-style="studio"].dm-atr-b{transition:background-color var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] :is(.dm-atr-b,.dm-atr-tg,.dm-atr-cm-crumb button):hover,:root [data-style="studio"] :is(.dm-atr-b,.dm-atr-tg,.dm-atr-cm-crumb button):hover,:root [data-style="studio"]:is(.dm-atr-b,.dm-atr-tg,.dm-atr-cm-crumb button):hover{background:var(--dm-row)}}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-atr-cm-b:not(.dm-own):hover .dm-bg,:root [data-style="studio"] .dm-atr-cm-b:not(.dm-own):hover .dm-bg,:root [data-style="studio"].dm-atr-cm-b:not(.dm-own):hover .dm-bg{background-image:linear-gradient(var(--dm-row),var(--dm-row))}}
+:root[data-style="studio"] .dm-atr-n[aria-selected="true"]>.dm-atr-b,:root [data-style="studio"] .dm-atr-n[aria-selected="true"]>.dm-atr-b,:root [data-style="studio"].dm-atr-n[aria-selected="true"]>.dm-atr-b{background:var(--dm-row-on)}
+:root[data-style="studio"] .dm-atr-n[aria-selected="true"]:not(:focus-visible)>.dm-atr-b,:root [data-style="studio"] .dm-atr-n[aria-selected="true"]:not(:focus-visible)>.dm-atr-b,:root [data-style="studio"].dm-atr-n[aria-selected="true"]:not(:focus-visible)>.dm-atr-b{box-shadow:none}
+:root[data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-ask,:root [data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-ask,:root [data-style="studio"].dm-atr:not(.dm-bare) .dm-atr-ask{padding-bottom:5px}
+:root[data-style="studio"] .dm-atr-ln .dm-r,:root [data-style="studio"] .dm-atr-ln .dm-r,:root [data-style="studio"].dm-atr-ln .dm-r{stroke:var(--dm-line)}
+:root[data-style="studio"] .dm-atr-ln .dm-bad,:root [data-style="studio"] .dm-atr-ln .dm-bad,:root [data-style="studio"].dm-atr-ln .dm-bad{stroke:color-mix(in srgb,var(--dm-bad-mark) 55%,var(--dm-surface))}
+:root[data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-f,:root [data-style="studio"] .dm-atr:not(.dm-bare) .dm-atr-f,:root [data-style="studio"].dm-atr:not(.dm-bare) .dm-atr-f{margin:7px -8px 0;padding:calc(var(--dm-strip-y) + 5px) 16px;line-height:18px;background:var(--dm-strip);border-top-color:var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+/* Cost tree and Cost map have no foot strip, so the card keeps 16px under its last row too: Cost tree's rows bring 5px of
+   their own, and Cost map's content sits 16px in from every edge, its key's marks in line with the title */
+:root[data-style="studio"] .dm-atr-ct:not(.dm-bare),:root [data-style="studio"] .dm-atr-ct:not(.dm-bare),:root [data-style="studio"].dm-atr-ct:not(.dm-bare){padding-bottom:7px}
+:root[data-style="studio"] .dm-atr-cm:not(.dm-bare),:root [data-style="studio"] .dm-atr-cm:not(.dm-bare),:root [data-style="studio"].dm-atr-cm:not(.dm-bare){padding:16px 16px 12px}
+:root[data-style="studio"] .dm-atr-cm:not(.dm-bare) .dm-atr-h,:root [data-style="studio"] .dm-atr-cm:not(.dm-bare) .dm-atr-h,:root [data-style="studio"].dm-atr-cm:not(.dm-bare) .dm-atr-h{padding:0}

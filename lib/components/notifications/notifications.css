@@ -1,0 +1,85 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Notifications ---------- */
+/* an inbox: a head with its name, the unread count and Mark all read, a filter, then the items, newest first. The rules
+   straight under this line are the inbox's parts as the Sales CRM's notifications menu uses them (a bare .ntx in its own
+   popover); the component's own card (.ntx.panel, below) sets its own measures over them */
+.dm-ntx{padding:var(--dm-s-3);display:flex;flex-direction:column;gap:var(--dm-s-2)}
+.dm-ntx-h{display:flex;align-items:center;gap:var(--dm-s-2);margin:0 -12px 2px;padding:2px var(--dm-s-3) 10px var(--dm-s-4);font-size:14px;border-bottom:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent)}
+.dm-ntx-h b{font-weight:500}
+.dm-ntx-ct{min-width:20px;height:20px;padding:0 6px;border-radius:var(--dm-r-pill);background:var(--dm-accent);color:var(--dm-on-accent);font-size:11px;font-weight:500;display:grid;place-items:center;transition:transform .35s var(--dm-ease),opacity .3s}
+.dm-ntx-ct.dm-z{opacity:0;transform:scale(.5)}
+.dm-ntx-ct.dm-bump{animation:dm-ntb .45s var(--dm-ease)}
+@keyframes dm-ntb{40%{transform:scale(1.3)}}
+.dm-ntx-sp{flex:1}
+.dm-ntx-tabs .dm-seg2 button{font-size:12px;height:26px;padding:0 9px}
+.dm-ntx-list{display:flex;flex-direction:column}
+.dm-ntx-n{display:flex;gap:10px;padding:9px var(--dm-s-2);border-radius:var(--dm-r-in);text-align:left;width:100%;position:relative;transition:background .2s}
+@media (hover:hover) and (pointer:fine){.dm-ntx-n:hover{background:var(--dm-row)}}
+/* what an agent did: its icon on its status's tint (a finished run green, one that paused amber, a run that started the
+   accent), in the status colours (owner, 3 Nov: saturated), never a washed-out mix; a tile given its own colour inline keeps it */
+.dm-ntx-n .dm-ic{width:30px;height:30px;border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)));display:grid;place-items:center;flex:none;background:var(--dm-ntx-tb,transparent);color:var(--dm-ntx-tc,var(--dm-fg2))}
+.dm-ntx-n .dm-ic[data-tone="ok"]{--dm-ntx-tb:var(--dm-ok-bg);--dm-ntx-tc:var(--dm-ok)}
+.dm-ntx-n .dm-ic[data-tone="warn"]{--dm-ntx-tb:var(--dm-warn-bg);--dm-ntx-tc:var(--dm-warn)}
+.dm-ntx-n .dm-ic[data-tone="bad"]{--dm-ntx-tb:var(--dm-bad-bg);--dm-ntx-tc:var(--dm-bad)}
+.dm-ntx-n .dm-ic[data-tone="accent"]{--dm-ntx-tb:var(--dm-accent-bg);--dm-ntx-tc:var(--dm-accent-fg)}
+.dm-ntx-n .dm-ic[data-tone="neutral"]{--dm-ntx-tb:var(--dm-chip);--dm-ntx-tc:var(--dm-fg2)}
+.dm-ntx-n .dm-ic .dm-av{width:30px;height:30px;font-size:11px}
+.dm-ntx-n .dm-t{flex:1;min-width:0;font-size:13px;line-height:1.45;color:var(--dm-fg2)}
+.dm-ntx-n .dm-t b{font-weight:500;color:var(--dm-fg)}
+.dm-ntx-n .dm-t span{display:block;font-size:11.5px;color:var(--dm-muted);margin-top:2px}
+.dm-ntx-n .dm-u{width:7px;height:7px;border-radius:50%;background:var(--dm-accent-mark,var(--dm-accent));margin-top:6px;flex:none;transition:transform .3s var(--dm-ease),opacity .3s}
+.dm-ntx-n.dm-read .dm-u{transform:scale(0);opacity:0}
+.dm-ntx-n.dm-read .dm-t{color:var(--dm-muted)}
+.dm-ntx-n.dm-new{animation:dm-ntn .6s var(--dm-ease) both}
+@keyframes dm-ntn{from{opacity:0;transform:translateY(-10px);filter:blur(4px)}}
+.dm-ntx-e{padding:40px 10px;text-align:center;font-size:13px;color:var(--dm-muted)}
+/* the component's own card. It sits on two columns (owner, 18 Nov), its content 16px from every edge in every style: the
+   head's neutral mark (the inbox's bell) in a 30px column with each item's icon or avatar centred under it, and the inbox's
+   name and each item's words 12px after it; Mark all read's words and the unread dots end on the content's right edge. The
+   head's hairline runs from edge to edge with 16px under it. An item is a button, so its hover fill reaches 8px out round it,
+   a quiet fill that shows in light mode too, with the card's corners less 8. A read item keeps its colours (owner, 20 Nov:
+   nothing fades to say it is past): only its unread dot goes. The card keeps no room for items to come: it grows as they
+   arrive (grow()), centred in its stage */
+.dm-ntx.dm-panel{padding:var(--dm-s-4);--dm-row:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+.dm-ntx.dm-panel .dm-ntx-h{gap:var(--dm-s-3);margin:0 calc(-1 * var(--dm-s-4)) var(--dm-s-2);padding:0 var(--dm-s-4) var(--dm-s-4);line-height:20px}
+.dm-ntx-hi{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)));background:var(--dm-chip);color:var(--dm-fg2)}
+.dm-ntx.dm-panel .dm-ntx-ct{margin-left:calc(-1 * var(--dm-s-1))}
+/* Mark all read is a text button: its words end on the content's edge and its hover box reaches out round them */
+.dm-ntx.dm-panel .dm-ntx-all.dm-pill{padding:0 var(--dm-s-2);margin-right:calc(-1 * var(--dm-s-2))}
+/* the filter is a row of underline tabs under the head (owner, 28 Nov): the head keeps Mark all read top right and has no line
+   of its own; the tabs' row carries the hairline, edge to edge, and the picked tab's 2px line slides along it (the core's
+   underline tabs, .utabs) */
+.dm-ntx.dm-panel:has(.dm-ntx-ut) .dm-ntx-h{border-bottom:0;margin-bottom:0}
+.dm-ntx-ut{margin:calc(-1 * var(--dm-s-2)) calc(-1 * var(--dm-s-4)) var(--dm-s-2)}
+/* an item is two buttons on one row: the item itself, which opens it and marks it read, and, at the unread dot's place, Mark as
+   unread, a hollow dot that shows on a read item under the pointer or with the focus in the row */
+.dm-ntx-o{flex:1;min-width:0;display:flex;align-items:center;gap:var(--dm-s-3);text-align:left;color:inherit}
+.dm-ntx-m{position:relative;flex:none;width:7px;height:7px;display:grid}
+.dm-ntx.dm-panel .dm-ntx-n .dm-ntx-m .dm-u{margin:0}
+.dm-ntx-u{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;opacity:0;visibility:hidden;transition:opacity var(--dm-t-fast) var(--dm-ease),visibility 0s var(--dm-t-fast),background var(--dm-t-fast)}
+.dm-ntx-u i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--dm-muted)}
+@media (hover:hover) and (pointer:fine){.dm-ntx-n.dm-read:is(:hover,:focus-within) .dm-ntx-u{opacity:1;visibility:visible;transition-delay:0s}}
+.dm-ntx-n:not(.dm-read) .dm-ntx-u{display:none}
+.dm-ntx-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dm-ntx.dm-panel .dm-ntx-list{margin:0 calc(-1 * var(--dm-s-2)) calc(-1 * var(--dm-s-2))}
+.dm-ntx.dm-panel .dm-ntx-n{align-items:center;gap:var(--dm-s-3);padding:var(--dm-s-2);border-radius:calc(var(--dm-r-card) - var(--dm-s-2));transition:background-color var(--dm-t-fast)}
+.dm-ntx.dm-panel .dm-ntx-n .dm-t span{line-height:15px}
+.dm-ntx.dm-panel .dm-ntx-n .dm-u{margin-top:0}
+.dm-ntx.dm-panel .dm-ntx-n.dm-read .dm-t{color:var(--dm-fg2)}
+/* nothing in it grows or shrinks when it is pressed (owner, 18 Nov) */
+.dm-ntx.dm-panel :is(.dm-pill,.dm-ntx-n):active{transform:none}
+/* an empty filter: a small sketch of a list on a white card, a title and one muted line (Studio's empty state, in every style) */
+.dm-ntx-em{display:flex;flex-direction:column;align-items:center;gap:4px;padding:var(--dm-s-6) var(--dm-s-4) var(--dm-s-4);text-align:center}
+.dm-ntx-em b{font-size:13.5px;line-height:18px;font-weight:500;color:var(--dm-fg)}
+.dm-ntx-em>span:not(.dm-ntx-em-art){max-width:290px;font-size:12.5px;line-height:1.5;color:var(--dm-muted)}
+.dm-ntx-em-art{position:relative;display:block;width:136px;height:70px;margin:0 0 var(--dm-s-4);border-radius:calc(10px * var(--dm-rk-l,var(--dm-rk)));background:var(--dm-surface);box-shadow:var(--dm-shadow)}
+.dm-ntx-em-art::before{content:"";position:absolute;left:14px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--dm-ghost,var(--dm-chip));box-shadow:0 16px 0 var(--dm-ghost,var(--dm-chip)),0 32px 0 var(--dm-ghost-2,var(--dm-row))}
+.dm-ntx-em-art::after{content:"";position:absolute;left:32px;top:16px;width:58px;height:6px;border-radius:3px;background:var(--dm-ghost,var(--dm-chip));box-shadow:0 16px 0 var(--dm-ghost,var(--dm-chip)),0 32px 0 var(--dm-ghost-2,var(--dm-row))}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-ntx-em-art:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){box-shadow:inset 0 0 0 1px var(--dm-line)}
+/* Studio: the head's mark has a hairline like the other tiles, and a new item rises in without a blur */
+:root[data-style="studio"] .dm-ntx-hi,:root [data-style="studio"] .dm-ntx-hi,:root [data-style="studio"].dm-ntx-hi{box-shadow:inset 0 0 0 1px var(--dm-hair)}
+/* the head (the inbox, its count and Mark all read) is an off-white head strip, as every Studio card with a head has; its
+   controls sit 16px from the strip's top and bottom (--dm-strip-y, owner, 23 Nov) and on the content's 16px column */
+:root[data-style="studio"] .dm-ntx.dm-panel .dm-ntx-h,:root [data-style="studio"] .dm-ntx.dm-panel .dm-ntx-h,:root [data-style="studio"].dm-ntx.dm-panel .dm-ntx-h{margin:calc(-1 * var(--dm-s-4)) calc(-1 * var(--dm-s-4)) var(--dm-s-2);padding:var(--dm-strip-y) var(--dm-s-4);background:var(--dm-strip);border-bottom:1px solid var(--dm-line);border-radius:var(--dm-r-card) var(--dm-r-card) 0 0}
+:root[data-style="studio"] .dm-ntx.dm-panel:has(.dm-ntx-ut) .dm-ntx-h,:root [data-style="studio"] .dm-ntx.dm-panel:has(.dm-ntx-ut) .dm-ntx-h,:root [data-style="studio"].dm-ntx.dm-panel:has(.dm-ntx-ut) .dm-ntx-h{margin-bottom:0;border-bottom:0}
+:root[data-style="studio"] .dm-ntx.dm-panel .dm-ntx-n.dm-new,:root [data-style="studio"] .dm-ntx.dm-panel .dm-ntx-n.dm-new,:root [data-style="studio"].dm-ntx.dm-panel .dm-ntx-n.dm-new{animation:dm-clpiece var(--dm-t-slow) var(--dm-ease) both}

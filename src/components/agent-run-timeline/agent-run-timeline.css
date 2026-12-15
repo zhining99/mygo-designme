@@ -1,0 +1,127 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Agent run timeline ---------- */
+/* each kind of step has a hue: --dm-k paints its bar, --dm-kt its text and icon, --dm-kb the icon's tint. The model is purple, tools
+   are teal and apps orange, each app with its own mark. The playhead runs in the accent with the time on it, and the lanes it
+   has passed take a faint wash; once the run is done it stops at the finish and turns green */
+.dm-art{padding:var(--dm-s-4);--dm-lab:176px;--dm-dur:44px}
+/* the head has a neutral mark in a tile as big as the steps' icons, so the steps' icons sit in its column and their names
+   start where the title starts (owner, 18 Nov); the key lines up with the title's words too */
+.dm-art-h{display:flex;align-items:center;gap:var(--dm-s-2)}
+.dm-art-hi{width:22px;height:22px;border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));display:grid;place-items:center;flex:none;background:var(--dm-chip);color:var(--dm-fg2)}
+.dm-art-hd{flex:1;min-width:0}
+.dm-art-t{font-weight:500;line-height:18px}
+.dm-art-s{font-size:12.5px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-art-s.dm-sw{display:block}
+.dm-art-tag{flex:none;transition:background .3s,color .3s}
+.dm-art-tag .dm-spin{width:9px;height:9px}
+.dm-art.dm-live .dm-art-tag{background:var(--dm-accent-bg);color:var(--dm-accent-fg,var(--dm-fg))}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art.dm-live .dm-art-tag:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){background:color-mix(in srgb,var(--dm-accent-mark) 20%,transparent)}
+/* the key: how long each kind has run so far */
+.dm-art-key{display:flex;flex-wrap:wrap;gap:2px var(--dm-s-4);margin-top:10px;padding-left:30px;font-size:12px;color:var(--dm-muted)}
+.dm-art-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dm-art-key i{width:8px;height:8px;border-radius:var(--dm-r-tiny,2px);background:var(--dm-k);flex:none}
+.dm-art-key b{font-weight:500;color:var(--dm-fg2)}
+.dm-art-grid{position:relative;margin-top:var(--dm-s-3)}
+.dm-art-axis,.dm-art-row{display:grid;grid-template-columns:var(--dm-lab) minmax(0,1fr) var(--dm-dur);align-items:center}
+.dm-art-axis{height:20px;font-size:11px;color:var(--dm-muted)}
+.dm-art-ticks{position:relative;height:16px}
+.dm-art-ticks span{position:absolute;top:0;transform:translateX(-50%);transition:opacity .2s}
+.dm-art-ticks span:first-child{transform:none}
+.dm-art-ticks span:last-child{transform:translateX(-100%)}
+.dm-art-ticks span.dm-hid{opacity:0}
+.dm-art-rows{position:relative}
+.dm-art-row{height:32px}
+.dm-art-lab{display:flex;align-items:center;gap:var(--dm-s-2);min-width:0;padding-right:var(--dm-s-3);font-size:12.5px;color:var(--dm-fg2);white-space:nowrap;transition:color .3s}
+.dm-art-lab .dm-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dm-art-lab .dm-tag{flex:none}
+.dm-art-ic{--dm-ring:0 0 0 0 transparent;width:22px;height:22px;border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)));display:grid;place-items:center;flex:none;background:var(--dm-kb);color:var(--dm-kt);box-shadow:var(--dm-ring);transition:opacity .3s}
+.dm-art-ic .dm-brand{width:13px;height:13px}
+/* an app's own mark sits on a plain tile */
+.dm-art-row[data-k="app"] .dm-art-ic{--dm-ring:inset 0 0 0 1px color-mix(in srgb,var(--dm-rail) 50%,transparent);background:var(--dm-surface);color:var(--dm-fg)}
+/* a step that hasn't started waits quietly; the one at work breathes a ring of its hue round its icon */
+.dm-art-row[data-s="wait"] .dm-art-lab{color:var(--dm-muted)}
+.dm-art-row[data-s="wait"] .dm-art-ic{opacity:.45}
+.dm-art-row[data-s="run"] .dm-art-lab{color:var(--dm-fg)}
+.dm-art-row[data-s="run"] .dm-art-ic{animation:dm-artbreathe 1.8s var(--dm-ease-io) infinite}
+/* (the running step's icon breathes with its opacity: a ring spreading out of it would reach past the card's 16px column) */
+@keyframes dm-artbreathe{50%{opacity:.55}}
+.dm-art-row.dm-bump .dm-art-ic{animation:dm-artpop .45s var(--dm-ease)}
+@keyframes dm-artpop{40%{transform:scale(1.14)}}
+/* the lanes: quarter lines at half strength, a bar for each step */
+.dm-art-lane{position:relative;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--dm-line) 50%,transparent) 1px,transparent 1px) 0 0/25% 100%;box-shadow:inset -1px 0 color-mix(in srgb,var(--dm-line) 50%,transparent)}
+.dm-art-bar{position:absolute;top:9px;height:14px;width:0;border-radius:var(--dm-r-tiny,5px);background:linear-gradient(90deg,var(--dm-k),color-mix(in oklab,var(--dm-k) 82%,#fff));cursor:default;transition:filter .2s}
+@media (hover:hover) and (pointer:fine){.dm-art-bar:hover{filter:brightness(1.08) saturate(1.1)}}
+/* the bar at work carries a passing light and a bright leading edge */
+.dm-art-row[data-s="run"] .dm-art-bar{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.42) 46%,transparent 62%) 0 0/250% 100% no-repeat,var(--dm-k);animation:dm-artsheen 1.3s linear infinite}
+.dm-art-bar i{display:none;position:absolute;right:-1px;top:-3px;bottom:-3px;width:2px;border-radius:1px;background:var(--dm-k);box-shadow:none}
+.dm-art-row[data-s="run"] .dm-art-bar i{display:block}
+@keyframes dm-artsheen{from{background-position:120% 0,0 0}to{background-position:-120% 0,0 0}}
+.dm-art-row[data-s="fail"] .dm-art-bar{background:repeating-linear-gradient(135deg,var(--dm-c5) 0 3px,color-mix(in srgb,var(--dm-c5) 45%,var(--dm-surface)) 3px 6px)}
+/* a retry hangs off the end of the step that failed */
+.dm-art-link{position:absolute;top:-9px;height:25px;min-width:6px;border-left:1px dashed var(--dm-warn-mark);border-bottom:1px dashed var(--dm-warn-mark);pointer-events:none;display:none}
+.dm-art-row:not([data-s="wait"]) .dm-art-link{display:block;animation:dm-artdraw .5s var(--dm-ease) backwards}
+@keyframes dm-artdraw{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
+/* how long each step took, counting while it runs */
+.dm-art-d{font-size:12px;color:var(--dm-muted);text-align:right;white-space:nowrap}
+.dm-art-row[data-s="run"] .dm-art-d{color:var(--dm-kt)}
+.dm-art-row[data-s="done"] .dm-art-d{color:var(--dm-fg2)}
+.dm-art-row[data-s="fail"] .dm-art-d{color:var(--dm-bad)}
+/* the playhead, with the time on the axis, and the wash over what it has passed */
+.dm-art-past{position:absolute;top:20px;bottom:0;left:var(--dm-lab);width:calc((100% - var(--dm-lab) - var(--dm-dur)) * var(--dm-p,0));background:linear-gradient(90deg,transparent,var(--dm-sel));pointer-events:none;opacity:0;transition:opacity .5s}
+.dm-art.dm-live .dm-art-past{opacity:1}
+.dm-art-head{position:absolute;top:2px;bottom:0;left:calc(var(--dm-lab) + (100% - var(--dm-lab) - var(--dm-dur)) * var(--dm-p,0));width:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.dm-art.dm-live .dm-art-head,.dm-art.dm-fin .dm-art-head{opacity:1}
+.dm-art-head i{position:absolute;top:16px;bottom:0;left:-.75px;width:1.5px;border-radius:1px;background:var(--dm-accent-mark,var(--dm-accent));transition:background .4s}
+.dm-art-now{position:absolute;top:0;left:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:3px;height:16px;padding:0 5px;border-radius:var(--dm-r-tiny,5px);background:var(--dm-accent);color:var(--dm-on-accent);font-size:11px;font-weight:500;line-height:1;white-space:nowrap;transition:background .4s,color .4s}
+.dm-art-now .dm-i{width:10px;height:10px}
+.dm-art.dm-fin .dm-art-head i{background:var(--dm-ok-mark)}
+.dm-art.dm-fin .dm-art-now{background:var(--dm-ok-bg);color:var(--dm-ok)}
+.dm-art-f{display:flex;flex-wrap:wrap;gap:var(--dm-s-2) var(--dm-s-5);margin-top:var(--dm-s-3);padding-top:var(--dm-s-4);border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent);font-size:12.5px;line-height:16px}
+/* each figure's icon is centred in the steps' icon column (22px) and its words start on their names' column */
+.dm-art-f>span{display:inline-flex;align-items:center;gap:var(--dm-s-2);white-space:nowrap}
+.dm-art-f>span>svg{box-sizing:content-box;padding:0 5px}
+.dm-art-f b{color:var(--dm-fg);font-weight:500}
+@media (max-width:600px){.dm-art{--dm-lab:112px;--dm-dur:38px}.dm-art-lab{padding-right:var(--dm-s-2)}.dm-art-lab .dm-tag{display:none}.dm-art-f{gap:var(--dm-s-2) var(--dm-s-4)}
+  /* the head's tile, the steps' icons and the figures keep 8px to their words on a narrow card too (owner, 2 Dec: the title
+     sat too close to its tile), and the key starts on the words' column */
+  .dm-art-key{padding-left:30px}}
+/* a phone: each step's name sits on its own line above its bar, so it is read in full; the bars take the whole width */
+@media (max-width:480px){
+  .dm-art{--dm-lab:0px}
+  .dm-art-row{height:auto;grid-template-rows:auto 22px;row-gap:2px;padding:5px 0 3px}
+  .dm-art-row .dm-art-lab{grid-column:1/-1;grid-row:1;padding-right:0}
+  .dm-art-row .dm-art-lab .dm-t{white-space:normal;overflow:visible}
+  .dm-art-row .dm-art-lane{grid-column:2;grid-row:2;height:22px}
+  .dm-art-row .dm-art-d{grid-column:3;grid-row:2}
+  .dm-art-bar{top:4px}
+  .dm-art-ic,.dm-art-hi{width:20px;height:20px}
+  .dm-art-key{padding-left:28px}
+  .dm-art-f>span>svg{padding:0 4px}
+  .dm-art-link{top:-35px;height:39px}
+}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-ic:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){--dm-ring:inset 0 0 0 1px color-mix(in srgb,var(--dm-k) 35%,transparent)}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-row[data-k="app"] .dm-art-ic:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){--dm-ring:inset 0 0 0 1px color-mix(in srgb,var(--dm-rail) 50%,transparent)}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-row[data-s="run"] .dm-art-ic:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){animation:dm-artbp 1s steps(1,end) infinite}
+@keyframes dm-artbp{0%,55%{box-shadow:inset 0 0 0 1px var(--dm-k)}56%,100%{box-shadow:var(--dm-ring)}}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-row.dm-bump .dm-art-ic:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){animation:none}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-row[data-s="fail"] .dm-art-bar:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){background:repeating-linear-gradient(135deg,var(--dm-c5) 0 3px,color-mix(in srgb,var(--dm-c5) 45%,var(--dm-surface)) 3px 6px)}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-bar:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){background:var(--dm-k)}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-row[data-s="run"] .dm-art-bar:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){background:linear-gradient(135deg,var(--dm-k) 25%,color-mix(in srgb,var(--dm-k) 50%,var(--dm-surface)) 25% 50%,var(--dm-k) 50% 75%,color-mix(in srgb,var(--dm-k) 50%,var(--dm-surface)) 75%) 0 0/8px 8px;animation:dm-artmarch .6s steps(4) infinite}
+@keyframes dm-artmarch{to{background-position:8px 0}}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-bar i:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){width:1px;right:0;box-shadow:none}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-link:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){border-left-style:solid;border-bottom-style:solid}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-row:not([data-s="wait"]) .dm-art-link:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){animation:dm-artdrawbp .3s steps(3,end) backwards}
+@keyframes dm-artdrawbp{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-past:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){background:repeating-linear-gradient(135deg,transparent 0 5px,var(--dm-grid) 5px 6px)}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-art-head i:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){width:1px;left:-.5px}
+/* Studio (owner, 17 and 18 Nov): the kinds of step keep their colours as flat, round bars; the failed run a red hatch with no
+   red fill; round icon tiles, the head's with a hairline; the totals an off-white foot strip. The content sits 16px in from
+   every edge and 16px over the strip */
+:root[data-style="studio"] .dm-art,:root [data-style="studio"] .dm-art,:root [data-style="studio"].dm-art{padding:16px 16px 0}
+:root[data-style="studio"] .dm-art-hi,:root [data-style="studio"] .dm-art-hi,:root [data-style="studio"].dm-art-hi{box-shadow:inset 0 0 0 1px var(--dm-hair)}
+:root[data-style="studio"] .dm-art-lab .dm-tag.dm-bad,:root [data-style="studio"] .dm-art-lab .dm-tag.dm-bad,:root [data-style="studio"].dm-art-lab .dm-tag.dm-bad{background:var(--dm-surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-bad-mark) 45%,transparent)}
+:root[data-style="studio"] .dm-art-bar,:root [data-style="studio"] .dm-art-bar,:root [data-style="studio"].dm-art-bar,:root[data-style="studio"] .dm-art-row[data-s="run"] .dm-art-bar,:root [data-style="studio"] .dm-art-row[data-s="run"] .dm-art-bar,:root [data-style="studio"].dm-art-row[data-s="run"] .dm-art-bar{top:11px;height:10px;border-radius:var(--dm-r-tiny,3px);background:var(--dm-k);animation:none}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-art-bar:hover,:root [data-style="studio"] .dm-art-bar:hover,:root [data-style="studio"].dm-art-bar:hover{filter:none}}
+:root[data-style="studio"] .dm-art-row[data-s="fail"] .dm-art-bar,:root [data-style="studio"] .dm-art-row[data-s="fail"] .dm-art-bar,:root [data-style="studio"].dm-art-row[data-s="fail"] .dm-art-bar{background:repeating-linear-gradient(135deg,var(--dm-bad-mark) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--dm-bad-mark)}
+:root[data-style="studio"] .dm-art-f,:root [data-style="studio"] .dm-art-f,:root [data-style="studio"].dm-art-f{margin:11px -16px 0;padding:calc(var(--dm-strip-y) + 5px) 16px;line-height:18px;background:var(--dm-strip);border-top:1px solid var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+/* (the figures keep the base's columns: each icon centred on the steps' icon column, its words on their names' column) */

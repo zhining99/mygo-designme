@@ -1,0 +1,87 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Inline text diff ---------- */
+/* a piece of copy with the agent's edits marked inline, struck and added; each edit opens a small toolbar to accept or
+   reject it, and an edit the agent isn't sure of says why */
+.dm-itd{position:relative;width:100%;max-width:440px;margin:0 auto;padding:var(--dm-s-4);display:flex;flex-direction:column;gap:var(--dm-s-3)}
+.dm-itd-h{display:flex;align-items:center;gap:var(--dm-s-3)}
+.dm-itd-ht{flex:1;min-width:0;display:flex;flex-direction:column}
+.dm-itd-ht b{font-weight:500;font-size:14px}
+.dm-itd-st{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-itd-a{display:flex;gap:6px;flex:none}
+/* a narrow card (a phone) gives the title and the count their whole line, and the two buttons a row of their own under
+   them, ending on the content's right edge, so the count is never cut short */
+.dm-itd{container-type:inline-size}
+@container (max-width:300px){.dm-itd-h{flex-wrap:wrap;row-gap:var(--dm-s-3)}.dm-itd-ht{flex:1 1 100%}.dm-itd-a{margin-left:auto}}
+.dm-itd-t{margin:0;font-size:14px;line-height:1.8;color:var(--dm-fg)}
+/* an edit's words start where the line starts (the text's own column), so their tints reach out round them with a shadow
+   rather than pushing them in with padding */
+.dm-itd-c{padding:2px 0;border-radius:var(--dm-r-tiny,5px);cursor:pointer;outline:0;transition:background .16s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* the edit whose toolbar is open: a fill a step stronger than the hover, so it reads as picked */
+.dm-itd-c.dm-on{background:var(--dm-hover)}
+@media (hover:hover) and (pointer:fine){.dm-itd-c:hover{background:var(--dm-row)}}
+.dm-itd-c:focus-visible{box-shadow:0 0 0 2px var(--dm-focus)}
+/* removed words in the red text colour on its tint, struck with the bright red mark; added words in the green text colour on
+   its tint (each 4.5:1 on its tint); an addition the agent isn't sure of in the warning's text colour on its tint */
+/* (each tint is laid over the surface, so the quiet fill under an open edit never shows through it and lowers its contrast;
+   the 2px of padding round the words is taken back by a margin, so the words keep their place on the line) */
+.dm-itd-c del{color:var(--dm-bad);text-decoration:line-through;text-decoration-color:var(--dm-bad-mark);text-decoration-thickness:1px;background:linear-gradient(var(--dm-bad-bg),var(--dm-bad-bg)),var(--dm-surface);border-radius:var(--dm-r-tiny,3px);padding:0 2px;margin:0 6px 0 -2px}
+.dm-itd-c ins{color:var(--dm-ok);text-decoration:none;background:linear-gradient(var(--dm-ok-bg),var(--dm-ok-bg)),var(--dm-surface);border-radius:var(--dm-r-tiny,3px);padding:0 2px;margin-left:-2px}
+.dm-itd-c.dm-unsure ins{color:var(--dm-warn);background:linear-gradient(var(--dm-warn-bg),var(--dm-warn-bg)),var(--dm-surface)}
+.dm-itd-c.dm-acc del,.dm-itd-c.dm-rej ins{display:none}
+.dm-itd-c.dm-acc ins,.dm-itd-c.dm-rej del{color:inherit;background:none;text-decoration:none;margin:0;padding:0}
+/* no room is kept for the end (owner, 18 Nov): the card eases shorter as edits fold into the text and grows for the note at
+   the end (grow()); the toolbar opens out of it, so nothing clips it */
+.dm-itd.dm-growing{overflow:visible}
+/* an edit's toolbar opens under its last line, or over its first when the stage has no room below */
+.dm-itd-bar{position:absolute;left:0;top:0;z-index:5;display:flex;flex-direction:column;gap:var(--dm-s-2);padding:var(--dm-s-2);width:max-content;max-width:260px;border-radius:var(--dm-r-in);background:var(--dm-raised);box-shadow:var(--dm-shadow-pop);opacity:0;transform:translateY(-4px);visibility:hidden;pointer-events:none;transition:opacity .16s,transform .32s var(--dm-ease),visibility 0s .32s}
+.dm-itd-bar.dm-up{transform:translateY(4px)}
+.dm-itd-bar.dm-open{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition-delay:0s}
+/* its motion (the core's motion pieces, owner, 26 Nov): the toolbar grows out of the edit's corner (.mx-pop) and goes back
+   quicker; a press on Reject all shows at once (.mx-press); the card eases to each new height on the spring (.mx-grow). Studio
+   keeps its own scale and fade below */
+.dm-itd-bar.dm-mx-pop{transform:scale(.95);filter:blur(var(--dm-blur-in));transform-origin:top left;transition:opacity var(--dm-t-out) var(--dm-ease-io),transform var(--dm-t-out) var(--dm-ease-io),filter var(--dm-t-out) var(--dm-ease-io),visibility 0s var(--dm-t-out)}
+.dm-itd-bar.dm-mx-pop.dm-up{transform-origin:bottom left}
+.dm-itd-bar.dm-mx-pop.dm-open{transform:none;filter:none;transition:opacity calc(var(--dm-t-in) * .6) var(--dm-ease),transform var(--dm-t-in) var(--dm-ease-pop),filter calc(var(--dm-t-in) * .7) var(--dm-ease),visibility 0s}
+@media (prefers-reduced-motion:reduce){.dm-itd-bar.dm-mx-pop{filter:none}}
+/* an edit the agent isn't sure of: its toolbar is a warning notice (owner, 18 Nov): a faint warning tint, the filled warning
+   sign in the bright orange, the words in the text colour, and the answer that settles it, Reject, as .pill.warn, with Accept
+   the white button beside it */
+.dm-itd-bar.dm-unsure{background:linear-gradient(color-mix(in srgb,var(--dm-warn-bg) 45%,transparent),color-mix(in srgb,var(--dm-warn-bg) 45%,transparent)),var(--dm-surface)}
+.dm-itd-why{margin:0;display:flex;gap:var(--dm-s-2);padding:2px 2px 0;font-size:12.5px;line-height:18px;color:var(--dm-fg)}
+.dm-itd-wi{width:16px;height:16px;flex:none;margin-top:1px;overflow:visible}
+/* (a step of --dm-warn in the bright orange keeps the sign at 3:1 on the notice's tint, as Attachment tray's strip tick does) */
+.dm-itd-wi .dm-a{fill:color-mix(in srgb,var(--dm-warn-mark) 85%,var(--dm-warn));stroke:color-mix(in srgb,var(--dm-warn-mark) 85%,var(--dm-warn));stroke-width:2;stroke-linejoin:round}
+.dm-itd-wi .dm-b{fill:none;stroke:var(--dm-surface);stroke-width:2.2;stroke-linecap:round}
+.dm-itd-bb{display:flex;gap:6px}
+.dm-itd-bar.dm-unsure .dm-itd-bb{justify-content:flex-end}
+/* nothing in it grows or shrinks when it is pressed (owner, 18 Nov); Studio's ink primary alone presses */
+.dm-itd .dm-pill:active{transform:none}
+.dm-itd-bar.dm-unsure .dm-itd-acc{background:var(--dm-surface);color:var(--dm-fg);box-shadow:var(--dm-on-tint-btn)}
+@media (hover:hover) and (pointer:fine){.dm-itd-bar.dm-unsure .dm-itd-acc:hover{background:var(--dm-surface);box-shadow:var(--dm-on-tint-btn-h)}}
+/* the end: a neutral line with the green tick (owner, 18 Nov), only once every edit is decided */
+/* the line saying how the review went sits under a hairline in Soft and Blueprint (owner, 21 Nov), 12px from it on each side */
+.dm-itd-f{margin:0;display:flex;align-items:center;gap:6px;padding-top:var(--dm-s-4);border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent);font-size:13px;line-height:20px;color:var(--dm-fg)}
+.dm-itd-f:empty{display:none}
+/* Studio: the line saying how the review went is the card's off-white foot strip (owner, 21 Nov), its words 16px in */
+:root[data-style="studio"] .dm-itd-f,:root [data-style="studio"] .dm-itd-f,:root [data-style="studio"].dm-itd-f{padding-top:0;border-top:0}
+:root[data-style="studio"] .dm-itd.dm-panel .dm-itd-f,:root [data-style="studio"] .dm-itd.dm-panel .dm-itd-f,:root [data-style="studio"].dm-itd.dm-panel .dm-itd-f{margin:var(--dm-s-1) -16px -16px;padding:calc(var(--dm-strip-y) + 5px) 16px;background:var(--dm-strip);border-top:1px solid var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card);line-height:18px}
+/* empty, it takes no room (the gap above it is taken back) but stays in place, so the end is read out when it comes */
+.dm-itd-f:empty{min-height:0;margin-top:calc(-1 * var(--dm-s-3))}
+.dm-itd-f svg{flex:none;color:var(--dm-ok-mark)}
+/* Studio (owner, 19 Nov): its content 16px from every edge; the toolbar is a round popover, its corners concentric with its
+   28px buttons 8px in (22px), scaling and fading from the edit; on an unsure edit Accept is Studio's flat white button */
+:root[data-style="studio"] .dm-itd.dm-panel,:root [data-style="studio"] .dm-itd.dm-panel,:root [data-style="studio"].dm-itd.dm-panel{padding:16px}
+/* the head sits over a hairline that runs edge to edge, 16px under it, and the text starts 16px under the hairline (owner,
+   22 Nov: a divider at the top for Studio, so its parts read as segments, as the foot strip does at the bottom) */
+:root[data-style="studio"] .dm-itd.dm-panel .dm-itd-h,:root [data-style="studio"] .dm-itd.dm-panel .dm-itd-h,:root [data-style="studio"].dm-itd.dm-panel .dm-itd-h{margin-inline:-16px;padding:0 16px 16px;border-bottom:1px solid var(--dm-line)}
+:root[data-style="studio"] .dm-itd-ht b,:root [data-style="studio"] .dm-itd-ht b,:root [data-style="studio"].dm-itd-ht b{line-height:20px}
+:root[data-style="studio"] .dm-itd-st,:root [data-style="studio"] .dm-itd-st,:root [data-style="studio"].dm-itd-st{line-height:18px}
+:root[data-style="studio"] .dm-itd-c,:root [data-style="studio"] .dm-itd-c,:root [data-style="studio"].dm-itd-c{transition:background-color var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-itd-c.dm-on,:root [data-style="studio"] .dm-itd-c.dm-on,:root [data-style="studio"].dm-itd-c.dm-on{background:var(--dm-row-on)}
+:root[data-style="studio"] .dm-itd-bar,:root [data-style="studio"] .dm-itd-bar,:root [data-style="studio"].dm-itd-bar{border-radius:var(--dm-r-card);transform:translateY(-4px) scale(.96);transform-origin:top left;transition:opacity var(--dm-t-fast) var(--dm-ease),transform var(--dm-t) var(--dm-ease),visibility 0s var(--dm-t)}
+:root[data-style="studio"] .dm-itd-bar.dm-up,:root [data-style="studio"] .dm-itd-bar.dm-up,:root [data-style="studio"].dm-itd-bar.dm-up{transform:translateY(4px) scale(.96);transform-origin:bottom left}
+:root[data-style="studio"] .dm-itd-bar.dm-open,:root [data-style="studio"] .dm-itd-bar.dm-open,:root [data-style="studio"].dm-itd-bar.dm-open{transform:none;transition-delay:0s}
+:root[data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc,:root [data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc,:root [data-style="studio"].dm-itd-bar.dm-unsure .dm-itd-acc{color:var(--dm-fg);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc:hover,:root [data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc:hover,:root [data-style="studio"].dm-itd-bar.dm-unsure .dm-itd-acc:hover{color:var(--dm-fg);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth)}}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc:hover,:root [data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc:hover,:root [data-style="studio"].dm-itd-bar.dm-unsure .dm-itd-acc:hover{box-shadow:var(--dm-btn2-hover)}}
+:root[data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc:active,:root [data-style="studio"] .dm-itd-bar.dm-unsure .dm-itd-acc:active,:root [data-style="studio"].dm-itd-bar.dm-unsure .dm-itd-acc:active{box-shadow:var(--dm-btn2-press)}

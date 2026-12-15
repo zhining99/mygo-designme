@@ -1,0 +1,84 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Team memory ---------- */
+/* each memory shows where it came from, as that source's own mark (Slack, Figma, GitHub, Notion, Linear, Drive) or an icon
+   (something said in chat, an edit), and its kind in the kind's colour (--dm-k). A memory the agent learns arrives with a spinner
+   on its mark and its words shimmering while it works the rule out, then a New tag (no tinted band, owner 18 Nov); the
+   memories an answer uses pulse once with a quiet grey (never a hue) and say so. The card sits on two columns (owner, 18 Nov),
+   its content 16px from every edge: the head's mark in a 28px column with each memory's mark centred under it, and the title,
+   each memory and the footer's words 12px after it; a row's hover fill reaches 8px out round its content, and its Edit and
+   Forget end on the content's right edge. The filter is the core's underline tabs under the head (owner, 28 Nov). The panel keeps no room for the memory still to come: it grows as
+   the new one opens its row (grow()) and stays centred in its stage */
+.dm-mmx{padding:var(--dm-s-4);display:flex;flex-direction:column;gap:var(--dm-s-2);container:mmx/inline-size}
+.dm-mmx-h{display:flex;align-items:center;gap:8px 12px;padding-bottom:var(--dm-s-2)}
+.dm-mmx-ic{width:28px;height:28px;border-radius:calc(8px * var(--dm-rk-m,var(--dm-rk)));background:var(--dm-pp-bg);color:var(--dm-pp);display:grid;place-items:center;flex:none}
+.dm-mmx-ht{flex:1 0 auto;min-width:0;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the filter: underline tabs 16px under the head, their hairline from edge to edge and the first tab's words on the content's
+   16px column, the memories under them */
+.dm-mmx-ut{margin:0 calc(-1 * var(--dm-s-4))}
+/* a memory's mark sits on the head's tile column and its actions end on the content's 16px edge; its hover fill reaches 8px
+   out round it, into the padding, in every style (owner, 26 Nov) */
+.dm-mmx-list{display:flex;flex-direction:column;margin:0 calc(-1 * var(--dm-s-2))}
+.dm-mmx-m{display:flex;align-items:flex-start;gap:12px;padding:var(--dm-s-2);border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)));font-size:13px;line-height:1.5;transition:background .3s}
+@media (hover:hover) and (pointer:fine){.dm-mmx-m:hover{background:var(--dm-row)}}
+/* its motion (the core's motion pieces, owner, 26 Nov): one highlight glides from memory to memory in every style (.mx-glide);
+   a filter moves the rows (reflow()); a press on Edit or Forget shows at once (.mx-press); a source's spinner and mark, and the
+   footer's mark, crossfade (.mx-ic); the panel grows on the spring (.mx-grow) */
+.dm-mmx-src{width:28px;height:28px;margin-top:1px;border-radius:calc(8px * var(--dm-rk-m,var(--dm-rk)));display:grid;place-items:center;flex:none;background:var(--dm-surface);color:var(--dm-fg2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-rail) 50%,transparent)}
+.dm-mmx-src .dm-brand{width:15px;height:15px;color:var(--dm-fg)}
+.dm-mmx-src .dm-spin{width:12px;height:12px}
+.dm-mmx-b{flex:1;min-width:0;display:flex;flex-direction:column}
+/* a memory that wraps never leaves one word alone on its last line (owner, 24 Nov) */
+.dm-mmx-b .dm-t{text-wrap:pretty}
+.dm-mmx-m .dm-t{outline:0;border-radius:var(--dm-r-tiny,5px);padding:0 3px;margin:0 -3px}
+.dm-mmx-m .dm-t[contenteditable="true"]{background:var(--dm-surface);box-shadow:0 0 0 1px color-mix(in srgb,var(--dm-field-line) 50%,transparent)}
+.dm-mmx-m .dm-t[contenteditable="true"]:focus{box-shadow:0 0 0 1px color-mix(in srgb,var(--dm-field-line-strong) 50%,transparent)}
+/* under it: its kind in the kind's colour, then where it came from */
+.dm-mmx-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;color:var(--dm-muted);white-space:nowrap}
+.dm-mmx-meta>*{flex:none}
+.dm-mmx-meta .dm-k{color:var(--dm-k);font-weight:500}
+.dm-mmx-meta .dm-s{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dm-mmx-meta .dm-tag.dm-nw{background:var(--dm-accent-bg);color:var(--dm-accent-fg,var(--dm-fg))}
+.dm-mmx-m .dm-acts{display:flex;opacity:0;transition:opacity .2s}
+.dm-mmx-m:focus-within .dm-acts{opacity:1}
+@media (hover:hover) and (pointer:fine){.dm-mmx-m:hover .dm-acts{opacity:1}}
+/* Forget's glyph ends on the content's edge, under the filter, its hover circle reaching out round it */
+.dm-mmx-m .dm-ib{width:24px;height:24px}
+.dm-mmx-m .dm-acts{margin-right:-6px}
+.dm-mmx-m.dm-learn .dm-acts{visibility:hidden}
+/* a memory an answer uses pulses once with a quiet grey fill, and its source lifts */
+.dm-mmx-m.dm-use{animation:dm-mmxuse 1.4s var(--dm-ease)}
+.dm-mmx-m.dm-use .dm-mmx-src{animation:dm-mmxlift .6s var(--dm-ease)}
+/* (the pulse is an inset shade, not the row's fill, so the gliding hover, which clears the rows' own fills, never hides it) */
+@keyframes dm-mmxuse{0%{box-shadow:inset 0 0 0 99px var(--dm-hover)}100%{box-shadow:inset 0 0 0 99px transparent}}
+@keyframes dm-mmxlift{40%{transform:translateY(-2px) scale(1.08)}}
+/* a forgotten memory leaves a line with its Undo in its place: the words on the memories' mark column, Undo ending where their
+   actions end */
+.dm-mmx-gone{display:flex;align-items:center;justify-content:space-between;gap:var(--dm-s-2);min-height:32px;padding:4px var(--dm-s-2);border-radius:calc(10px * var(--dm-rk-m,var(--dm-rk)));font-size:12.5px;color:var(--dm-muted);background:var(--dm-chip)}
+.dm-mmx-gone span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-mmx-gone button{flex:none;color:var(--dm-accent-fg,var(--dm-accent));font-weight:500;font-size:12.5px}
+/* the line at the foot: how often the memory is used, or the answer it is helping with now; its mark centred in the memories'
+   mark column and its words on their words column */
+.dm-mmx-f{display:flex;align-items:center;gap:12px;margin-top:var(--dm-s-1);padding:var(--dm-s-4) 0 0;border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent);font-size:12px;line-height:18px;color:var(--dm-muted)}
+.dm-mmx-fi{display:grid;place-items:center;flex:none;width:28px;color:var(--dm-fg2)}
+.dm-mmx-fi .dm-brand{width:14px;height:14px}
+.dm-mmx-ft{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-mmx-ft.dm-sw{display:block}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-mmx-m.dm-use:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){animation:dm-mmxusebp .9s steps(3,end)}
+@keyframes dm-mmxusebp{0%{box-shadow:inset 0 0 0 99px var(--dm-hover)}100%{box-shadow:inset 0 0 0 99px transparent}}
+:root:not([data-style="soft"],[data-style="studio"]) .dm-mmx-m.dm-use .dm-mmx-src:not(:where([data-style="soft"],[data-style="soft"] *,[data-style="studio"],[data-style="studio"] *)){animation:dm-mmxbp .9s steps(1,end)}
+@keyframes dm-mmxbp{0%,50%{box-shadow:inset 0 0 0 1px var(--dm-line-strong)}51%,100%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-rail) 50%,transparent)}}
+/* nothing in it grows or shrinks when it is pressed (owner, 18 Nov) */
+.dm-mmx :is(.dm-ib,.dm-pill):active,:root[data-style="studio"] .dm-mmx .dm-ib:active,:root [data-style="studio"] .dm-mmx .dm-ib:active,:root [data-style="studio"].dm-mmx .dm-ib:active{transform:none}
+/* Studio (owner, 18 Nov): the head's mark is the neutral tile with a hairline that the sources' marks have; the rows' fills are
+   concentric with the card (14px, 8px in); an edited memory is a field with Studio's 10px corners; the footer is an off-white foot
+   strip, edge to edge, its mark and words on the card's columns */
+:root[data-style="studio"] .dm-mmx-ic,:root [data-style="studio"] .dm-mmx-ic,:root [data-style="studio"].dm-mmx-ic{color:var(--dm-fg2);background:var(--dm-chip);box-shadow:inset 0 0 0 1px var(--dm-hair)}
+:root[data-style="studio"] .dm-mmx-src,:root [data-style="studio"] .dm-mmx-src,:root [data-style="studio"].dm-mmx-src{box-shadow:inset 0 0 0 1px var(--dm-hair)}
+/* the head is an off-white head strip, its mark and title 16px from the strip's top and from the tabs (--dm-strip-y), and the
+   tabs end it, on its off-white, as Notifications' do (owner, 28 Nov) */
+:root[data-style="studio"] .dm-mmx-h,:root [data-style="studio"] .dm-mmx-h,:root [data-style="studio"].dm-mmx-h{margin:calc(-1 * var(--dm-s-4)) calc(-1 * var(--dm-s-4)) calc(-1 * var(--dm-s-2));padding:var(--dm-strip-y) var(--dm-s-4);background:var(--dm-strip);border-radius:var(--dm-r-card) var(--dm-r-card) 0 0}
+:root[data-style="studio"] :is(.dm-mmx-m,.dm-mmx-gone),:root [data-style="studio"] :is(.dm-mmx-m,.dm-mmx-gone),:root [data-style="studio"]:is(.dm-mmx-m,.dm-mmx-gone){border-radius:calc(var(--dm-r-card) - 8px);transition:background-color var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-mmx-m .dm-t[contenteditable="true"],:root [data-style="studio"] .dm-mmx-m .dm-t[contenteditable="true"],:root [data-style="studio"].dm-mmx-m .dm-t[contenteditable="true"]{padding:1px 6px;margin:-1px -6px;border-radius:var(--dm-r-field)}
+:root[data-style="studio"] .dm-mmx-m .dm-acts,:root [data-style="studio"] .dm-mmx-m .dm-acts,:root [data-style="studio"].dm-mmx-m .dm-acts{transition:opacity var(--dm-t-fast) var(--dm-ease)}
+:root[data-style="studio"] .dm-mmx-f,:root [data-style="studio"] .dm-mmx-f,:root [data-style="studio"].dm-mmx-f{min-height:calc(28px + 2 * var(--dm-strip-y) + 1px);margin:var(--dm-s-1) calc(-1 * var(--dm-s-4)) calc(-1 * var(--dm-s-4));padding:0 var(--dm-s-4);background:var(--dm-strip);border-top-color:var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+:root[data-style="studio"] .dm-mmx-m.dm-use,:root [data-style="studio"] .dm-mmx-m.dm-use,:root [data-style="studio"].dm-mmx-m.dm-use{animation:dm-mmxuse 1.4s var(--dm-ease)}

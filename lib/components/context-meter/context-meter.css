@@ -1,0 +1,129 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Context meter ---------- */
+/* a pill with the ring opens what fills the context: one bar split by kind, a legend whose rows list their items, and Compact */
+/* it never anchors the page's scroll, so the page can't follow it as it changes; on a card it sits in the middle of its room */
+/* the panel opens above the pill, as it does under a chat composer (owner, 26 Nov), and below it only where there is no room
+   above (data-pos="down", set as it opens). The pill comes first for the keyboard and the panel is drawn above it. On a card
+   the two sit centred together: the pill rests in the middle and glides down as the panel opens over it */
+.dm-ctm{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:var(--dm-s-2);width:100%;max-width:340px;margin-inline:auto;overflow-anchor:none}
+.dm-stage-in:has(>.dm-ctm){overflow-anchor:none}
+.dm-stage-in>.dm-ctm{min-height:inherit}
+/* nothing in it grows or shrinks when it is pressed (owner, 18 Nov) */
+.dm-ctm :is(.dm-pill,.dm-ib,.dm-ctm-tg):active{transform:none}
+.dm-ctm[data-pos="down"]{flex-direction:column}
+.dm-ctm-tg{display:inline-flex;align-items:center;gap:var(--dm-s-2);height:32px;padding:0 10px 0 7px;border-radius:var(--dm-r-pill);font-size:13px;color:var(--dm-fg2);background:var(--dm-surface);box-shadow:var(--dm-shadow);transition:box-shadow var(--dm-t-fast)}
+@media (hover:hover) and (pointer:fine){.dm-ctm-tg:hover{box-shadow:var(--dm-shadow-pop)}}
+.dm-ctm-tg .dm-ctm-pc{color:var(--dm-fg);font-weight:500}
+.dm-ctm-tg>svg:last-child{color:var(--dm-muted);transition:transform .32s var(--dm-ease)}
+/* the chevron points the way the panel opens while it is shut, and turns over once it is open: up, then down (as Run drawer's
+   does); below, it is the usual down, then up */
+.dm-ctm[data-open="0"]:not([data-pos="down"]) .dm-ctm-tg>svg:last-child,.dm-ctm[data-pos="down"][data-open="1"] .dm-ctm-tg>svg:last-child{transform:rotate(180deg)}
+/* shut, the panel folds away to nothing (owner, 17 Nov: no room kept for a later state): its height eases to 0 as it fades,
+   so the meter shrinks with it and stays centred in its stage, and opens back the same way. Where the browser can't ease a
+   height to auto, it opens and shuts at once. It only fades as its height eases, with no glide on top (owner, 19 Nov). Its
+   content sits 16px in from every edge (owner, 18 Nov). It grows out of the pill: its edge next to the pill stays put, its
+   content holds to that edge as the far one eases out, and it scales a little from the pill's corner as it fades */
+.dm-ctm{interpolate-size:allow-keywords}
+.dm-ctm-pop{width:100%;min-height:0;padding:var(--dm-s-4);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--dm-s-3);overflow:clip;transform-origin:0 100%;transition:opacity .32s var(--dm-ease),transform .42s var(--dm-ease),height .42s var(--dm-ease),margin .42s var(--dm-ease),padding .42s var(--dm-ease),visibility 0s}
+.dm-ctm[data-pos="down"] .dm-ctm-pop{justify-content:flex-start;transform-origin:0 0}
+.dm-ctm[data-open="0"] .dm-ctm-pop{height:0;margin-bottom:calc(-1 * var(--dm-s-2));padding-block:0;opacity:0;transform:scale(.98);visibility:hidden;pointer-events:none;transition:opacity .16s var(--dm-ease),transform .32s var(--dm-ease),height .32s var(--dm-ease),margin .32s var(--dm-ease),padding .32s var(--dm-ease),visibility 0s .32s}
+.dm-ctm[data-pos="down"][data-open="0"] .dm-ctm-pop{margin-bottom:0;margin-top:calc(-1 * var(--dm-s-2))}
+@media (prefers-reduced-motion:reduce){.dm-ctm-pop,.dm-ctm[data-open="0"] .dm-ctm-pop{transition:none}}
+.dm-ctm-ph{display:flex;align-items:baseline;justify-content:space-between;gap:var(--dm-s-3);font-size:13px;line-height:18px;color:var(--dm-muted)}
+.dm-ctm-ph b{color:var(--dm-fg);font-weight:500}
+/* the bar: one part per kind in the chart palette (the accent first, a neutral grey for the quiet part), on the neutral rail */
+.dm-ctm-bar{display:flex;gap:2px;height:8px;border-radius:var(--dm-r-xs);background:var(--dm-rail);overflow:hidden}
+.dm-ctm-bar i{height:100%;width:0;flex:none;background:var(--dm-c);transition:width .42s var(--dm-ease),opacity .16s}
+.dm-ctm-bar.dm-hl i:not(.dm-on){opacity:.25}
+/* the legend's rows answer the pointer: the swatch sits on the content's edge and the hover reaches out round it */
+/* (the swatches start and the values end on the content's 16px column, as the head's words do; a row's hover fill reaches
+   8px out round it, into the padding (owner, 26 Nov)) */
+/* the rows' hover fill reaches 8px out round them, and their 5px hover room reaches into the gaps above and below, so their
+   words keep the panel's 12px rhythm (the gaps round the legend were 18px against 12px elsewhere) */
+.dm-ctm-leg{display:flex;flex-direction:column;margin:-5px calc(-1 * var(--dm-s-2))}
+.dm-ctm-l{display:flex;align-items:center;gap:var(--dm-s-2);padding:5px var(--dm-s-2);border-radius:var(--dm-r-sm);font-size:13px;line-height:18px;color:var(--dm-fg2);cursor:default;transition:background var(--dm-t-fast)}
+@media (hover:hover) and (pointer:fine){.dm-ctm-l:hover{background:color-mix(in srgb,var(--dm-fg) 5%,transparent)}}
+/* its motion (the core's motion pieces, owner, 26 Nov): one highlight glides from part to part in the legend, in the hover's
+   own grey (.mx-glide); a press on Compact shows at once; its box eases to its new words' width on the spring (mxWidth()) */
+.dm-ctm-leg{--dm-hg-bg:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+:root[data-style="studio"] .dm-ctm-leg,:root [data-style="studio"] .dm-ctm-leg,:root [data-style="studio"].dm-ctm-leg{--dm-hg-bg:var(--dm-row)}
+/* the swatch sits on the content's edge; the message's sign and tick below are centred on the swatch's centre line and its
+   words start where the legend's labels do */
+.dm-ctm-l .dm-sw{width:8px;height:8px;margin:0 4px 0 0;border-radius:var(--dm-r-tiny,2px);flex:none;background:var(--dm-c)}
+.dm-ctm-l .dm-v{margin-left:auto;color:var(--dm-fg)}
+/* the message takes no room until it has something to say (owner, 17 Nov), and opens smoothly when it does. A warning is a
+   warning notice (owner, 18 Nov): a faint warning tint, the filled warning sign in the warning mark and the words in the text
+   colour; the action that resolves it is Compact, below, in the warning tint while it shows. A result is a plain line with
+   the green tick */
+.dm-ctm-msg{display:grid;grid-template-rows:0fr;margin-top:calc(-1 * var(--dm-s-3));font-size:13px;line-height:18px;color:var(--dm-fg);opacity:0;transition:grid-template-rows .32s var(--dm-ease),margin .32s var(--dm-ease),opacity .24s var(--dm-ease)}
+.dm-ctm-msg.dm-on{grid-template-rows:1fr;margin-top:0;opacity:1}
+.dm-ctm-msg>span{display:flex;align-items:flex-start;gap:var(--dm-s-2);min-height:0;overflow:hidden}
+/* (the warning's tint and padding ease away as it turns into the result, so the panel eases to its new height in one motion) */
+.dm-ctm-msg>span{transition:padding .32s var(--dm-ease),background-color .32s var(--dm-ease)}
+.dm-ctm-msg>span>svg,.dm-ctm-msg>span>svg.dm-i{flex:none;width:16px;height:16px;margin-top:1px}
+/* a done line is a row of the legend: its 12px tick on the content's 16px edge, where the swatches start, and its words where
+   theirs start. A warning is a notice box on the content's column (a fill is measured by its box: 16px from the card's edges),
+   its sign and words inside it, as Model picker's notice */
+.dm-ctm-msg.dm-ok>span>svg{width:12px;height:12px;margin-top:3px}
+.dm-ctm-msg.dm-warn>span{padding:var(--dm-s-2) 10px;border-radius:var(--dm-r-sm);background:color-mix(in srgb,var(--dm-warn-bg) 45%,transparent)}
+.dm-ctm-wi{overflow:visible}
+.dm-ctm-wi .dm-a{fill:var(--dm-warn-mark);stroke:var(--dm-warn-mark);stroke-width:2;stroke-linejoin:round}
+.dm-ctm-wi .dm-b{fill:none;stroke:var(--dm-surface);stroke-width:2.2;stroke-linecap:round}
+.dm-ctm-msg.dm-ok>span>svg{color:var(--dm-ok-mark)}
+@media (prefers-reduced-motion:reduce){.dm-ctm-msg{transition:none}}
+.dm-ctm-f{display:flex;align-items:center;gap:10px;padding-top:var(--dm-s-4);border-top:1px solid color-mix(in srgb,var(--dm-line) 50%,transparent)}
+.dm-ctm-go{overflow:hidden;white-space:nowrap;justify-content:flex-start}
+/* while it compacts nothing can be pressed, so it says so where the button was (owner, 21 Nov: "should this be gray button?
+   especially the loading animation?"): the spinner in the accent and the words in the loader's sweep, as plain words, the row
+   keeping its height and its right edge; Undo comes in once it is done */
+.dm-ctm-run{display:inline-flex;align-items:center;gap:6px;height:28px;flex:none;font-size:13px;color:var(--dm-fg);white-space:nowrap}
+.dm-ctm-run[hidden]{display:none}
+.dm-ctm-run .dm-spin{width:12px;height:12px;color:var(--dm-accent-mark,var(--dm-accent))}
+.dm-ctm-f .dm-ctm-hint{flex:1;min-width:0;font-size:13px;color:var(--dm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the ring: inside the meter's pill, and as its own button where Agent harness puts it in the composer. Its track is the
+   neutral rail and its fill the accent's mark colour (3:1), the warning mark near the limit */
+.dm-ctm-ft{display:flex;align-items:center;gap:var(--dm-s-2);font-size:13px;color:var(--dm-fg2)}
+.dm-ctm-ring{width:30px;height:30px;border-radius:calc(9px * var(--dm-rk-m,var(--dm-rk)));display:grid;place-items:center;flex:none;transition:background var(--dm-t-fast)}
+@media (hover:hover) and (pointer:fine){.dm-ctm-ring:hover{background:var(--dm-row)}}
+.dm-ctm-tg .dm-ctm-ring{width:20px;height:20px;background:none}
+.dm-ctm-ring svg{width:18px;height:18px;transform:rotate(-90deg);overflow:visible}
+.dm-ctm-ring circle{fill:none;stroke-width:2.6}
+.dm-ctm-ring .dm-tr{stroke:var(--dm-rail)}
+.dm-ctm-ring .dm-fl{stroke:var(--dm-accent-mark,var(--dm-accent));stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .42s var(--dm-ease),stroke .32s}
+/* near the limit the ring turns to the warning mark by a wipe, never a blend (owner, 26 Nov, from its showcase): a second arc in
+   the warning mark (.fw) draws along the accent's from its start in 200ms, and draws back the same way once it is compacted, so
+   no frame shows a mix of the two colours. Each step up sends a thin bright highlight once along the filled arc (.hl, 0.45s)
+   and lifts the ring a touch (1.06, 0.35s); crossing the limit nudges the pill once. No halo or glow round it. With reduced
+   motion the ring and its colour change at once, with no highlight, lift or nudge */
+.dm-ctm-ring .dm-fw{stroke:var(--dm-warn-mark);stroke-linecap:round;stroke-dasharray:0 100;opacity:0;transition:stroke-dasharray .42s var(--dm-ease)}
+.dm-ctm-ring .dm-hl{stroke:#fff;stroke-width:2;stroke-linecap:butt;stroke-dasharray:0 200;opacity:0}
+
+/* Studio (owner, 17 and 18 Nov): the pill is the flat secondary control (a hairline and a light fill, no press); the ring is
+   the accent's mark on a grey rail. The panel is a 22px card with an off-white head strip and foot strip, opening and
+   shutting with a fade and a slight scale from the pill, no move or blur, its content 16px in from every edge: the legend's rows sit 8px in with 8px of their
+   own, their hover concentric with the card's corners, and Compact is a 28px secondary pill 16px from the foot's side, bottom
+   and hairline (owner, 23 Nov). The
+   parts of the bar keep their colours */
+:root[data-style="studio"] .dm-ctm-tg,:root [data-style="studio"] .dm-ctm-tg,:root [data-style="studio"].dm-ctm-tg{height:32px;border-radius:var(--dm-r-pill);color:var(--dm-fg2);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth);transition:box-shadow var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-ctm-tg:hover,:root [data-style="studio"] .dm-ctm-tg:hover,:root [data-style="studio"].dm-ctm-tg:hover{box-shadow:var(--dm-btn2-hover)}}
+:root[data-style="studio"] .dm-ctm-tg:active,:root [data-style="studio"] .dm-ctm-tg:active,:root [data-style="studio"].dm-ctm-tg:active{box-shadow:var(--dm-btn2-press)}
+:root[data-style="studio"] .dm-ctm-ring .dm-tr,:root [data-style="studio"] .dm-ctm-ring .dm-tr,:root [data-style="studio"].dm-ctm-ring .dm-tr{stroke:var(--dm-rail)}
+:root[data-style="studio"] .dm-ctm-pop,:root [data-style="studio"] .dm-ctm-pop,:root [data-style="studio"].dm-ctm-pop{padding:0;gap:0;transition:opacity .22s var(--dm-ease),transform .32s var(--dm-ease),height .32s var(--dm-ease),margin .32s var(--dm-ease),visibility 0s}
+:root[data-style="studio"] .dm-ctm[data-open="0"] .dm-ctm-pop,:root [data-style="studio"] .dm-ctm[data-open="0"] .dm-ctm-pop,:root [data-style="studio"].dm-ctm[data-open="0"] .dm-ctm-pop{transition:opacity .15s var(--dm-ease),transform .2s var(--dm-ease),height .24s var(--dm-ease),margin .24s var(--dm-ease),visibility 0s .24s}
+:root[data-style="studio"] .dm-ctm-ph,:root [data-style="studio"] .dm-ctm-ph,:root [data-style="studio"].dm-ctm-ph{padding:calc(var(--dm-strip-y) + 5px) 16px;background:var(--dm-strip);border-bottom:1px solid var(--dm-line);font-size:12.5px;line-height:18px}
+:root[data-style="studio"] .dm-ctm-bar,:root [data-style="studio"] .dm-ctm-bar,:root [data-style="studio"].dm-ctm-bar{margin:16px 16px 0;height:6px;gap:2px;border-radius:var(--dm-r-tiny,3px);background:var(--dm-rail)}
+:root[data-style="studio"] .dm-ctm-bar i,:root [data-style="studio"] .dm-ctm-bar i,:root [data-style="studio"].dm-ctm-bar i{transition:width .42s var(--dm-ease),opacity .15s var(--dm-ease)}
+:root[data-style="studio"] .dm-ctm-bar i:first-child,:root [data-style="studio"] .dm-ctm-bar i:first-child,:root [data-style="studio"].dm-ctm-bar i:first-child{border-radius:3px 0 0 3px}
+:root[data-style="studio"] .dm-ctm-bar.dm-hl i:not(.dm-on),:root [data-style="studio"] .dm-ctm-bar.dm-hl i:not(.dm-on),:root [data-style="studio"].dm-ctm-bar.dm-hl i:not(.dm-on){opacity:.28}
+:root[data-style="studio"] .dm-ctm-leg,:root [data-style="studio"] .dm-ctm-leg,:root [data-style="studio"].dm-ctm-leg{margin:calc(var(--dm-s-4) - 5px) 8px 0}
+:root[data-style="studio"] .dm-ctm-l,:root [data-style="studio"] .dm-ctm-l,:root [data-style="studio"].dm-ctm-l{padding:5px 8px;border-radius:calc(var(--dm-r-card) - 8px);transition:background-color var(--dm-t-fast) var(--dm-ease)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-ctm-l:hover,:root [data-style="studio"] .dm-ctm-l:hover,:root [data-style="studio"].dm-ctm-l:hover{background:var(--dm-row)}}
+:root[data-style="studio"] .dm-ctm-msg,:root [data-style="studio"] .dm-ctm-msg,:root [data-style="studio"].dm-ctm-msg{margin:0 16px}
+:root[data-style="studio"] .dm-ctm-msg.dm-on,:root [data-style="studio"] .dm-ctm-msg.dm-on,:root [data-style="studio"].dm-ctm-msg.dm-on{margin:calc(var(--dm-s-4) - 5px) 16px 5px}
+:root[data-style="studio"] .dm-ctm-msg.dm-warn>span,:root [data-style="studio"] .dm-ctm-msg.dm-warn>span,:root [data-style="studio"].dm-ctm-msg.dm-warn>span{border-radius:calc(var(--dm-r-card) - 8px)}
+:root[data-style="studio"] .dm-ctm-f,:root [data-style="studio"] .dm-ctm-f,:root [data-style="studio"].dm-ctm-f{margin-top:11px;padding:var(--dm-strip-y) 16px;background:var(--dm-strip);border-top:1px solid var(--dm-line);border-radius:0 0 var(--dm-r-card) var(--dm-r-card)}
+:root[data-style="studio"] .dm-ctm-go,:root [data-style="studio"] .dm-ctm-go,:root [data-style="studio"].dm-ctm-go{height:28px;padding:0 12px;border-radius:var(--dm-r-pill)}
+:root[data-style="studio"] .dm-ctm-go:not(.dm-warn),:root [data-style="studio"] .dm-ctm-go:not(.dm-warn),:root [data-style="studio"].dm-ctm-go:not(.dm-warn){color:var(--dm-fg);background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-depth)}
+@media (hover:hover) and (pointer:fine){:root[data-style="studio"] .dm-ctm-go:not(.dm-warn):hover,:root [data-style="studio"] .dm-ctm-go:not(.dm-warn):hover,:root [data-style="studio"].dm-ctm-go:not(.dm-warn):hover{background:linear-gradient(180deg,var(--dm-btn2-1),var(--dm-btn2-2));box-shadow:var(--dm-btn2-hover)}}
+:root[data-style="studio"] .dm-ctm-go:not(.dm-warn):active,:root [data-style="studio"] .dm-ctm-go:not(.dm-warn):active,:root [data-style="studio"].dm-ctm-go:not(.dm-warn):active{box-shadow:var(--dm-btn2-press)}
+@media (prefers-reduced-motion:reduce){:root[data-style="studio"] :is(.dm-ctm-pop,.dm-ctm-bar i,.dm-ctm-tg),:root [data-style="studio"] :is(.dm-ctm-pop,.dm-ctm-bar i,.dm-ctm-tg),:root [data-style="studio"]:is(.dm-ctm-pop,.dm-ctm-bar i,.dm-ctm-tg){transition:none!important}}

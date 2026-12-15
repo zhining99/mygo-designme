@@ -1,0 +1,74 @@
+/* Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync. */
+/* ---------- Profile menu ---------- */
+/* an app's top bar with the account behind the avatar. The menu opens under it, lined up with its right edge, over the room
+   the component keeps for it under the bar, so the bar never moves as the menu opens and shuts (owner, 20 Nov: menus open over
+   the component from their trigger and never move it) and the menu is never cut off. The bar's content sits 16px in all round
+   in every style: the workspace's tile on the left, the avatar's trigger on the right. The trigger's box fills on hover and
+   while its menu is open, so the box itself is 16px from the bar's top, right and bottom (32px tall round the 26px avatar) */
+.dm-pfm{position:relative;width:100%;max-width:400px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.dm-pfm-bar{display:flex;align-items:center;gap:12px;min-height:64px;padding:var(--dm-s-4);border-radius:var(--dm-r-card)}
+/* a workspace's tile is its identity mark: in Soft and Blueprint a vivid fill with its own ink, the avatars' colours (white on
+   blue, violet, red and pink; 4.5:1 and APCA Lc 60); Studio keeps its marks monochrome */
+.dm-pfm-lg{--dm-tb:var(--dm-chip);--dm-tc:var(--dm-fg2);width:28px;height:28px;border-radius:var(--dm-r-sm);display:grid;place-items:center;flex:none;font-size:12px;font-weight:500;background:var(--dm-tb);color:var(--dm-tc);transition:background var(--dm-t) var(--dm-ease),color var(--dm-t) var(--dm-ease)}
+.dm-pfm-lg[data-t="pb"]{--dm-tb:var(--dm-av-b);--dm-tc:var(--dm-av-b-ink)}.dm-pfm-lg[data-t="pl"]{--dm-tb:var(--dm-av-l);--dm-tc:var(--dm-av-l-ink)}.dm-pfm-lg[data-t="pr"]{--dm-tb:var(--dm-av-r);--dm-tc:var(--dm-av-r-ink)}.dm-pfm-lg[data-t="pk"]{--dm-tb:var(--dm-av-k);--dm-tc:var(--dm-av-k-ink)}
+.dm-pfm-lg[data-t="pm"]{--dm-tb:var(--dm-av-m);--dm-tc:var(--dm-av-m-ink)}.dm-pfm-lg[data-t="pt"]{--dm-tb:var(--dm-av-t);--dm-tc:var(--dm-av-t-ink)}.dm-pfm-lg[data-t="py"]{--dm-tb:var(--dm-av-y);--dm-tc:var(--dm-av-y-ink)}.dm-pfm-lg[data-t="pp"]{--dm-tb:var(--dm-av-p);--dm-tc:var(--dm-av-p-ink)}
+.dm-pfm-ws{flex:1;min-width:0;display:flex;flex-direction:column}
+.dm-pfm-wn{font-size:13.5px;line-height:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dm-pfm-ws .dm-muted{font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-pfm-tr{display:flex;align-items:center;gap:4px;height:32px;padding:0 6px 0 3px;border-radius:var(--dm-r-pill);color:var(--dm-muted);flex:none;transition:background-color var(--dm-t-fast) var(--dm-ease)}
+.dm-pfm-tr[aria-expanded="true"]{background:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+@media (hover:hover) and (pointer:fine){.dm-pfm-tr:hover{background:color-mix(in srgb,var(--dm-fg) 5%,transparent)}}
+.dm-pfm-tr .dm-av,.dm-pfm-me .dm-av{background:var(--dm-av-l);color:var(--dm-av-l-ink)}
+.dm-pfm-tr .dm-av{width:26px;height:26px;font-size:11px}
+.dm-pfm-tr>.dm-i{transition:transform var(--dm-t) var(--dm-ease)}
+.dm-pfm-tr[aria-expanded="true"]>.dm-i{transform:rotate(180deg)}
+.dm-pfm-in{flex:none;margin-right:4px}
+/* nothing in it grows or shrinks when it is pressed (owner, 18 Nov); Studio's ink primary alone presses. The same goes for the
+   other menus of this group (Context switcher, Filter menu, Context menu) and Ticket list */
+.dm-pfm :is(.dm-pill,.dm-ib):active,:root[data-style="studio"] :is(.dm-pfm,.dm-csw,.dm-flm,.dm-cxm,.dm-tkx) .dm-ib:active,:root [data-style="studio"] :is(.dm-pfm,.dm-csw,.dm-flm,.dm-cxm,.dm-tkx) .dm-ib:active,:root [data-style="studio"]:is(.dm-pfm,.dm-csw,.dm-flm,.dm-cxm,.dm-tkx) .dm-ib:active{transform:none}
+/* the rows of these menus hover, and show the item picked, with a quiet fill that shows in light mode too (the owner's batch 2
+   notes: a hover fill shows on whatever it sits on; --dm-row barely shows on a white menu) */
+:is(.dm-pfm-pop,.dm-flm-pop,.dm-cxm-pop,.dm-cxm-pop2) .dm-mi.dm-hl{background:color-mix(in srgb,var(--dm-fg) 5%,transparent)}
+@media (hover:hover) and (pointer:fine){:is(.dm-pfm-pop,.dm-flm-pop,.dm-cxm-pop,.dm-cxm-pop2) .dm-mi:hover{background:color-mix(in srgb,var(--dm-fg) 5%,transparent)}}
+/* the picked workspace shows by its tick, not a fill, so it never reads as a second hovered row (owner, 30 Nov) */
+.dm-pfm-pop{width:256px}
+.dm-pfm-me{display:flex;align-items:center;gap:10px;padding:var(--dm-s-2) var(--dm-s-2) 6px}
+.dm-pfm-me .dm-av{width:32px;height:32px;font-size:12px}
+.dm-pfm-me .dm-t{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.dm-pfm-me b{font-size:13.5px;font-weight:500}
+.dm-pfm-me .dm-muted{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-pfm-pop .dm-mi .dm-pfm-lg{width:24px;height:24px;font-size:11px;border-radius:calc(7px * var(--dm-rk-m,var(--dm-rk)))}
+.dm-pfm-pop .dm-mi .dm-d{white-space:nowrap}
+/* the theme row (owner, 28 Nov): Theme, and a small three-way choice in the row on the segmented control's grey track with its
+   sliding knob. The choices are icons (owner, 30 Nov): a monitor for System, a sun for Light, the moon for Dark, each named by
+   its aria-label and the core tooltip, in square-ish segments of one width. The row itself has no hover: its three choices
+   are what you press */
+.dm-pfm-th{display:flex;align-items:center;gap:10px;padding:2px 2px 2px var(--dm-s-2);font-size:13px;color:var(--dm-fg)}
+.dm-pfm-th>.dm-i{color:var(--dm-fg2)}
+.dm-pfm-ths{margin-left:auto}
+.dm-pfm-ths button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:24px;padding:0}
+.dm-pfm-ths button[aria-checked="true"]{color:var(--dm-fg)}
+.dm-pfm-ky .dm-kbd{margin-left:auto}
+/* the shortcuts: a plain list of keys and what they do, 16px in from every edge; Close sits on the title's line with its glyph
+   16px in */
+.dm-pfm-keys{padding:var(--dm-s-4);border-radius:var(--dm-r-card)}
+.dm-pfm-kh{display:flex;align-items:center;justify-content:space-between;gap:var(--dm-s-2);height:20px;margin-bottom:var(--dm-s-3);font-size:13.5px}
+.dm-pfm-kh b{font-weight:500}
+.dm-pfm-kh .dm-ib{width:26px;height:26px;margin:-3px -7px -3px 0}
+.dm-pfm-kl{margin:0;display:flex;flex-direction:column;gap:var(--dm-s-2)}
+.dm-pfm-kl>div{display:flex;align-items:center;gap:var(--dm-s-3);font-size:12.5px}
+.dm-pfm-kl dt{display:flex;gap:var(--dm-s-1);width:88px;flex:none}
+.dm-pfm-kl dd{margin:0;color:var(--dm-fg2);min-width:0}
+/* what changed (a switch, the theme, signing out) is said to screen readers only: the bar and the menu already show it, so no
+   line of text repeats it under the bar (owner, 18 Nov) */
+.dm-pfm-note{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Studio: the bar is a card with 22px corners; the tiles are monochrome; the menu takes the card's corners with its rows
+   concentric inside them; the Theme row's choice is the segmented track; the shortcuts card has an off-white head strip with Close a 28px
+   circle 16px from its top and right edges (owner, 23 Nov) */
+:root[data-style="studio"] .dm-pfm-lg[data-t],:root [data-style="studio"] .dm-pfm-lg[data-t],:root [data-style="studio"].dm-pfm-lg[data-t]{background:var(--dm-chip);color:var(--dm-fg2);box-shadow:inset 0 0 0 1px var(--dm-hair)}
+:root[data-style="studio"] .dm-pfm-pop,:root [data-style="studio"] .dm-pfm-pop,:root [data-style="studio"].dm-pfm-pop{padding:6px;border-radius:var(--dm-r-card)}
+:root[data-style="studio"] .dm-pfm-pop .dm-mi,:root [data-style="studio"] .dm-pfm-pop .dm-mi,:root [data-style="studio"].dm-pfm-pop .dm-mi{border-radius:calc(var(--dm-r-card) - 6px)}
+:root[data-style="studio"] .dm-pfm-ths button[aria-checked="true"],:root [data-style="studio"] .dm-pfm-ths button[aria-checked="true"],:root [data-style="studio"].dm-pfm-ths button[aria-checked="true"]{color:var(--dm-fg)}
+:root[data-style="studio"] .dm-pfm-keys,:root [data-style="studio"] .dm-pfm-keys,:root [data-style="studio"].dm-pfm-keys{padding:0 16px 16px}
+:root[data-style="studio"] .dm-pfm-kh,:root [data-style="studio"] .dm-pfm-kh,:root [data-style="studio"].dm-pfm-kh{height:auto;margin:0 -16px 16px;padding:var(--dm-strip-y) 16px;background:var(--dm-strip);border-bottom:1px solid var(--dm-line);border-radius:var(--dm-r-card) var(--dm-r-card) 0 0;line-height:28px}
+:root[data-style="studio"] .dm-pfm-kh .dm-ib,:root [data-style="studio"] .dm-pfm-kh .dm-ib,:root [data-style="studio"].dm-pfm-kh .dm-ib{width:28px;height:28px;margin:0}
