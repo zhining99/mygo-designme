@@ -15,6 +15,19 @@ npm i @mygo-designme/solid
 # or: pnpm add / bun add
 ```
 
+The registry package is not published yet. Until then, install from the
+`npm-pkg` branch, which keeps the package at the repository root and carries
+the prebuilt `lib/`:
+
+```sh
+npm i github:czn574775237/mygo-designme#npm-pkg
+pnpm add github:czn574775237/mygo-designme#npm-pkg
+bun add github:czn574775237/mygo-designme#npm-pkg
+```
+
+GitHub installs have no semver resolution and do not appear in npm search —
+pin a tag or commit instead of the branch for reproducible builds.
+
 `solid-js` and `@solidjs/web` are peer dependencies (both `^2.0.5`) — install
 them in the host app. Solid 1.x is not supported: the compiled components
 target Solid 2's `@solidjs/web` runtime, and 1.x's `solid-js/web` is absent.

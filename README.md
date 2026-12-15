@@ -112,8 +112,16 @@ npm run build      # dist/
 npm run serve      # dev server
 ```
 
-The Solid tree starts with `status-pill`; each following component lands with
-its demo, its title, and a matching entry in the gallery.
+All 57 Solid components are ported, each with its demo, title and a matching
+gallery entry. The tree is also packaged as an installable library: run
+`npm run build:lib` in `web/` to produce `web/lib/`. It is not on the npm
+registry yet — install it from the `npm-pkg` branch instead:
+
+```sh
+npm i github:czn574775237/mygo-designme#npm-pkg
+```
+
+See [`web/README.md`](web/README.md) for usage and the Solid 2-only requirement.
 
 ## Scope
 
