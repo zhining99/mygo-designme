@@ -1,10 +1,10 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/datepicker"
-	"github.com/czn574775237/mygo-designme/eventcalendar"
-	"github.com/czn574775237/mygo-designme/meetingcard"
-	segmentedcontrol "github.com/czn574775237/mygo-designme/segmented-control"
+	"github.com/czn574775237/mygo-designme/components/date-picker"
+	"github.com/czn574775237/mygo-designme/components/event-calendar"
+	"github.com/czn574775237/mygo-designme/components/meeting-card"
+	segmentedcontrol "github.com/czn574775237/mygo-designme/components/segmented-control"
 	"github.com/czn574775237/mygo-designme/tokens"
 )
 

@@ -146,7 +146,7 @@ func New(t tokens.Theme, p Props) ui.Element {
 
 func card(t tokens.Theme, c Card, act, undo func(string)) {
 	cardRadius := radius(t, t.RadiusCard)
-	shadows := append([]s.BoxShadow{}, t.ShadowPops...)
+	shadows := append([]s.BoxShadow{}, t.CardShadows...)
 	shadows = append(shadows, s.BoxShadow{Inset: true, Spread: 1, Color: hair(t)})
 	ui.Row().Style(s.Of(
 		s.Width(440), s.Height(165), s.Radius(cardRadius),

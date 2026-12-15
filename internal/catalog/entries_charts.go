@@ -1,9 +1,9 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/healthscore"
-	"github.com/czn574775237/mygo-designme/linechart"
-	"github.com/czn574775237/mygo-designme/statcards"
+	"github.com/czn574775237/mygo-designme/components/health-score"
+	"github.com/czn574775237/mygo-designme/components/line-chart"
+	"github.com/czn574775237/mygo-designme/components/stat-cards"
 	"github.com/czn574775237/mygo-designme/tokens"
 )
 

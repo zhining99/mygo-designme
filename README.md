@@ -65,7 +65,7 @@ needs no screen-recording permission and never writes black placeholders.
 | `internal/catalog` | The single component registry the gallery reads |
 | `internal/galleryshots` | Gallery view, batch navigation and offscreen exporter |
 | `internal/glyphs`, `internal/motion` | Shared icons and measured motion |
-| `*` | One package per upstream component, with `Demo` and tests |
+| `components/<name>` | One Go package per upstream component, with `Demo` and tests |
 
 Each component follows [`docs/porting-contract.md`](docs/porting-contract.md):
 `New(t tokens.Theme, p Props) ui.Element`, static props, optional `Live`

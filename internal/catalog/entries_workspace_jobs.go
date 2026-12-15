@@ -1,9 +1,9 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/fileexplorer"
-	"github.com/czn574775237/mygo-designme/recurringjobs"
-	"github.com/czn574775237/mygo-designme/setlimit"
+	"github.com/czn574775237/mygo-designme/components/file-explorer"
+	"github.com/czn574775237/mygo-designme/components/recurring-jobs"
+	"github.com/czn574775237/mygo-designme/components/set-limit"
 )
 
 // The workspace jobs group: scheduled tasks, the project tree and the

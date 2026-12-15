@@ -1,8 +1,8 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/answerthread"
-	"github.com/czn574775237/mygo-designme/everythingcard"
+	"github.com/czn574775237/mygo-designme/components/answer-thread"
+	"github.com/czn574775237/mygo-designme/components/everything-card"
 	"github.com/czn574775237/mygo-designme/tokens"
 )
 

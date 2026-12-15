@@ -80,6 +80,6 @@ Data.
 
 ## Tests
 
-`go test ./rundrawer/...` covers tab switching, the log filter, Data selection,
+`go test ./components/run-drawer/...` covers tab switching, the log filter, Data selection,
 Approve/Reject, Stop/Run again, Follow, folding, the grip's arrow keys, and the
 six-theme render loop.

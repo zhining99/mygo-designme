@@ -10,9 +10,9 @@ import (
 	"testing"
 
 	"github.com/czn574775237/mygo-designme/fonts"
-	"github.com/czn574775237/mygo-designme/terminal-stream"
-	"github.com/czn574775237/mygo-designme/toast"
-	"github.com/czn574775237/mygo-designme/toast-stack"
+	"github.com/czn574775237/mygo-designme/components/terminal-stream"
+	"github.com/czn574775237/mygo-designme/components/toast"
+	"github.com/czn574775237/mygo-designme/components/toast-stack"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
@@ -71,7 +71,7 @@ func nodeRect(tt *ui.Tester, r ui.Rect) image.Rectangle {
 }
 
 func lane4PNG(t *testing.T, path string) *image.RGBA {
-	f, err := os.Open(filepath.Join("..", path))
+	f, err := os.Open(filepath.Join("..", "..", path))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -165,7 +165,7 @@ func TestLane4FontAudit(t *testing.T) {
 			Match bool   `json:"match"`
 		} `json:"pairs"`
 	}
-	hf, err := os.Open(filepath.Join("..", "proof/font/lane4-outline-hashes.json"))
+	hf, err := os.Open(filepath.Join("..", "..", "proof/font/lane4-outline-hashes.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

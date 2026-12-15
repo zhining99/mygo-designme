@@ -1,7 +1,7 @@
 package toaststack
 
 import (
-	"github.com/czn574775237/mygo-designme/toast"
+	"github.com/czn574775237/mygo-designme/components/toast"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"

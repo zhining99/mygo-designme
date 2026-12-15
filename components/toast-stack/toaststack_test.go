@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/czn574775237/mygo-designme/tokens"
-	"github.com/czn574775237/mygo-designme/toast"
+	"github.com/czn574775237/mygo-designme/components/toast"
 	"github.com/egoist/mygo/ui"
 )
 

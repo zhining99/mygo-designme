@@ -20,8 +20,8 @@ with `internal/glyphs` or inline SVG paths inside the component package.
 
 ## Package shape
 
-Directory: `<name>` in kebab case for multiword names (`model-picker`), Go
-package name without separators (`modelpicker`).
+Directory: `components/<name>` — `<name>` in kebab case for multiword names
+(`components/model-picker`), Go package name without separators (`modelpicker`).
 
 Required public surface:
 
@@ -59,7 +59,7 @@ Rules:
 ## Files
 
 ```
-<name>/
+components/<name>/
   <name>.go          implementation
   demo.go            Demo + StageProps
   <name>_test.go     behaviour tests
@@ -77,7 +77,7 @@ Register exactly once in your group's file:
 package catalog
 
 import (
-    "<module>/<name>"
+    "<module>/components/<name>"
 )
 
 func init() {
@@ -107,8 +107,8 @@ Each package needs at least:
 Run only your packages while porting:
 
 ```sh
-go test ./<name>/...
-go vet ./<name>/...
+go test ./components/<name>/...
+go vet ./components/<name>/...
 ```
 
 Do not run the whole repository, builds or screenshot exporters; the

@@ -3,7 +3,7 @@
 The files, websites and folders an agent knows, each with how far it has been indexed, a row menu, and Add source.
 
 ```go
-import "github.com/czn574775237/mygo-designme/knowledgesources"
+import "github.com/czn574775237/mygo-designme/components/knowledge-sources"
 
 knowledgesources.New(th, knowledgesources.Props{
     Sources: []knowledgesources.Source{
@@ -50,4 +50,4 @@ The sources are a list named "Sources"; each row's menu button is named "Actions
 
 ## Tests
 
-`knowledgesources_test.go` covers index progress, the status line, row Re-sync and Remove, adding a website, connecting a folder, the failed fix, the empty state and the six themes. Run `go test ./knowledgesources/...`.
+`knowledgesources_test.go` covers index progress, the status line, row Re-sync and Remove, adding a website, connecting a folder, the failed fix, the empty state and the six themes. Run `go test ./components/knowledge-sources/...`.

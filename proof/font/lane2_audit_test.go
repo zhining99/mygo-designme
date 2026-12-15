@@ -13,10 +13,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	answeractionbar "github.com/czn574775237/mygo-designme/answer-action-bar"
-	attachmenttray "github.com/czn574775237/mygo-designme/attachment-tray"
+	answeractionbar "github.com/czn574775237/mygo-designme/components/answer-action-bar"
+	attachmenttray "github.com/czn574775237/mygo-designme/components/attachment-tray"
 	"github.com/czn574775237/mygo-designme/fonts"
-	responseversions "github.com/czn574775237/mygo-designme/response-versions"
+	responseversions "github.com/czn574775237/mygo-designme/components/response-versions"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"

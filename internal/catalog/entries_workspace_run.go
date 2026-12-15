@@ -1,8 +1,8 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/commandpalette"
-	"github.com/czn574775237/mygo-designme/rundrawer"
+	"github.com/czn574775237/mygo-designme/components/command-palette"
+	"github.com/czn574775237/mygo-designme/components/run-drawer"
 	"github.com/czn574775237/mygo-designme/tokens"
 )
 

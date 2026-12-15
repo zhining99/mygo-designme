@@ -1,9 +1,9 @@
 package catalog
 
 import (
-	delegationtree "github.com/czn574775237/mygo-designme/delegation-tree"
-	"github.com/czn574775237/mygo-designme/trace-view"
-	"github.com/czn574775237/mygo-designme/web-search"
+	delegationtree "github.com/czn574775237/mygo-designme/components/delegation-tree"
+	"github.com/czn574775237/mygo-designme/components/trace-view"
+	"github.com/czn574775237/mygo-designme/components/web-search"
 )
 
 // The first part of the agent-status group: the run's tree, its span

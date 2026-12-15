@@ -10,9 +10,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/czn574775237/mygo-designme/approvalqueue"
-	"github.com/czn574775237/mygo-designme/permissiongate"
-	"github.com/czn574775237/mygo-designme/planreview"
+	"github.com/czn574775237/mygo-designme/components/approval-queue"
+	"github.com/czn574775237/mygo-designme/components/permission-gate"
+	"github.com/czn574775237/mygo-designme/components/plan-review"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"

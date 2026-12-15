@@ -5,7 +5,7 @@ short sheet for the reasons and comment behind a bad rating.
 
 ```go
 import (
-	"github.com/czn574775237/mygo-designme/feedbacksheet"
+	"github.com/czn574775237/mygo-designme/components/feedback-sheet"
 	"github.com/czn574775237/mygo-designme/tokens"
 )
 
@@ -57,6 +57,6 @@ feedbacksheet.New(th, feedbacksheet.StageProps(th))
 
 ## Demo
 
-`Demo` and `StageProps` settle upstream's neutral demo state: the answer and its
-two quiet thumbs, before anyone rates it. The rated and thank-you states are
-reached through the controls. The gallery shows it in all six themes.
+`Demo` and `StageProps` settle the Solid 2 template's demo state: the answer
+rated down, the reasons sheet open, and one reason picked. The gallery shows it
+in all six themes.

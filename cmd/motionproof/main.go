@@ -11,10 +11,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/czn574775237/mygo-designme/composer"
+	"github.com/czn574775237/mygo-designme/components/composer"
 	"github.com/czn574775237/mygo-designme/fonts"
-	"github.com/czn574775237/mygo-designme/statuspill"
-	"github.com/czn574775237/mygo-designme/thinking"
+	"github.com/czn574775237/mygo-designme/components/status-pill"
+	"github.com/czn574775237/mygo-designme/components/thinking"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"

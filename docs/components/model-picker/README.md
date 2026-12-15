@@ -6,7 +6,7 @@ out, and the thinking effort in a small menu.
 
 ```go
 import (
-	"github.com/czn574775237/mygo-designme/modelpicker"
+	"github.com/czn574775237/mygo-designme/components/model-picker"
 	"github.com/czn574775237/mygo-designme/tokens"
 )
 

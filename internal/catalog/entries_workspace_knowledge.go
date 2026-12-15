@@ -1,10 +1,10 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/knowledgesources"
-	"github.com/czn574775237/mygo-designme/teammemory"
+	"github.com/czn574775237/mygo-designme/components/knowledge-sources"
+	"github.com/czn574775237/mygo-designme/components/team-memory"
 	"github.com/czn574775237/mygo-designme/tokens"
-	"github.com/czn574775237/mygo-designme/toolconnections"
+	"github.com/czn574775237/mygo-designme/components/tool-connections"
 )
 
 // The workspace knowledge group: memory, tools and knowledge sources.

@@ -1,9 +1,9 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/actioncards"
-	"github.com/czn574775237/mygo-designme/decisionprompt"
-	"github.com/czn574775237/mygo-designme/inlinetextdiff"
+	"github.com/czn574775237/mygo-designme/components/action-cards"
+	"github.com/czn574775237/mygo-designme/components/decision-prompt"
+	"github.com/czn574775237/mygo-designme/components/inline-text-diff"
 )
 
 // The rest of Review and approve: the pre-run questions, the next steps

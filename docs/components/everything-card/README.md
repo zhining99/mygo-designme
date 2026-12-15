@@ -52,4 +52,4 @@ squares the radii, Soft and Studio use their pill and small radii.
 `everythingcard_test.go` renders all six style/mode combinations, checks that
 the card lays out between 560 and 680 DIPs high, advances the clock to watch
 `Live.Fill` move, and hovers every action button. Run
-`go test ./everythingcard/...`.
+`go test ./components/everything-card/...`.

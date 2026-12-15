@@ -3,7 +3,7 @@
 What the agent remembers about a team, filtered by kind, editable in place and forgotten with an Undo.
 
 ```go
-import "github.com/czn574775237/mygo-designme/teammemory"
+import "github.com/czn574775237/mygo-designme/components/team-memory"
 
 teammemory.New(th, teammemory.Props{
     Kinds: []teammemory.Kind{
@@ -53,4 +53,4 @@ The filter is a `tablist` named "Filter" with a `tab` per option and `selected` 
 
 ## Tests
 
-`teammemory_test.go` drives the filter, an edit, a forget and an undo through `ui.NewTester`, and renders the upstream demo in all six themes. Run `go test ./teammemory/...`.
+`teammemory_test.go` drives the filter, an edit, a forget and an undo through `ui.NewTester`, and renders the upstream demo in all six themes. Run `go test ./components/team-memory/...`.

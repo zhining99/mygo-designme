@@ -1,10 +1,10 @@
 package catalog
 
 import (
-	citationhovercard "github.com/czn574775237/mygo-designme/citationhovercard"
-	"github.com/czn574775237/mygo-designme/sourcestack"
-	"github.com/czn574775237/mygo-designme/toolrail"
-	"github.com/czn574775237/mygo-designme/zoombar"
+	citationhovercard "github.com/czn574775237/mygo-designme/components/citation-hover-card"
+	"github.com/czn574775237/mygo-designme/components/source-stack"
+	"github.com/czn574775237/mygo-designme/components/tool-rail"
+	"github.com/czn574775237/mygo-designme/components/zoom-bar"
 )
 
 // Sources and output, and the workspace's canvas tools.

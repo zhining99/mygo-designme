@@ -1,8 +1,8 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/steploader"
-	"github.com/czn574775237/mygo-designme/thinkingstates"
+	"github.com/czn574775237/mygo-designme/components/step-loader"
+	"github.com/czn574775237/mygo-designme/components/thinking-states"
 )
 
 func init() {

@@ -12,9 +12,9 @@ import (
 	"reflect"
 
 	"github.com/czn574775237/mygo-designme/fonts"
-	"github.com/czn574775237/mygo-designme/liveanswer"
-	"github.com/czn574775237/mygo-designme/parallelagents"
-	"github.com/czn574775237/mygo-designme/reasoningtrail"
+	"github.com/czn574775237/mygo-designme/components/live-answer"
+	"github.com/czn574775237/mygo-designme/components/parallel-agents"
+	"github.com/czn574775237/mygo-designme/components/reasoning-trail"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"

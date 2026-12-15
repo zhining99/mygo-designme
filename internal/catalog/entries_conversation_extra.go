@@ -1,8 +1,8 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/feedbacksheet"
-	"github.com/czn574775237/mygo-designme/modelpicker"
+	"github.com/czn574775237/mygo-designme/components/feedback-sheet"
+	"github.com/czn574775237/mygo-designme/components/model-picker"
 	"github.com/czn574775237/mygo-designme/tokens"
 )
 

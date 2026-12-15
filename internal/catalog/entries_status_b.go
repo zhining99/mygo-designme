@@ -1,9 +1,9 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/agentruntimeline"
-	"github.com/czn574775237/mygo-designme/contextmeter"
-	"github.com/czn574775237/mygo-designme/runcost"
+	"github.com/czn574775237/mygo-designme/components/agent-run-timeline"
+	"github.com/czn574775237/mygo-designme/components/context-meter"
+	"github.com/czn574775237/mygo-designme/components/run-cost"
 )
 
 // Agent-run status components: the timeline, the context meter and run cost.

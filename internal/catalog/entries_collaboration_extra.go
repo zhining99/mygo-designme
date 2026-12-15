@@ -1,11 +1,11 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/banner"
-	"github.com/czn574775237/mygo-designme/comments"
-	"github.com/czn574775237/mygo-designme/contextmenu"
-	"github.com/czn574775237/mygo-designme/notifications"
-	"github.com/czn574775237/mygo-designme/profilemenu"
+	"github.com/czn574775237/mygo-designme/components/banner"
+	"github.com/czn574775237/mygo-designme/components/comments"
+	"github.com/czn574775237/mygo-designme/components/context-menu"
+	"github.com/czn574775237/mygo-designme/components/notifications"
+	"github.com/czn574775237/mygo-designme/components/profile-menu"
 )
 
 // The Collaboration group: banner, comments, notifications, profile menu and

@@ -1,9 +1,9 @@
 package catalog
 
 import (
-	"github.com/czn574775237/mygo-designme/form"
-	"github.com/czn574775237/mygo-designme/searchinput"
-	"github.com/czn574775237/mygo-designme/tooltip"
+	"github.com/czn574775237/mygo-designme/components/form"
+	"github.com/czn574775237/mygo-designme/components/search-input"
+	"github.com/czn574775237/mygo-designme/components/tooltip"
 )
 
 // Forms and inputs: the toolbar with hover labels, the scoped search field and

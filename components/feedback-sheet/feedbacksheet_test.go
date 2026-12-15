@@ -2,6 +2,7 @@ package feedbacksheet
 
 import (
 	"testing"
+	"time"
 
 	"github.com/czn574775237/mygo-designme/tokens"
 	"github.com/egoist/mygo/ui"
@@ -51,6 +52,7 @@ func TestFeedbackRatingSheetAndSend(t *testing.T) {
 	if err := tt.Click("Good answer"); err != nil {
 		t.Fatal(err)
 	}
+	tt.Advance(170 * time.Millisecond)
 	if rating.Peek() != RatingUp || !tt.HasText("Thanks, noted") {
 		t.Fatalf("thumbs up: rating=%q texts=%q", rating.Peek(), tt.Texts())
 	}
@@ -61,6 +63,7 @@ func TestFeedbackRatingSheetAndSend(t *testing.T) {
 	if rating.Peek() != RatingDown || !open.Peek() || !tt.HasText("What went wrong?") {
 		t.Fatalf("thumbs down: rating=%q open=%v texts=%q", rating.Peek(), open.Peek(), tt.Texts())
 	}
+	tt.Advance(500 * time.Millisecond)
 
 	// Send stays disabled until a reason is picked or something is written.
 	if err := tt.Click("Send"); err != nil {
@@ -87,6 +90,7 @@ func TestFeedbackRatingSheetAndSend(t *testing.T) {
 	if err := tt.Click("Send"); err != nil {
 		t.Fatal(err)
 	}
+	tt.Advance(300 * time.Millisecond)
 	if len(submitted) != 1 || submitted[0].Comment != "Keep our 8px spacing scale" ||
 		len(submitted[0].Reasons) != 1 || submitted[0].Reasons[0] != "Ignored my tokens" {
 		t.Fatalf("submitted = %+v", submitted)
@@ -109,6 +113,7 @@ func TestFeedbackRatingSheetAndSend(t *testing.T) {
 	if !open.Peek() {
 		t.Fatal("sheet did not reopen")
 	}
+	tt.Advance(500 * time.Millisecond)
 	if err := tt.Click("Cancel"); err != nil {
 		t.Fatal(err)
 	}

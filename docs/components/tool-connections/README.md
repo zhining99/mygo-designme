@@ -3,7 +3,7 @@
 The tools an agent can reach, each with an Off, Ask or Allow permission, its connection state, a Test all button and Connect a tool.
 
 ```go
-import "github.com/czn574775237/mygo-designme/toolconnections"
+import "github.com/czn574775237/mygo-designme/components/tool-connections"
 
 toolconnections.New(th, toolconnections.Props{
     Tools: []toolconnections.Tool{
@@ -52,4 +52,4 @@ Rows are list items in a list named "Tools". Each permission switch is a labelle
 
 ## Tests
 
-`toolconnections_test.go` covers permission changes, connecting a tool, Test all, the status line, an error row's Reconnect and the six themes. Run `go test ./toolconnections/...`.
+`toolconnections_test.go` covers permission changes, connecting a tool, Test all, the status line, an error row's Reconnect and the six themes. Run `go test ./components/tool-connections/...`.

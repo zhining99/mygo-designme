@@ -12,11 +12,11 @@ from, at the pinned commit
 - `TraceView` — `packages/react/src/components/trace-view/{TraceView.tsx,trace-view.css}`
 - `ReasoningTrail` — `packages/react/src/components/reasoning-trail/{ReasoningTrail.tsx,reasoning-trail.css}`
 
-The native sources it reuses are [`liveanswer/`](../../../liveanswer/),
-[`thinking/`](../../../thinking/), [`trace-view/`](../../../trace-view/) and
-[`reasoningtrail/`](../../../reasoningtrail/). The right-aligned message card
+The native sources it reuses are [`live-answer/`](../../../components/live-answer/),
+[`thinking/`](../../../components/thinking/), [`trace-view/`](../../../components/trace-view/) and
+[`reasoning-trail/`](../../../components/reasoning-trail/). The right-aligned message card
 keeps the shared `.dm-bub` language of Composer
-([`composer/composer.go`](../../../composer/composer.go) `messageBubble`:
+([`composer/composer.go`](../../../components/composer/composer.go) `messageBubble`:
 `designme.css:280`), so the bubble and its file chip look the same as the
 message above the composer.
 
@@ -66,7 +66,7 @@ same card renders in all six style/mode pairs. Layout settles at 440 × ~630
 
 ## Tests
 
-`go test -count=1 ./answerthread/` renders all six style/mode pairs without
+`go test -count=1 ./components/answer-thread/` renders all six style/mode pairs without
 panicking and with non-empty text, toggles the thinking disclosure through the
 real `ui.Tester`, hovers the inline citation and checks the `CitationHover`
 signal, and advances the tester clock to prove the running tool row shows a
