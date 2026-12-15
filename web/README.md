@@ -16,7 +16,8 @@ npm i @mygo-designme/solid
 ```
 
 `solid-js` and `@solidjs/web` are peer dependencies (both `^2.0.5`) — install
-them in the host app.
+them in the host app. Solid 1.x is not supported: the compiled components
+target Solid 2's `@solidjs/web` runtime, and 1.x's `solid-js/web` is absent.
 
 ## Use
 
