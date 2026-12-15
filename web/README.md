@@ -20,10 +20,14 @@ The registry package is not published yet. Until then, install from the
 the prebuilt `lib/`:
 
 ```sh
-npm i github:czn574775237/mygo-designme#npm-pkg
-pnpm add github:czn574775237/mygo-designme#npm-pkg
-bun add github:czn574775237/mygo-designme#npm-pkg
+npm i github:zhining99/mygo-designme#npm-pkg
+pnpm add github:zhining99/mygo-designme#npm-pkg
+bun add github:zhining99/mygo-designme#npm-pkg
 ```
+
+npm 12 disables git dependencies by default (`EALLOWGIT`). For a top-level
+dependency, allow them with `npm config set allow-git root` or
+`npm_config_allow_git=root npm i`. pnpm and bun need no extra configuration.
 
 GitHub installs have no semver resolution and do not appear in npm search —
 pin a tag or commit instead of the branch for reproducible builds.

@@ -118,10 +118,12 @@ gallery entry. The tree is also packaged as an installable library: run
 registry yet — install it from the `npm-pkg` branch instead:
 
 ```sh
-npm i github:czn574775237/mygo-designme#npm-pkg
+npm i github:zhining99/mygo-designme#npm-pkg
 ```
 
-See [`web/README.md`](web/README.md) for usage and the Solid 2-only requirement.
+npm 12 needs `npm config set allow-git root` first; pnpm and bun need no extra
+setup. See [`web/README.md`](web/README.md) for usage and the Solid 2-only
+requirement.
 
 ## Scope
 
