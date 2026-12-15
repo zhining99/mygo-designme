@@ -54,7 +54,8 @@
     "check": "node tools/check-solid.mjs $(find src/components src/lib -name \"*.tsx\" -o -name \"*.ts\") && node tools/check-catalog.mjs",
     "gen:barrel": "node tools/gen-barrel.mjs",
     "build:lib": "node tools/gen-barrel.mjs && node tools/build-lib.mjs",
-    "prepublishOnly": "npm run check && npm run build:lib"
+    "prepare": "npm run build:lib",
+    "prepublishOnly": "npm run check"
   },
   "peerDependencies": {
     "@solidjs/web": "^2.0.5",
