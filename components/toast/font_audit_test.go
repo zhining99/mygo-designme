@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/czn574775237/mygo-designme/fonts"
 	"github.com/czn574775237/mygo-designme/components/terminal-stream"
 	"github.com/czn574775237/mygo-designme/components/toast"
 	"github.com/czn574775237/mygo-designme/components/toast-stack"
+	"github.com/czn574775237/mygo-designme/fonts"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
@@ -198,8 +198,12 @@ func TestLane4FontAudit(t *testing.T) {
 		}
 		nat190 := fontMetrics(tt.Image(), nodeRect(tt, r), 190, n.color, 60)
 		nat220 := fontMetrics(tt.Image(), nodeRect(tt, r), 220, n.color, 60)
+		isoStyle := s.Of(s.FontSize(n.size), s.TextColor(n.color), s.Width(s.Length(r.W)), s.FixedLineHeight(19))
+		if n.component == "terminal-stream" && n.name == "summary" {
+			isoStyle = s.Of(isoStyle, s.FontFeatures("tnum"), s.FixedLineHeight(19.5))
+		}
 		iso := ui.NewTester(func() {
-			ui.Text(n.text).Style(tokens.Font(th, n.weight), s.FontSize(n.size), s.TextColor(n.color), s.Width(s.Length(r.W)), s.FixedLineHeight(19))
+			ui.Text(n.text).Style(tokens.Font(th, n.weight), isoStyle)
 		}, 1000, 160)
 		iso.Frame()
 		ir, ok := iso.Find(n.text)

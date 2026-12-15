@@ -2,6 +2,7 @@ package statuspill
 
 import (
 	"testing"
+	"time"
 
 	"github.com/czn574775237/mygo-designme/tokens"
 	"github.com/egoist/mygo/ui"
@@ -32,8 +33,12 @@ func TestStatusPillLiveStateAndAction(t *testing.T) {
 	label.Set("Editing the plan cards")
 	meta.Set("2 of 4")
 	state.Set(Done)
+	if !tt.HasText("Reading Figma frames") || tt.HasText("Editing the plan cards") {
+		t.Fatalf("change should fade out the previous snapshot first: %q", tt.Texts())
+	}
+	tt.Advance(180 * time.Millisecond)
 	if !tt.HasText("Editing the plan cards") || !tt.HasText("2 of 4") {
-		t.Fatalf("signals did not update the line: %q", tt.Texts())
+		t.Fatalf("signals did not update the line after the fade: %q", tt.Texts())
 	}
 
 	if err := tt.Click("Review"); err != nil {

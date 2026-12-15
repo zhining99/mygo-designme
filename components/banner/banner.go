@@ -5,9 +5,9 @@ package banner
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/czn574775237/mygo-designme/internal/glyphs"
-	"github.com/czn574775237/mygo-designme/internal/lane1tokens"
 	"github.com/czn574775237/mygo-designme/internal/motion"
 	"github.com/czn574775237/mygo-designme/tokens"
 	s "github.com/egoist/mygo/style"
@@ -85,29 +85,9 @@ func artSVG(name Art) *ui.SVG {
 	if body == "" {
 		body = artPaths[Layers]
 	}
-	f := artFrames[name]
-	if f.scale == 0 {
-		f = artFrames[Layers]
-	}
-	// The drawings are authored in a 240×160 box. Their ink is framed into
-	// the 128×112 block upstream shows, so the block is filled edge to edge
-	// rather than letterboxed.
-	body = fmt.Sprintf(`<g transform="translate(64 56) scale(%g) translate(-%g -%g)">%s</g>`, f.scale, f.cx, f.cy, body)
-	v := ui.MustParseSVG([]byte(fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">%s</svg>`, body)))
+	v := ui.MustParseSVG([]byte(fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">%s</svg>`, body)))
 	artCache[name] = v
 	return v
-}
-
-type artFrame struct {
-	cx, cy, scale float32
-}
-
-// Each drawing's ink bounds, framed to fill 128×112.
-var artFrames = map[Art]artFrame{
-	Layers: {cx: 120, cy: 84, scale: 1.077},
-	Steps:  {cx: 120, cy: 85, scale: 0.875},
-	Tools:  {cx: 120, cy: 80, scale: 0.957},
-	Path:   {cx: 122.6, cy: 80, scale: 1.037},
 }
 
 // The four drawings are local, simplified isometric sketches: a stack of
@@ -172,6 +152,13 @@ func colorsOf(t tokens.Theme, tone Tone) colors {
 	if t.Mode == tokens.Dark {
 		k = 0.14
 	}
+	if t.Style == tokens.Blueprint && (tone == Accent || tone == "") {
+		if t.Mode == tokens.Dark {
+			k = 0.09
+		} else {
+			k = 0.20
+		}
+	}
 	switch tone {
 	case Neutral:
 		return colors{fill: t.Chip, eyebrow: t.FG2, art: t.Muted}
@@ -231,50 +218,76 @@ func New(t tokens.Theme, p Props) ui.Element {
 			return s.Px(p.Width)
 		}
 		return s.Fill
-	}), func() s.Attr {
-		if p.Stacked {
-			// the gallery centres the element; 14 at the top lands the card
-			// 7px lower than a flush root.
-			return s.PaddingTop(16)
-		}
-		return s.Attr{}
-	}(), tokens.Font(t, t.WeightRegular), s.Position(s.Relative)))
+	}), tokens.Font(t, t.WeightRegular), s.Position(s.Relative)))
 	root.Children(func() {
 		ui.Show(openOf, func() {
-			minH := float32(176)
-			if p.Stacked {
-				minH = 296
-			}
 			card := ui.Box().Style(s.Of(
-				s.Position(s.Relative), s.Width(s.Fill), s.MinHeight(minH), s.Overflow(s.Clip),
+				s.Position(s.Relative), s.Width(s.Fill), s.MinHeight(176), s.Overflow(s.Clip),
 				s.Background(c.fill), s.Radius(radius),
 				ui.Animate(motion.Transition(t, "slow", ui.Transition{Colors: true})),
-				s.FontSize(13), s.TextColor(t.FG),
+				s.FontSize(13), s.TextColor(t.FG), s.Justify(s.Center),
 			)).Role(ui.RoleRegion).Label(p.Label)
 			if t.Style == tokens.Blueprint {
-				edge := tokens.Mix(colorsOf(t, p.Tone).art, t.FG, 0.7)
-				card.Style(s.Shadow(s.BoxShadow{Spread: 1, Color: alpha(edge, 0.2)}))
+				edgeBase := c.art
+				switch p.Tone {
+				case Accent, "":
+					edgeBase = t.Accent
+				case Warning:
+					edgeBase = t.WarnMark
+				}
+				edge := tokens.Mix(edgeBase, t.FG, 0.7)
+				card.Style(s.Shadow(s.BoxShadow{Inset: true, Spread: 1, Color: alpha(edge, 0.2)}))
 			}
 			card.Children(func() {
 				if p.Stacked {
-					ui.Column().Style(s.Of(s.Padding(30, t.Space6, t.Space6, t.Space6), s.Gap(0), s.Align(s.Start))).Children(func() {
-						ui.Box().Style(s.Of(s.Width(128), s.Height(112), s.Overflow(s.Clip), s.TextColor(c.art))).Children(func() {
-							ui.Icon(artSVG(p.Art)).Style(s.Width(128), s.Height(112))
-						})
+					// Narrow container layout: a 128px-tall art strip across the
+					// top (240×160 drawing at .72 anchored at the text's inset),
+					// fading out over its last 24px, then the text below.
+					artBox := ui.Box().Style(s.Of(
+						s.Position(s.Absolute), s.Left(0), s.Right(0), s.Top(0), s.Height(128),
+						s.Overflow(s.Clip), s.TextColor(c.art),
+					))
+					black := s.RGB(0, 0, 0)
+					fade := ui.LinearGradient{Angle: 180, Stops: []ui.GradientStop{
+						{Color: black, At: 0},
+						{Color: black, At: 104.0 / 128.0},
+						{Color: s.Transparent, At: 1},
+					}}
+					artBox.Mask(ui.Mask{Image: fade})
+					artBox.Children(func() {
+						ui.Icon(artSVG(p.Art)).Style(s.Of(
+							s.Position(s.Absolute), s.Left(-36.6), s.Top(-12),
+							s.Width(240), s.Height(160), s.Scale(0.72),
+						))
+					})
+					ui.Column().Style(s.Of(
+						s.Position(s.Relative), s.Padding(124, 24, 24, 24), s.Gap(0), s.Align(s.Start),
+					)).Children(func() {
 						announcementText(t, p, c, studio)
 					})
 				} else {
-					// the drawing sits at its own size on the right, cropped by
-					// the card so a narrower banner shows less of it.
-					ui.Box().Style(s.Of(
+					// Wide layout: the 240×160 drawing sits on the right,
+					// cropped by the card and fading in from the text's side.
+					artBox := ui.Box().Style(s.Of(
 						s.Position(s.Absolute), s.Right(0), s.Top(0), s.Bottom(0), s.Width(260),
-						s.Align(s.Center), s.Justify(s.Center), s.Overflow(s.Clip), s.TextColor(c.art),
-					)).Children(func() {
-						ui.Icon(artSVG(p.Art)).Style(s.Width(240), s.Height(160))
+						s.Overflow(s.Clip), s.TextColor(c.art),
+					))
+					black := s.RGB(0, 0, 0)
+					fade := ui.LinearGradient{Angle: 90, Stops: []ui.GradientStop{
+						{Color: s.Transparent, At: 0},
+						{Color: black, At: 32.0 / 260.0},
+						{Color: black, At: 1},
+					}}
+					artBox.Mask(ui.Mask{Image: fade})
+					artBox.Children(func() {
+						ui.Icon(artSVG(p.Art)).Style(s.Of(
+							s.Position(s.Absolute), s.Left(10), s.Top(20),
+							s.Width(240), s.Height(160),
+						))
 					})
 
 					ui.Column().Style(s.Of(
-						s.Padding(t.Space6, 264, t.Space6, t.Space6), s.Gap(0), s.Align(s.Start),
+						s.Position(s.Relative), s.Padding(t.Space6, 264, t.Space6, t.Space6), s.Gap(0), s.Align(s.Start),
 					)).Children(func() {
 						announcementText(t, p, c, studio)
 					})
@@ -314,31 +327,33 @@ func New(t tokens.Theme, p Props) ui.Element {
 
 func announcementText(t tokens.Theme, p Props, c colors, studio bool) {
 	if p.Eyebrow != "" {
-		ui.Row().Style(s.Of(s.Align(s.Center), s.Gap(6), s.Height(16), func() s.Attr {
-			if p.Stacked {
-				return s.PaddingTop(6)
-			}
-			return s.Attr{}
-		}())).Children(func() {
+		ui.Row().Style(s.Of(s.Align(s.Center), s.Gap(6), s.Height(16))).Children(func() {
 			if c.warning {
 				ui.Icon(glyphs.Get("alert", studio)).Style(s.Width(16), s.Height(16), s.TextColor(c.eyebrow))
 			}
-			label := ui.Text(p.Eyebrow).Style(tokens.Font(t, t.WeightMedium)).Style(s.Of(s.FontSize(12), s.TextColor(c.eyebrow)))
+			eyebrow := p.Eyebrow
 			if t.Style == tokens.Blueprint {
-				label.Style(s.Of(s.FontSize(11), s.LetterSpacing(0.06)))
+				eyebrow = strings.ToUpper(eyebrow)
+			}
+			label := ui.Text(eyebrow).Style(tokens.Font(t, t.WeightMedium)).Style(s.Of(
+				s.FontSize(12), s.FixedLineHeight(16), s.TextColor(c.eyebrow),
+			))
+			if t.Style == tokens.Blueprint {
+				label.Style(s.Of(s.FontSize(11), s.LetterSpacing(0.66)))
 			}
 		})
 	}
 	ui.Text(p.Title).Style(tokens.Font(t, t.WeightMedium)).Style(s.Of(
-		s.FontSize(14), s.FixedLineHeight(20), s.TextColor(t.FG), s.MaxLines(2), s.PaddingTop(t.Space2),
+		s.FontSize(14), s.FontWeight(t.WeightMedium), s.FixedLineHeight(20), s.TextColor(t.FG),
+		s.PaddingTop(t.Space2),
 	))
 	if p.Description != "" {
 		ui.Text(p.Description).Style(tokens.Font(t, t.WeightRegular)).Style(s.Of(
-			s.FontSize(13.5), s.FixedLineHeight(20), s.TextColor(t.FG2), s.MaxLines(3), s.PaddingTop(t.Space1),
+			s.Width(s.Fill), s.FontSize(13), s.FixedLineHeight(20), s.TextColor(t.FG2), s.PaddingTop(t.Space1),
 		))
 	}
 	if p.Action != nil || p.Secondary != nil {
-		ui.Row().Style(s.Of(s.Align(s.Center), s.Gap(t.Space4), s.Wrap(true), s.PaddingTop(14))).Children(func() {
+		ui.Row().Style(s.Of(s.Align(s.Center), s.Gap(t.Space4), s.Wrap(true), s.PaddingTop(t.Space4))).Children(func() {
 			if p.Action != nil {
 				primary(t, *p.Action, p.Tone, true)
 			}
@@ -350,57 +365,110 @@ func announcementText(t tokens.Theme, p Props, c colors, studio bool) {
 }
 
 func primary(t tokens.Theme, a Action, tone Tone, onTint bool) {
-	bg, fg, hover := t.Accent, t.OnAccent, t.Accent2
-	shadow := s.Attr{}
+	studio := t.Style == tokens.Studio
+	blueprint := t.Style == tokens.Blueprint
+	radius := t.RadiusPill
+	if blueprint {
+		radius = 0
+	}
+	base := s.Of(
+		ui.Animate(motion.Transition(t, "fast", ui.Transition{Colors: true, Pose: true, Shadow: true})),
+		tokens.Font(t, t.WeightMedium),
+		s.Height(28), s.Padding(0, 11), s.Radius(radius),
+		s.Align(s.Center), s.Justify(s.Center), s.FontSize(12.5), s.NoWrap(true),
+	)
+	inkGradient := func() s.Attr {
+		hoverMix := tokens.Mix(t.Btn1, s.Hex("#808080"), 0.88)
+		return s.Of(
+			s.TextColor(t.OnButton),
+			ui.GradientFill(ui.LinearGradient{From: t.Btn1, To: t.Btn2, Angle: 180}),
+			s.Shadow(t.BtnDepthShadows),
+			s.Hover(
+				ui.GradientFill(ui.LinearGradient{From: hoverMix, To: t.Btn2, Angle: 180}),
+				s.Shadow(t.BtnDepthShadows),
+			),
+			s.Pressed(s.Scale(0.97), s.Shadow(t.BtnPressShadows)),
+		)
+	}
 	switch {
 	case tone == Warning:
-		bg, fg, hover = t.WarnBg, t.Warn, tokens.Mix(t.WarnBg, t.FG, 0.9)
-	case tone == Neutral:
-		// the accent, in both modes
-	case t.Mode == tokens.Dark:
-		// the accent stands out on the deep dark tints
-	case t.Style == tokens.Studio && onTint:
-		bg, fg = t.Surface, t.FG
-		shadow = lane1tokens.Btn2Depth(t)
-		hover = tokens.Mix(t.FG, t.Surface, 0.04)
-	case onTint:
-		bg, fg, hover = t.Surface, t.FG, tokens.Mix(t.FG, t.Surface, 0.04)
-		shadow = lane1tokens.OnTint(t)
+		tintH := alpha(t.Warn, 0.06)
+		if t.Mode == tokens.Dark {
+			tintH = s.RGBA(0, 0, 0, 0.1)
+		}
+		base = s.Of(base,
+			s.Background(t.WarnBg), s.TextColor(t.Warn),
+			s.Hover(s.Background(t.WarnBg), s.Shadow(s.BoxShadow{Inset: true, Spread: 99, Color: tintH})),
+			s.Pressed(s.Scale(1), s.Shadow(s.BoxShadow{Inset: true, Spread: 99, Color: tintH})),
+		)
+	case studio:
+		if tone == Neutral || t.Mode == tokens.Dark {
+			base = s.Of(base, inkGradient())
+		} else {
+			base = s.Of(base,
+				s.Background(t.Surface), s.TextColor(t.FG),
+				s.Shadow(t.Btn2DepthShadows),
+				s.Hover(s.Background(t.Surface), s.Shadow(t.Btn2HoverShadows)),
+				s.Pressed(s.Scale(1), s.Shadow(t.Btn2PressShadows)),
+			)
+		}
+	case tone == Neutral || t.Mode == tokens.Dark:
+		base = s.Of(base,
+			s.Background(t.Accent), s.TextColor(t.OnAccent),
+			s.Hover(s.Background(t.Accent2)),
+			s.Pressed(s.Scale(1)),
+		)
+	default:
+		mixH := tokens.Mix(t.FG, t.Surface, 0.04)
+		var shadow, hoverShadow []s.BoxShadow
+		if blueprint {
+			shadow = t.CardShadows
+			hoverShadow = t.PopShadows
+		} else {
+			shadow = []s.BoxShadow{{Inset: true, Spread: 1, Color: s.RGBA(0, 0, 0, 0.08)}}
+			hoverShadow = []s.BoxShadow{{Inset: true, Spread: 1, Color: s.RGBA(0, 0, 0, 0.14)}}
+		}
+		base = s.Of(base,
+			s.Background(t.Surface), s.TextColor(t.FG),
+			s.Shadow(shadow),
+			s.Hover(s.Background(mixH), s.Shadow(hoverShadow)),
+			s.Pressed(s.Scale(1), s.Shadow(hoverShadow)),
+		)
 	}
-	h := float32(28)
-	ui.ButtonBase().Style(tokens.Font(t, t.WeightMedium)).Label(a.Label).OnClick(func() {
+	btn := ui.ButtonBase().Style(tokens.Font(t, t.WeightMedium)).Label(a.Label).OnClick(func() {
 		if a.OnClick != nil {
 			a.OnClick()
 		}
-	}).Style(s.Of(
-		s.Height(h), s.Padding(0, 12), s.Radius(actionRadius(t)), s.FontSize(13),
-		s.Align(s.Center), s.Justify(s.Center), s.Background(bg), s.TextColor(fg), shadow,
-		s.Hover(s.Background(hover)), s.Pressed(s.Scale(0.97)),
-	)).Children(func() {
-		ui.Text(a.Label).Style(tokens.Font(t, t.WeightMedium)).Style(s.FontSize(13))
+	}).Style(base)
+	btn.Children(func() {
+		ui.Text(a.Label).Style(tokens.Font(t, t.WeightMedium)).Style(s.Of(
+			s.FontWeight(t.WeightMedium), s.FontSize(12.5), s.LineHeight(1.5),
+		))
 	})
+	_ = onTint
 }
 
 func secondary(t tokens.Theme, a Action) {
+	deco := alpha(t.FG, 0.35)
 	ui.ButtonBase().Style(tokens.Font(t, t.WeightRegular)).Label(a.Label).OnClick(func() {
 		if a.OnClick != nil {
 			a.OnClick()
 		}
 	}).Style(s.Of(
+		tokens.Font(t, t.WeightRegular),
 		s.Height(28), s.Align(s.Center), s.Background(s.Transparent), s.TextColor(t.FG),
-		s.FontSize(13), s.Underline(true), s.UnderlineOffset(3),
-		s.Hover(s.TextColor(t.FG)),
+		s.FontSize(13), s.Underline(true), s.UnderlineOffset(3), s.DecorationColor(deco),
+		s.Hover(s.TextColor(t.FG), s.DecorationColor(t.FG)),
 	)).Children(func() {
-		ui.Text(a.Label).Style(tokens.Font(t, t.WeightRegular)).Style(s.Of(s.FontSize(13), s.TextColor(t.FG), s.Underline(true), s.UnderlineOffset(3)))
+		ui.Text(a.Label).Style(tokens.Font(t, t.WeightRegular)).Style(s.Of(
+			s.FontSize(13), s.TextColor(t.FG), s.Underline(true), s.UnderlineOffset(3), s.DecorationColor(deco),
+		))
 	})
 }
 
 func actionRadius(t tokens.Theme) float32 {
 	if t.Style == tokens.Blueprint {
 		return 0
-	}
-	if t.Style == tokens.Studio {
-		return t.RadiusField
 	}
 	return t.RadiusPill
 }

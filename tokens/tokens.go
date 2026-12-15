@@ -88,6 +88,11 @@ type Theme struct {
 	Warn, WarnBg, WarnMark s.Color
 	Bad, BadBg, BadMark    s.Color
 
+	// Syntax/pastel accents (--dm-react, --dm-ts, --dm-pl, --dm-pr, --dm-pm)
+	// and diff colours (--dm-add, --dm-del).
+	React, TS, PL, PR, PM s.Color
+	Add, Del              s.Color
+
 	// Legacy single-color shadow aliases; use the shadow lists below.
 	Shadow, ShadowPop, ShadowToast, BtnDepth, BtnPress, Hair s.Color
 
@@ -147,10 +152,14 @@ func Resolve(style Style, mode Mode) Theme {
 		t.OK, t.OKBg, t.OKMark = hex("#4ade80"), hex("#14391e"), hex("#1fd160")
 		t.Warn, t.WarnBg, t.WarnMark = hex("#ffc247"), s.RGBA(255, 184, 40, 0.2), hex("#ffa940")
 		t.Bad, t.BadBg, t.BadMark = hex("#ffaca4"), hex("#4c221f"), hex("#f97066")
+		t.React, t.TS, t.PL, t.PR, t.PM = hex("#3dd0ee"), hex("#8fbcff"), hex("#c0b6fd"), hex("#fda8ab"), hex("#6ad485")
+		t.Add, t.Del = hex("#63d998"), hex("#ffa9ae")
 	} else {
 		t.OK, t.OKBg, t.OKMark = hex("#0c7c39"), hex("#daf8df"), hex("#00a23d")
 		t.Warn, t.WarnBg, t.WarnMark = hex("#9a4704"), hex("#ffe5b8"), hex("#f76700")
 		t.Bad, t.BadBg, t.BadMark = hex("#d0111c"), hex("#fee4e1"), hex("#f04438")
+		t.React, t.TS, t.PL, t.PR, t.PM = hex("#0a738b"), hex("#2c6cb2"), hex("#7314fa"), hex("#ce1141"), hex("#0c7a38")
+		t.Add, t.Del = hex("#187633"), hex("#c7212c")
 	}
 
 	switch style {
